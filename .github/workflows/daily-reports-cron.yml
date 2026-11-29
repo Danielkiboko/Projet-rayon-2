@@ -26,7 +26,7 @@ jobs:
         run: |
           echo "=============================="
           echo "📅 Heure déclenchement : $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
-          echo "🔁 Envoi rapport journalier → https://projet-rayon-2.vercel.app/api/cron/daily-reports"
+          echo "🔁 Envoi rapport journalier → https://rayons.net/api/cron/daily-reports"
           echo "=============================="
 
           MAX_RETRIES=3
@@ -39,7 +39,7 @@ jobs:
 
             RESPONSE=$(curl -s -S -w "\n%{http_code}" --max-time 200 \
               -H "Authorization: Bearer $CRON_SECRET" \
-              "https://projet-rayon-2.vercel.app/api/cron/daily-reports")
+              "https://rayons.net/api/cron/daily-reports")
 
             HTTP_CODE=$(echo "$RESPONSE" | tail -1)
             BODY=$(echo "$RESPONSE" | head -n -1)
@@ -66,13 +66,35 @@ jobs:
             exit 1
           fi
 
-      - name: 📑 Contrôle des Baux et Loyers Échus
+      - name: 📑 Contrôle des Baux & Relances Abonnements Fournisseurs (Cycle 1 an)
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          echo "📋 Vérification des baux et notifications locataires..."
-          HTTP=$(curl -s -S -o /dev/null -w "%{http_code}" --max-time 120 \
+          echo "📋 Vérification des baux, échéances et relances abonnements fournisseurs (J-7 à Mois 12)..."
+          RESPONSE=$(curl -s -S -w "\n%{http_code}" --max-time 180 \
             -H "Authorization: Bearer $CRON_SECRET" \
-            "https://projet-rayon-2.vercel.app/api/cron/check-leases")
-          echo "→ Baux check HTTP: $HTTP"
-          echo "✅ Vérification baux terminée."
+            "https://rayons.net/api/cron/check-leases")
+          HTTP=$(echo "$RESPONSE" | tail -1)
+          BODY=$(echo "$RESPONSE" | head -n -1)
+          echo "→ check-leases HTTP: $HTTP"
+          echo "→ Réponse: $BODY"
+          if [ "$HTTP" != "200" ]; then
+            echo "❌ Échec check-leases (HTTP $HTTP)"
+            exit 1
+          fi
+          echo "✅ Vérification baux & relances abonnements terminée."
+
+      - name: 🛒 Relance Paniers Abandonnés & Purge RGPD Comptes Supprimés
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          HTTP_CARTS=$(curl -s -S -o /dev/null -w "%{http_code}" --max-time 120 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "https://rayons.net/api/cron/abandoned-carts")
+          echo "→ abandoned-carts HTTP: $HTTP_CARTS"
+
+          HTTP_PURGE=$(curl -s -S -o /dev/null -w "%{http_code}" --max-time 120 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "https://rayons.net/api/cron/purge-deleted-accounts")
+          echo "→ purge-deleted-accounts HTTP: $HTTP_PURGE"
+          echo "✅ Maintenance quotidienne terminée."
