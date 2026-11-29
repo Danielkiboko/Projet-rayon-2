@@ -749,22 +749,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-
-            {/* Compact Trust Mini-Bar */}
-            <div className="mt-4 sm:mt-5 pt-3.5 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-gray-200">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle size={13} className="text-[#C7D300] shrink-0" />
-                <span>Paiement consigné : 0 risque</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle size={13} className="text-[#00B5A5] shrink-0" />
-                <span>Proforma en 1 clic</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <CheckCircle size={13} className="text-[#4C6EF5] shrink-0" />
-                <span>Boutiques vérifiées RDC</span>
-              </div>
-            </div>
           </div>
         </section>
 
