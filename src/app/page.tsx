@@ -578,170 +578,164 @@ export default function Home() {
       </header>
 
       {/* ═══════════════════════════════════════════════════════
-          HERO SECTION — Full-Bleed Sliding Carousel & High CRO
+          HERO SECTION — Compact Modern Rayon Banner + 4-Slide Carousel
       ═══════════════════════════════════════════════════════ */}
-      <section className="relative min-h-[90vh] sm:min-h-[92vh] flex items-center bg-[#0F1D27] overflow-hidden -mt-16 sm:-mt-20 pt-24 sm:pt-28 pb-24 sm:pb-16">
-        {/* Full-Bleed Sliding Background Images behind the headline (Mobile + Desktop) */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          {heroSlides.map((slide, idx) => {
-            const isActive = idx === activeHeroSlide;
-            return (
-              <div
-                key={slide.src}
-                aria-hidden={!isActive}
-                className={`absolute inset-0 transition-all duration-[1400ms] ease-out ${
-                  isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
-                }`}
-              >
-                <OptimizedImage
-                  src={slide.src}
-                  alt={slide.alt}
-                  fill
-                  priority={idx === 0}
-                  className="object-cover object-center"
-                  sizes="100vw"
-                />
-              </div>
-            );
-          })}
-
-          {/* Multi-layer cinematic readability scrim (preserves crisp text contrast on all 4 slides) */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/95 via-[#0F1D27]/75 to-[#0F1D27]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27] via-[#0F1D27]/20 to-[#0F1D27]/55" />
-          <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]" />
-        </div>
-
-        {/* Subtle Brand Ambient Glow */}
-        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[min(640px,110vw)] h-[440px] bg-gradient-to-tr from-[#C7D300]/16 via-[#00B5A5]/14 to-[#4C6EF5]/14 rounded-full blur-[120px] pointer-events-none animate-rayons-aurora" />
-
-        {/* Desktop Floating Active Slide Card & Controls (Bottom-Right) */}
-        <div className="hidden lg:flex flex-col items-end gap-3 absolute bottom-10 right-8 z-20">
-          <Link
-            href={heroSlides[activeHeroSlide].href}
-            className="group bg-[#0F1D27]/75 hover:bg-[#0F1D27]/90 backdrop-blur-xl border border-white/15 hover:border-[#C7D300]/45 rounded-2xl px-5 py-3.5 flex items-center gap-3.5 shadow-2xl transition-all"
-          >
-            <span className="relative flex h-3 w-3 shrink-0">
-              <span
-                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-              />
-              <span
-                className="relative inline-flex rounded-full h-3 w-3"
-                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-              />
-            </span>
-            <div>
-              <p className="text-white font-bold text-sm leading-tight flex items-center gap-1.5">
-                <span>{heroSlides[activeHeroSlide].label}</span>
-                <ArrowRight size={13} className="text-[#C7D300] transition-transform group-hover:translate-x-0.5" />
-              </p>
-              <p className="text-gray-300 text-xs">{heroSlides[activeHeroSlide].caption}</p>
-            </div>
-          </Link>
-
-          {/* Slide Navigation Dots (Desktop) */}
-          <div className="flex items-center gap-2 bg-[#0F1D27]/70 backdrop-blur-xl border border-white/15 rounded-full px-3 py-2">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5">
+        <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-[#0F1D27] px-4 sm:px-8 md:px-12 py-6 sm:py-9 md:py-11">
+          {/* Full-Bleed Sliding Background Images behind the headline (Mobile + Desktop) */}
+          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
             {heroSlides.map((slide, idx) => {
               const isActive = idx === activeHeroSlide;
               return (
-                <button
+                <div
                   key={slide.src}
-                  type="button"
-                  onClick={() => setActiveHeroSlide(idx)}
-                  aria-label={`Afficher ${slide.label}`}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    isActive ? "w-8 bg-[#C7D300]" : "w-2 bg-white/35 hover:bg-white/65"
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 transition-all duration-[1400ms] ease-out ${
+                    isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
                   }`}
-                />
+                >
+                  <OptimizedImage
+                    src={slide.src}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    className="object-cover object-center"
+                    sizes="(max-width: 1280px) 100vw, 1280px"
+                  />
+                </div>
               );
             })}
-            <span className="ml-1.5 text-[11px] font-mono font-bold text-white/75 tabular-nums">
-              0{activeHeroSlide + 1}/0{heroSlides.length}
-            </span>
+
+            {/* Cinematic readability scrim matching Rayon StoreTemplate */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/95 via-[#0F1D27]/78 to-[#0F1D27]/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/85 via-transparent to-[#0F1D27]/35" />
           </div>
-        </div>
 
-        {/* Content Container */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-3xl lg:max-w-[58%]">
+          {/* Desktop Compact Active Slide Pill + Dots (Bottom-Right) */}
+          <div className="hidden lg:flex flex-col items-end gap-2 absolute bottom-6 right-7 z-20">
+            <Link
+              href={heroSlides[activeHeroSlide].href}
+              className="group bg-[#0F1D27]/75 hover:bg-[#0F1D27]/90 backdrop-blur-md border border-white/15 hover:border-[#C7D300]/45 rounded-xl px-3.5 py-2 flex items-center gap-2.5 shadow-lg transition-all"
+            >
+              <span className="relative flex h-2.5 w-2.5 shrink-0">
+                <span
+                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+                />
+                <span
+                  className="relative inline-flex rounded-full h-2.5 w-2.5"
+                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+                />
+              </span>
+              <div>
+                <p className="text-white font-bold text-xs leading-tight flex items-center gap-1">
+                  <span>{heroSlides[activeHeroSlide].label}</span>
+                  <ArrowRight size={12} className="text-[#C7D300] transition-transform group-hover:translate-x-0.5" />
+                </p>
+                <p className="text-gray-300 text-[11px]">{heroSlides[activeHeroSlide].caption}</p>
+              </div>
+            </Link>
 
-            {/* Human trust signal with customer avatars */}
-            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#0F1D27]/65 border border-white/20 backdrop-blur-md mb-5 sm:mb-6 max-w-full">
-              <div className="flex -space-x-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 bg-[#0F1D27]/70 backdrop-blur-md border border-white/15 rounded-full px-2.5 py-1.5">
+              {heroSlides.map((slide, idx) => {
+                const isActive = idx === activeHeroSlide;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveHeroSlide(idx)}
+                    aria-label={`Afficher ${slide.label}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? "w-6 bg-[#C7D300]" : "w-1.5 bg-white/35 hover:bg-white/65"
+                    }`}
+                  />
+                );
+              })}
+              <span className="ml-1 text-[10px] font-mono font-bold text-white/75 tabular-nums">
+                0{activeHeroSlide + 1}/0{heroSlides.length}
+              </span>
+            </div>
+          </div>
+
+          {/* Content Container — Exact Rayon Typography & Compact Scale */}
+          <div className="relative z-10 max-w-2xl">
+            {/* Compact Trust Badge */}
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-xs mb-3 sm:mb-4 max-w-full">
+              <div className="flex -space-x-1 shrink-0">
                 {["MC", "PB", "AK"].map((init, i) => (
                   <div
                     key={i}
-                    className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-br from-[#C7D300] to-[#96a000] flex items-center justify-center text-[8px] sm:text-[9px] font-black text-[#0F1D27] ring-2 ring-[#0F1D27]"
+                    className="w-4 h-4 rounded-full bg-gradient-to-br from-[#C7D300] to-[#96a000] flex items-center justify-center text-[7px] font-black text-[#0F1D27] ring-1 ring-[#0F1D27]"
                   >
                     {init}
                   </div>
                 ))}
               </div>
-              <span className="text-[11px] sm:text-sm font-medium text-gray-100 truncate">
+              <span className="text-[10px] sm:text-xs font-bold tracking-wide text-white truncate">
                 <span className="sm:hidden">+12 000 commandes livrées en RDC</span>
                 <span className="hidden sm:inline">Déjà +12 000 commandes livrées avec succès en RDC</span>
               </span>
-              <span className="hidden sm:inline text-[#C7D300] text-xs font-bold shrink-0">★★★★★</span>
+              <span className="hidden sm:inline text-[#C7D300] text-[11px] font-bold shrink-0">★★★★★</span>
             </div>
 
-            {/* Original main headline */}
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-[1.12] mb-5 tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            {/* Main Headline — Same clean compact scale as StoreTemplate */}
+            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2 sm:mb-3 drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
               {t("home.heroTitle1")}{" "}
               <span className="rayons-text-shimmer relative">
                 {t("home.heroTitle2")}
-                <svg className="absolute -bottom-1 left-0 w-full" height="6" viewBox="0 0 200 6" fill="none">
+                <svg className="absolute -bottom-1 left-0 w-full" height="5" viewBox="0 0 200 6" fill="none">
                   <path d="M0 5 Q50 1 100 5 Q150 1 200 5" stroke="#C7D300" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
                 </svg>
               </span>
             </h1>
 
-            {/* Original subheadline */}
-            <p className="text-gray-200 text-sm sm:text-base md:text-lg mb-7 max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
+            {/* Subtitle — Compact & Clean */}
+            <p className="text-gray-200 text-xs sm:text-sm md:text-base mb-4 sm:mb-5 max-w-lg leading-relaxed">
               {t("home.heroSubtitle")}
             </p>
 
-            {/* Universal Search Bar with Glass Glow */}
-            <div className="mb-8 max-w-2xl p-1 bg-[#0F1D27]/55 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl">
+            {/* Universal Search Bar */}
+            <div className="mb-4 sm:mb-5 max-w-xl p-1 bg-[#0F1D27]/55 backdrop-blur-xl border border-white/20 rounded-xl sm:rounded-2xl shadow-xl">
               <UniversalSearchBar products={dbProducts} properties={dbProperties} />
             </div>
 
-            {/* Primary Action Buttons */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+            {/* Compact Action Buttons */}
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => document.getElementById("rayons")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rayons-btn-primary rayons-btn-sheen font-heading px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rayons-btn-primary rayons-btn-sheen px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
               >
                 <span>{t("home.exploreRayons")}</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={15} />
               </button>
 
               <Link
                 href="/supplier/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-xl text-white font-bold text-sm sm:text-base bg-[#0F1D27]/65 hover:bg-[#0F1D27]/85 border border-white/25 backdrop-blur-md transition-all active:scale-95"
+                className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-[#0F1D27]/65 hover:bg-[#0F1D27]/85 border border-white/25 backdrop-blur-md transition-all active:scale-95"
               >
                 <span>{t("home.openShop")}</span>
-                <BadgeCheck size={18} className="text-[#C7D300]" />
+                <BadgeCheck size={15} className="text-[#C7D300]" />
               </Link>
             </div>
 
             {/* Mobile / Tablet Slide Indicators */}
-            <div className="mt-6 flex lg:hidden items-center justify-between gap-3 bg-[#0F1D27]/65 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5">
+            <div className="mt-4 flex lg:hidden items-center justify-between gap-2 bg-[#0F1D27]/65 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2">
               <Link
                 href={heroSlides[activeHeroSlide].href}
                 className="flex items-center gap-2 min-w-0"
               >
                 <span
-                  className="h-2.5 w-2.5 rounded-full shrink-0"
+                  className="h-2 w-2 rounded-full shrink-0"
                   style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
                 />
-                <span className="text-xs font-bold text-white truncate">
+                <span className="text-[11px] font-bold text-white truncate">
                   {heroSlides[activeHeroSlide].label}
                 </span>
-                <span className="text-[11px] text-gray-300 truncate hidden xs:inline">
+                <span className="text-[10px] text-gray-300 truncate hidden xs:inline">
                   · {heroSlides[activeHeroSlide].caption}
                 </span>
               </Link>
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
                 {heroSlides.map((slide, idx) => (
                   <button
                     key={slide.src}
@@ -749,70 +743,65 @@ export default function Home() {
                     onClick={() => setActiveHeroSlide(idx)}
                     aria-label={`Slide ${idx + 1}: ${slide.label}`}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
-                      idx === activeHeroSlide ? "w-6 bg-[#C7D300]" : "w-1.5 bg-white/35"
+                      idx === activeHeroSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/35"
                     }`}
                   />
                 ))}
               </div>
             </div>
 
-            {/* Trust Mini-Bar */}
-            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-gray-200">
-              <div className="flex items-center gap-2">
-                <CheckCircle size={15} className="text-[#C7D300]" />
-                <span>Paiement consigné : 0 risque d&apos;arnaque</span>
+            {/* Compact Trust Mini-Bar */}
+            <div className="mt-4 sm:mt-5 pt-3.5 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-gray-200">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle size={13} className="text-[#C7D300] shrink-0" />
+                <span>Paiement consigné : 0 risque</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle size={15} className="text-[#00B5A5]" />
-                <span>Facture proforma immédiate en 1 clic</span>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle size={13} className="text-[#00B5A5] shrink-0" />
+                <span>Proforma en 1 clic</span>
               </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle size={15} className="text-[#4C6EF5]" />
-                <span>Boutiques vérifiées à Kinshasa &amp; provinces</span>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle size={13} className="text-[#4C6EF5] shrink-0" />
+                <span>Boutiques vérifiées RDC</span>
               </div>
             </div>
-
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ═══════════════════════════════════════════════════════
-          STATS COUNTER BAR — Social Proof
-      ═══════════════════════════════════════════════════════ */}
-      <section ref={statsRef} className="bg-[#0F1D27] border-y border-white/10 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        {/* Compact Stats Bar */}
+        <section
+          ref={statsRef}
+          className="mt-4 sm:mt-5 rounded-2xl bg-[#0F1D27] border border-white/10 px-4 py-4 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center shadow-sm"
+        >
           {stats.map((stat, i) => (
             <div key={i} className="flex flex-col items-center">
-              <div className="text-3xl sm:text-5xl font-heading font-black text-white mb-1 tracking-tight">
-                <span className="bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
-                  {statCounts[i].toLocaleString()}
-                </span>
+              <div className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                <span>{statCounts[i].toLocaleString()}</span>
                 <span className="text-[#C7D300]">{stat.suffix}</span>
               </div>
-              <p className="text-xs sm:text-sm text-gray-400 font-medium">{stat.label}</p>
+              <p className="text-[11px] sm:text-xs text-gray-400 font-medium">{stat.label}</p>
             </div>
           ))}
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-b from-transparent to-black/25 pointer-events-none" />
-      </section>
+        </section>
+      </div>
 
       {/* ═══════════════════════════════════════════════════════
           MAIN CONTENT — BENTO SHOWCASE & PRODUCT GRIDS
       ═══════════════════════════════════════════════════════ */}
-      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-24 space-y-24">
+      <main className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-24 sm:pb-16 space-y-12 sm:space-y-16">
         {/* Soft atmospheric gradient behind the Bento Showcase */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(900px,100%)] h-[350px] bg-gradient-to-b from-[#0F1D27]/4 via-transparent to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(900px,100%)] h-[300px] bg-gradient-to-b from-[#0F1D27]/4 via-transparent to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
         {/* ── SECTION : LES 4 RAYONS EN BENTO GRID ── */}
         <section id="rayons" className="scroll-mt-24">
-          <div className="text-center mb-6 sm:mb-12">
-            <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#00B5A5] bg-[#00B5A5]/10 border border-[#00B5A5]/30 px-3 py-0.5 sm:px-3.5 sm:py-1 rounded-full mb-2 sm:mb-3">
+          <div className="text-center mb-5 sm:mb-8">
+            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#00B5A5] bg-[#00B5A5]/10 border border-[#00B5A5]/30 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full mb-2">
               Quatre univers d&apos;excellence
             </span>
-            <h2 className="text-2xl sm:text-5xl font-heading font-black text-[#0F1D27] tracking-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F1D27] tracking-tight">
               {t("home.rayonsTitle")}
             </h2>
-            <p className="text-gray-500 mt-2 sm:mt-3 max-w-xl mx-auto text-xs sm:text-base px-2">
+            <p className="text-gray-500 mt-1.5 max-w-xl mx-auto text-xs sm:text-sm px-2">
               {t("home.rayonsSubtitle")}
             </p>
           </div>
@@ -846,7 +835,7 @@ export default function Home() {
                     </span>
                   </div>
 
-                  <h3 className="text-sm sm:text-xl font-heading font-extrabold text-[#0F1D27] mb-1 sm:mb-2 flex items-center justify-between">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#0F1D27] mb-1 sm:mb-1.5 flex items-center justify-between">
                     <span>{t(`rayon.${r.id}.title`, r.title)}</span>
                     <ChevronRight
                       size={16}
@@ -867,36 +856,36 @@ export default function Home() {
         </section>
 
         {/* ── SECTION : TRADE ASSURANCE & SÉQUESTRE ── */}
-        <section className="rounded-3xl bg-[#0F1D27] px-6 sm:px-12 py-16 relative overflow-hidden text-white shadow-2xl">
+        <section className="rounded-2xl sm:rounded-3xl bg-[#0F1D27] px-5 sm:px-10 py-8 sm:py-11 relative overflow-hidden text-white shadow-xl">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#C7D30015,transparent_55%)] pointer-events-none" />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#00B5A510,transparent_55%)] pointer-events-none" />
 
-          <div className="relative z-10 text-center mb-12">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3.5 py-1 rounded-full mb-3">
+          <div className="relative z-10 text-center mb-7 sm:mb-9">
+            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3 py-0.5 sm:py-1 rounded-full mb-2">
               {t("home.badge")}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-white">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white">
               {t("home.whyTitle")}
             </h2>
-            <p className="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">
+            <p className="text-gray-400 mt-1.5 max-w-xl mx-auto text-xs sm:text-sm">
               {t("home.whySubtitle")}
             </p>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {whyFeatures.map((f, i) => (
               <div
                 key={i}
-                className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all flex flex-col justify-between group"
+                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 hover:bg-white/10 hover:border-white/20 transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-md"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-md"
                     style={{ backgroundColor: `${f.color}20`, color: f.color }}
                   >
-                    <f.icon size={24} />
+                    <f.icon size={20} />
                   </div>
-                  <h3 className="font-heading font-bold text-white text-base mb-2">{f.title}</h3>
+                  <h3 className="font-bold text-white text-sm mb-1.5">{f.title}</h3>
                   <p className="text-xs text-gray-400 leading-relaxed">{f.desc}</p>
                 </div>
               </div>
@@ -947,8 +936,8 @@ export default function Home() {
                       {subtitle}
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-end justify-between gap-4">
-                    <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#0F1D27] tracking-tight">
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <h2 className="text-lg sm:text-2xl font-extrabold text-[#0F1D27] tracking-tight">
                       {title}
                     </h2>
                     <Link
@@ -1071,7 +1060,7 @@ export default function Home() {
                                   {itemName}
                                 </h3>
                               </Link>
-                              <div className="font-heading font-extrabold text-xs sm:text-sm text-gray-900 mb-2">
+                              <div className="font-extrabold text-xs sm:text-sm text-gray-900 mb-2">
                                 {formatPrice(item.price)}
                                 {item.immoBranch === "hotel" && (
                                   <span className="text-[9px] text-gray-400 font-normal"> / nuit</span>
@@ -1127,12 +1116,12 @@ export default function Home() {
         })()}
 
         {/* ── SECTION : TÉMOIGNAGES CLIENTS ── */}
-        <section className="mt-8">
-          <div className="text-center mb-10">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">
+        <section className="mt-4">
+          <div className="text-center mb-6 sm:mb-8">
+            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-400 mb-1.5">
               Retours d&apos;expérience
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black text-[#0F1D27] tracking-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F1D27] tracking-tight">
               Ce que disent nos clients
             </h2>
           </div>
@@ -1181,14 +1170,14 @@ export default function Home() {
         </section>
 
         {/* ── SECTION : CTA FOURNISSEUR PREMIUM ── */}
-        <section className="rounded-3xl overflow-hidden relative bg-gradient-to-br from-[#0F1D27] to-[#152a38] p-8 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 text-white shadow-2xl border border-white/10">
+        <section className="rounded-2xl sm:rounded-3xl overflow-hidden relative bg-gradient-to-br from-[#0F1D27] to-[#152a38] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-xl border border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,#C7D30015,transparent_60%)] pointer-events-none" />
 
           <div className="relative z-10 flex-1 text-center md:text-left">
-            <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3 py-1 rounded-full mb-3">
+            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3 py-0.5 rounded-full mb-2.5">
               Fournisseurs & Professionnels
             </span>
-            <h2 className="text-3xl sm:text-4xl font-heading font-black mb-3 leading-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold mb-2 leading-tight tracking-tight">
               Rejoignez les <span className="text-[#C7D300]">240+ vendeurs</span> certifiés sur Rayons.
             </h2>
             <p className="text-gray-300 text-xs sm:text-sm max-w-lg leading-relaxed">
@@ -1196,17 +1185,17 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+          <div className="relative z-10 flex flex-col sm:flex-row gap-2.5 shrink-0 w-full sm:w-auto">
             <Link
               href="/supplier/register"
-              className="inline-flex items-center justify-center gap-2 bg-[#C7D300] text-[#0F1D27] font-heading font-black px-7 py-3.5 rounded-xl hover:bg-[#b5c000] active:scale-95 transition-all shadow-xl shadow-[#C7D300]/20 text-xs sm:text-sm whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 bg-[#C7D300] text-[#0F1D27] font-bold px-5 py-3 rounded-xl hover:bg-[#b5c000] active:scale-95 transition-all shadow-lg shadow-[#C7D300]/20 text-xs sm:text-sm whitespace-nowrap"
             >
               <span>Créer mon espace vendeur</span>
-              <ArrowRight size={16} />
+              <ArrowRight size={15} />
             </Link>
             <Link
               href="/login"
-              className="inline-flex items-center justify-center px-5 py-3.5 rounded-xl text-white font-semibold text-xs bg-white/10 hover:bg-white/15 border border-white/20 transition-all text-center"
+              className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm bg-white/10 hover:bg-white/15 border border-white/20 transition-all text-center"
             >
               J&apos;ai déjà un compte
             </Link>
