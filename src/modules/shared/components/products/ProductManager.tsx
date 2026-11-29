@@ -1018,6 +1018,19 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                             ) : (
                               <span className="text-[10px] text-gray-500 italic">Marque standard</span>
                             )}
+                            {isAdmin && (
+                              <span
+                                className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${
+                                  product.isOfficialAdminStore || product.isAdminProduct || product.supplierId === "admin"
+                                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                                    : "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                                }`}
+                              >
+                                {product.isOfficialAdminStore || product.isAdminProduct || product.supplierId === "admin"
+                                  ? "Boutique Admin"
+                                  : (product.supplierName || product.supplierEmail || "Vendeur tiers")}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </td>
@@ -1514,12 +1527,30 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                       placeholder={inputCurrency === "FC" ? "Ex: 57000" : inputCurrency === "EUR" ? "Ex: 75.00" : "Ex: 199.99"}
                       className="w-full px-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-white"
                     />
-                    <div className="text-[11px] text-gray-400 min-h-[16px]">
+                    <div className="text-[11px] text-gray-400 min-h-[16px] space-y-1.5">
                       {productPrice && !isNaN(parseFloat(productPrice)) ? (
                         inputCurrency === "FC" ? (
                           <span className="text-[#C7D300] font-semibold">≈ ${(parseFloat(productPrice) / (rates?.FC || 2850)).toFixed(2)} USD</span>
                         ) : inputCurrency === "USD" ? (
-                          <span className="text-[#C7D300] font-semibold">≈ {Math.round(parseFloat(productPrice) * (rates?.FC || 2850)).toLocaleString("fr-FR")} FC</span>
+                          <>
+                            <span className="text-[#C7D300] font-semibold block">
+                              ≈ {Math.round(parseFloat(productPrice) * (rates?.FC || 2850)).toLocaleString("fr-FR")} FC
+                            </span>
+                            {parseFloat(productPrice) >= 5000 && (
+                              <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 flex items-center justify-between gap-2">
+                                <span className="text-[10px] leading-snug">
+                                  ⚠️ Montant très élevé en <strong>USD</strong>. Vouliez-vous saisir en <strong>FC</strong> ?
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setInputCurrency("FC")}
+                                  className="px-2 py-1 rounded bg-[#C7D300] text-[#0F1D27] text-[10px] font-extrabold whitespace-nowrap cursor-pointer"
+                                >
+                                  Basculer en FC
+                                </button>
+                              </div>
+                            )}
+                          </>
                         ) : (
                           <span className="text-[#C7D300] font-semibold">≈ ${(parseFloat(productPrice) / (rates?.EUR || 0.92)).toFixed(2)} USD</span>
                         )
