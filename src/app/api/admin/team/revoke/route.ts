@@ -1,9 +1,8 @@
-import { isProtectedSuperAdminEmail } from "@/server/guards";
+import { isProtectedSuperAdminEmail, requireSuperAdminCaller } from "@/server/guards";
 import { enforceRateLimit } from "@/lib/rateLimit";
 import { safeApiError } from "@/lib/sanitize";
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
-import { getServerCaller, SUPER_ADMIN_EMAILS } from "@/lib/serverAuth";
 import { recordAuditLog } from "@/server/auditLog";
 import { purgeUserAccountCompletely } from "@/lib/purgeUserAccount";
 
@@ -14,25 +13,14 @@ import { purgeUserAccountCompletely } from "@/lib/purgeUserAccount";
  */
 export async function POST(req: NextRequest) {
   try {
-  const _rl = await enforceRateLimit(req, "api:admin_team_revoke:POST", 40, 60);
-  if (_rl) return _rl;
-    const caller = await getServerCaller(req);
-    if (!caller) {
-      return NextResponse.json({ success: false, error: "Authentification requise." }, { status: 401 });
-    }
+    const _rl = await enforceRateLimit(req, "api:admin_team_revoke:POST", 40, 60);
+    if (_rl) return _rl;
 
-    const isSuperAdmin =
-      isProtectedSuperAdminEmail(caller.email) ||
-      caller.role === "SUPER_ADMIN" ||
-      caller.role === "SUPERADMIN" ||
-      caller.data?.isSuperAdmin === true;
-
-    if (!isSuperAdmin) {
-      return NextResponse.json(
-        { success: false, error: "Action réservée au Super Administrateur." },
-        { status: 403 }
-      );
+    const guard = await requireSuperAdminCaller(req);
+    if (!guard.ok || !guard.caller) {
+      return guard.errorResponse!;
     }
+    const caller = guard.caller;
 
     const body = await req.json().catch(() => ({}));
     const userId = String(body.userId || "").trim();

@@ -1,52 +1,30 @@
-import { isProtectedSuperAdminEmail } from "@/server/guards";
+import {
+  isProtectedSuperAdminEmail,
+  isSuperAdminServerCaller,
+  requireFullAdminCaller,
+} from "@/server/guards";
 import { enforceRateLimit } from "@/lib/rateLimit";
 import { safeApiError } from "@/lib/sanitize";
 import { NextResponse } from 'next/server';
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
-import { SUPER_ADMIN_EMAILS } from '@/lib/serverAuth';
 import { ensureReferralCode } from '@/lib/referrals';
 import { recordAuditLog } from '@/server/auditLog';
 import { resolveStaffPermissions, type StaffPosition } from '@/domain/permissions';
 
 export async function POST(req: Request) {
   try {
-  const _rl = await enforceRateLimit(req, "api:admin_clients_promote:POST", 40, 60);
-  if (_rl) return _rl;
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader?.startsWith('Bearer ')) {
-      return NextResponse.json({ error: 'Non autorisé: Jeton manquant' }, { status: 401 });
+    const _rl = await enforceRateLimit(req, "api:admin_clients_promote:POST", 40, 60);
+    if (_rl) return _rl;
+
+    const guard = await requireFullAdminCaller(req);
+    if (!guard.ok || !guard.caller) {
+      return guard.errorResponse!;
     }
 
-    const token = authHeader.split('Bearer ')[1];
-    let decodedToken;
-    try {
-      decodedToken = await adminAuth.verifyIdToken(token);
-    } catch (error: any) {
-      return NextResponse.json({ error: 'Jeton invalide' }, { status: 401 });
-    }
-
-    const callerUid = decodedToken.uid;
-    const callerEmail = (decodedToken.email || '').toLowerCase().trim();
-
-    // Vérifier les droits du demandeur (SuperAdmin ou Admin requis)
-    let firestoreRole: string | null = null;
-    try {
-      const userDoc = await adminDb.collection('users').doc(callerUid).get();
-      if (userDoc.exists) {
-        firestoreRole = userDoc.data()?.role;
-      }
-    } catch (dbErr) {
-      console.warn('Erreur lecture rôle:', dbErr);
-    }
-
-    const rawRole = (firestoreRole || decodedToken.role || '').toString().toUpperCase();
-    const isSuperAdminCaller = isProtectedSuperAdminEmail(callerEmail) || rawRole === 'SUPER_ADMIN' || rawRole === 'SUPERADMIN';
-    const isSubAdminCaller = ['SUB_ADMIN', 'SUBADMIN', 'ADMIN'].includes(rawRole);
-    const isAuthorizedAdmin = isSuperAdminCaller || isSubAdminCaller;
-
-    if (!isAuthorizedAdmin) {
-      return NextResponse.json({ error: 'Action interdite : Seul un Administrateur peut promouvoir ou convertir un compte.' }, { status: 403 });
-    }
+    const callerUid = guard.caller.uid;
+    const callerEmail = (guard.caller.email || '').toLowerCase().trim();
+    const rawRole = String(guard.caller.role || '').toUpperCase();
+    const isSuperAdminCaller = isSuperAdminServerCaller(guard.caller);
 
     const body = await req.json();
     const { uid, newRole, extraData = {} } = body;

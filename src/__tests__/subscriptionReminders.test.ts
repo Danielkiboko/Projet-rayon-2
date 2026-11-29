@@ -91,4 +91,44 @@ describe("1-year personalized supplier subscription reminders", () => {
     });
     expect(alreadySent).toBeNull();
   });
+
+  it("handles cron resilience window, 1-year cap, invalid dates, and XSS escaping", () => {
+    // Tolérance 3 jours si le cron a sauté J+30 (J+32 déclenche encore POST_M1)
+    const tolerantM1 = resolveSubscriptionReminder({
+      now: new Date("2026-07-17T08:00:00Z"), // +32 jours
+      endDate,
+      supplierName: "Marc",
+      shopName: "<script>alert(1)</script>",
+    });
+    expect(tolerantM1?.stage).toBe("POST_M1");
+    expect(tolerantM1?.emailHtml).not.toContain("<script>");
+    expect(tolerantM1?.emailHtml).toContain("&lt;script&gt;");
+
+    // Hors fenêtre de tolérance (+35 jours -> null)
+    const outsideWindow = resolveSubscriptionReminder({
+      now: new Date("2026-07-20T08:00:00Z"),
+      endDate,
+      supplierName: "Marc",
+      shopName: "Boutique Kivu",
+    });
+    expect(outsideWindow).toBeNull();
+
+    // Arrêt propre après 1 an (+370 jours -> null, pas de spam infini)
+    const afterOneYear = resolveSubscriptionReminder({
+      now: new Date("2027-06-20T08:00:00Z"),
+      endDate,
+      supplierName: "Marc",
+      shopName: "Boutique Kivu",
+    });
+    expect(afterOneYear).toBeNull();
+
+    // Date invalide -> null sans crash
+    const invalid = resolveSubscriptionReminder({
+      now: new Date("2026-06-15T08:00:00Z"),
+      endDate: new Date("invalid"),
+      supplierName: "Marc",
+      shopName: "Boutique Kivu",
+    });
+    expect(invalid).toBeNull();
+  });
 });
