@@ -22,6 +22,7 @@ import { Lock } from "lucide-react";
 import PricingCurrencySelector from "@/modules/shared/components/pricing/PricingCurrencySelector";
 import { optimizeImageToWebP } from "@/lib/imageOptimizer";
 import ValidationSuccessView from "@/modules/shared/components/ui/ValidationSuccessView";
+import { generateProductCode, getDisplayProductCode, normalizeProductCode } from "@/lib/productCode";
 
 interface ProductManagerProps {
   isAdmin: boolean;
@@ -91,8 +92,12 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
   const [isProcessing, setIsProcessing] = useState(false);
   const [validationSuccessMsg, setValidationSuccessMsg] = useState("");
   const [queuedProducts, setQueuedProducts] = useState<Array<{ payload: any; displayTitle: string; displayPrice: string; thumb: string }>>([]);
+  const [fetchLimit, setFetchLimit] = useState(50);
+  const [lookupLoading, setLookupLoading] = useState(false);
+  const [lookupMessage, setLookupMessage] = useState("");
+  const [isBackfillingCodes, setIsBackfillingCodes] = useState(false);
 
-  // Fetch products
+  // Fetch products (pagination progressive pour 10 000+ produits)
   useEffect(() => {
     if (!user) return;
     setIsLoading(true);
@@ -100,8 +105,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     let unsubscribe = () => {};
 
     if (isAdmin) {
-      // Admin: Fetch all products, real-time (capped to 100 recent)
-      const q = query(collection(db, "products"), orderBy("createdAt", "desc"), limit(100));
+      const q = query(collection(db, "products"), orderBy("createdAt", "desc"), limit(fetchLimit));
       unsubscribe = onSnapshot(q, (snapshot) => {
         const fetchedProducts: any[] = [];
         snapshot.forEach((docSnap) => {
@@ -114,8 +118,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
         setIsLoading(false);
       });
     } else {
-      // Supplier: Fetch only their products, real-time with onSnapshot
-      const q = query(collection(db, "products"), where("supplierId", "==", activeSupplierId), limit(100));
+      const q = query(collection(db, "products"), where("supplierId", "==", activeSupplierId), limit(fetchLimit));
       unsubscribe = onSnapshot(q, (snapshot) => {
         const prods: any[] = [];
         snapshot.forEach(docSnap => prods.push({ id: docSnap.id, ...docSnap.data() }));
@@ -135,7 +138,56 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     return () => {
       unsubscribe();
     };
-  }, [user, isAdmin, activeSupplierId]);
+  }, [user, isAdmin, activeSupplierId, fetchLimit]);
+
+  const handleDirectCodeLookup = async () => {
+    const clean = search.trim();
+    if (!clean) return;
+    setLookupLoading(true);
+    setLookupMessage("");
+    try {
+      const token = await user?.getIdToken().catch(() => null);
+      const res = await fetch(`/api/products/lookup?code=${encodeURIComponent(normalizeProductCode(clean))}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      const json = await res.json();
+      if (!res.ok || !json?.success || !json?.item) {
+        setLookupMessage(json?.error || "Aucun produit trouvé avec cet identifiant.");
+        return;
+      }
+      const found = json.item;
+      if (!isAdmin && found.supplierId !== activeSupplierId) {
+        setLookupMessage("Ce numéro appartient à une autre boutique.");
+        return;
+      }
+      setProducts((prev) => [found, ...prev.filter((p) => p.id !== found.id)]);
+      setSelectedRayonFilter("all");
+      setLookupMessage(`✅ Produit trouvé : ${getDisplayProductCode(found)}`);
+    } catch {
+      setLookupMessage("Erreur réseau lors de la recherche par N° Produit.");
+    } finally {
+      setLookupLoading(false);
+    }
+  };
+
+  const handleBackfillProductCodes = async () => {
+    if (!isAdmin || isBackfillingCodes) return;
+    setIsBackfillingCodes(true);
+    setLookupMessage("");
+    try {
+      const token = await user?.getIdToken();
+      const res = await fetch("/api/products/lookup", {
+        method: "POST",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      const json = await res.json();
+      setLookupMessage(json?.message || json?.error || "Opération terminée.");
+    } catch {
+      setLookupMessage("Erreur lors de la génération des codes.");
+    } finally {
+      setIsBackfillingCodes(false);
+    }
+  };
 
   const resetForm = (preserveCategoryAndCurrency = false) => {
     setEditingId(null);
@@ -408,8 +460,10 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
         const isOfficialStore = isAdmin || Boolean(userData?.isOfficialAdminStore || userData?.isAdminSupplier || SUPER_ADMIN_EMAILS.includes(userEmail));
 
         for (const item of itemsToPublish) {
+          const generatedCode = generateProductCode(item.payload.rayon || item.payload.category);
           await addDoc(collection(db, "products"), {
             ...item.payload,
+            productCode: generatedCode,
             supplierId: activeSupplierId || user.uid,
             supplierName: isOfficialStore 
               ? (userData?.displayName || "Rayons Officiel (Admin)") 
@@ -613,7 +667,17 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
   const filteredProducts = products.filter(p => {
     const title = getTitle(p.title).toLowerCase();
     const brand = (p.brand || "").toLowerCase();
-    const matchesSearch = title.includes(search.toLowerCase()) || brand.includes(search.toLowerCase());
+    const code = getDisplayProductCode(p).toLowerCase();
+    const pid = String(p.id || "").toLowerCase();
+    const q = search.trim().toLowerCase();
+    const normQ = normalizeProductCode(search).toLowerCase();
+    const matchesSearch =
+      !q ||
+      title.includes(q) ||
+      brand.includes(q) ||
+      code.includes(q) ||
+      code.includes(normQ) ||
+      pid.includes(q);
     if (!matchesSearch) return false;
 
     if (selectedRayonFilter === "all") return true;
@@ -752,17 +816,54 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
         />
       ) : (
       <div className="bg-white/5 border border-white/10 rounded-2xl shadow-sm overflow-hidden">
-        <div className="p-4 border-b border-white/10 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
-          <div className="relative max-w-sm w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-            <input
-              type="text"
-              placeholder="Rechercher par titre ou marque..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-white text-sm transition-all"
-            />
+        <div className="p-4 border-b border-white/10 flex flex-col gap-3">
+          <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+            <div className="flex items-center gap-2 max-w-lg w-full">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <input
+                  type="text"
+                  placeholder="Titre, marque ou N° Produit (ex: RY-C48291)..."
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    if (lookupMessage) setLookupMessage("");
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleDirectCodeLookup();
+                    }
+                  }}
+                  className="w-full pl-10 pr-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-white text-sm transition-all"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={handleDirectCodeLookup}
+                disabled={lookupLoading || !search.trim()}
+                className="px-3.5 py-2 bg-[#C7D300] hover:bg-[#B5C000] disabled:opacity-40 text-[#0F1D27] text-xs font-extrabold rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                title="Recherche directe sur toute la base (même parmi 10 000+ produits)"
+              >
+                {lookupLoading ? "Recherche..." : "Chercher N°"}
+              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={handleBackfillProductCodes}
+                  disabled={isBackfillingCodes}
+                  className="hidden md:inline-flex px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  title="Attribuer un N° RY- à tous les anciens produits"
+                >
+                  {isBackfillingCodes ? "Génération..." : "Générer N° RY-"}
+                </button>
+              )}
+            </div>
+            {lookupMessage && (
+              <p className="text-xs font-semibold text-[#C7D300]">{lookupMessage}</p>
+            )}
           </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
 
           {/* Multi-Rayon Filter Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1.5 scrollbar-none">
@@ -844,6 +945,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
               </button>
             )}
           </div>
+          </div>
         </div>
 
         {/* Desktop Table (≥ md) */}
@@ -896,13 +998,27 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                       <td className="p-4 font-semibold text-white">
                         <div className="flex flex-col">
                           <span className="line-clamp-1">{getTitle(product.title)}</span>
-                          {product.brand ? (
-                            <span className="text-[11px] font-bold text-gray-400 tracking-wider uppercase mt-0.5">
-                              🏷️ {product.brand}
-                            </span>
-                          ) : (
-                            <span className="text-[10px] text-gray-500 italic mt-0.5">Marque standard</span>
-                          )}
+                          <div className="flex items-center flex-wrap gap-1.5 mt-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const code = getDisplayProductCode(product);
+                                navigator.clipboard?.writeText(code).catch(() => {});
+                                setLookupMessage(`📋 Code copié : ${code}`);
+                              }}
+                              className="px-1.5 py-0.5 rounded bg-[#C7D300]/15 border border-[#C7D300]/30 text-[#C7D300] font-mono text-[10px] font-bold hover:bg-[#C7D300]/25 transition-colors cursor-pointer"
+                              title="Cliquer pour copier le N° Produit"
+                            >
+                              {getDisplayProductCode(product)}
+                            </button>
+                            {product.brand ? (
+                              <span className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
+                                🏷️ {product.brand}
+                              </span>
+                            ) : (
+                              <span className="text-[10px] text-gray-500 italic">Marque standard</span>
+                            )}
+                          </div>
                         </div>
                       </td>
                       <td className="p-4">
@@ -1010,6 +1126,22 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
           </table>
         </div>
 
+        {/* Pagination progressive pour gérer 10 000+ produits sans ralentir l'écran */}
+        {!isLoading && products.length >= fetchLimit && (
+          <div className="p-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 bg-black/15">
+            <p className="text-xs text-gray-400">
+              Affichage des <strong className="text-white">{products.length}</strong> produits les plus récents. Utilisez <strong className="text-[#C7D300]">Chercher N°</strong> pour retrouver instantanément n&apos;importe quel article parmi 10 000+.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFetchLimit((prev) => prev + 50)}
+              className="px-4 py-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Charger +50 produits
+            </button>
+          </div>
+        )}
+
         {/* Mobile Product Cards (< md) */}
         <div className="md:hidden divide-y divide-white/5">
           {isLoading ? (
@@ -1044,11 +1176,16 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                         </h4>
                         <span className="shrink-0 scale-90 origin-top-right">{getRayonBadge(product)}</span>
                       </div>
-                      {product.brand && (
-                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-0.5">
-                          🏷️ {product.brand}
-                        </p>
-                      )}
+                      <div className="flex items-center flex-wrap gap-1.5 mt-1">
+                        <span className="px-1.5 py-0.5 rounded bg-[#C7D300]/15 border border-[#C7D300]/30 text-[#C7D300] font-mono text-[10px] font-bold">
+                          {getDisplayProductCode(product)}
+                        </span>
+                        {product.brand && (
+                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                            🏷️ {product.brand}
+                          </p>
+                        )}
+                      </div>
                       <div className="flex items-baseline gap-2 mt-1">
                         <span className="text-base font-extrabold text-white">{formatPrice(product.price)}</span>
                         {product.purchasePrice !== undefined && Number(product.purchasePrice) > 0 && (

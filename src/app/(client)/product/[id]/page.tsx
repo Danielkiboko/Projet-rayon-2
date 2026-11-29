@@ -31,6 +31,7 @@ import { LanguageSelector } from "@/modules/shared/components/LanguageSelector";
 import { doc, getDoc, collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { evaluateProductVerification } from "@/lib/productVerification";
+import { getDisplayProductCode } from "@/lib/productCode";
 import { DirectBuyModal } from "@/modules/client/components/DirectBuyModal";
 import { ProductCard } from "@/modules/rayons/shared/ProductCard";
 import { RayonsLogo } from "@/modules/shared/components/brand/RayonsLogo";
@@ -484,10 +485,24 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
 
           {/* Colonne Infos & Achat */}
           <div className="lg:w-7/12 flex flex-col">
-            <div className="flex flex-wrap items-center gap-3 mb-2">
+            <div className="flex flex-wrap items-center gap-2.5 mb-2">
               <span className="text-[#C7D300] text-sm font-bold tracking-wider uppercase">
                 {productData.brand || productData.supplierName || "Rayons"}
               </span>
+              {getDisplayProductCode(productData) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const code = getDisplayProductCode(productData);
+                    navigator.clipboard?.writeText(code).catch(() => {});
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-mono font-bold text-white transition-colors cursor-pointer"
+                  title="Cliquer pour copier le N° Produit"
+                >
+                  <span className="text-[#C7D300]">N°</span>
+                  <span>{getDisplayProductCode(productData)}</span>
+                </button>
+              )}
 
               {/* Dynamic Verification Status */}
               {(() => {

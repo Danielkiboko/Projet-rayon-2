@@ -18,6 +18,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { getDisplayProductCode, isProductCodeQuery, normalizeProductCode } from "@/lib/productCode";
 
 interface UniversalSearchBarProps {
   products?: any[];
@@ -44,12 +45,24 @@ export function UniversalSearchBar({ products = [], properties = [] }: Universal
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleSearchSubmit = (e?: React.FormEvent) => {
+  const handleSearchSubmit = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const cleanQuery = query.trim();
     if (!cleanQuery) return;
 
     setIsOpen(false);
+
+    // Recherche directe O(1) par Numéro Produit (ex: RY-C48291 ou #RY-M73912) parmi 10 000+ articles
+    if (isProductCodeQuery(cleanQuery)) {
+      try {
+        const res = await fetch(`/api/products/lookup?code=${encodeURIComponent(normalizeProductCode(cleanQuery))}`);
+        const data = await res.json();
+        if (res.ok && data?.success && data?.url) {
+          router.push(data.url);
+          return;
+        }
+      } catch {}
+    }
 
     if (selectedRayon === "immo") {
       router.push(`/rayon/immo?search=${encodeURIComponent(cleanQuery)}`);
@@ -93,11 +106,20 @@ export function UniversalSearchBar({ products = [], properties = [] }: Universal
 
   // Compute live matching items
   const cleanQ = query.trim().toLowerCase();
+  const normalizedCodeQ = normalizeProductCode(query).toLowerCase();
   const matchingProducts = cleanQ.length >= 2 ? products.filter(p => {
     const title = (p.title?.fr || p.title?.en || p.title || "").toString().toLowerCase();
     const brand = (p.brand || "").toString().toLowerCase();
     const cat = (p.category || "").toString().toLowerCase();
-    return title.includes(cleanQ) || brand.includes(cleanQ) || cat.includes(cleanQ);
+    const code = getDisplayProductCode(p).toLowerCase();
+    const pid = String(p.id || "").toLowerCase();
+    return (
+      title.includes(cleanQ) ||
+      brand.includes(cleanQ) ||
+      cat.includes(cleanQ) ||
+      code.includes(normalizedCodeQ) ||
+      pid.includes(cleanQ)
+    );
   }).slice(0, 4) : [];
 
   const matchingProperties = cleanQ.length >= 2 ? properties.filter(p => {

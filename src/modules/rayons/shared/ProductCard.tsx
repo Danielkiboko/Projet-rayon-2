@@ -6,6 +6,7 @@ import { evaluateProductVerification } from "@/lib/productVerification";
 import { useCart } from "@/context/CartContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import { LanguageCode } from "@/context/LanguageContext";
+import { getDisplayProductCode } from "@/lib/productCode";
 
 interface ProductCardProps {
   product: any;
@@ -119,11 +120,21 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
       {/* Product Info */}
       <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
         <div>
-          {/* Brand & Verification Badge */}
+          {/* Brand & Product Code + Verification Badge */}
           <div className="flex items-center justify-between gap-1 mb-1">
-            <span className="text-gray-400 text-[9px] sm:text-[10px] font-bold tracking-wider truncate max-w-[55%]">
-              {product.brand || "Marque"}
-            </span>
+            <div className="flex items-center gap-1 min-w-0 max-w-[65%]">
+              <span className="text-gray-400 text-[9px] sm:text-[10px] font-bold tracking-wider truncate">
+                {product.brand || "Marque"}
+              </span>
+              {getDisplayProductCode(product) && (
+                <span
+                  className="px-1 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[8px] font-bold shrink-0"
+                  title={`N° Produit : ${getDisplayProductCode(product)}`}
+                >
+                  {getDisplayProductCode(product)}
+                </span>
+              )}
+            </div>
             
             {/* Verification Badge (compact) */}
             {verification.badgeType === "admin_official" ? (
