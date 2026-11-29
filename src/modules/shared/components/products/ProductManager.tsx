@@ -708,9 +708,9 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl font-bold text-white tracking-tight">
             {isAdmin ? "Gestion des Produits" : "Mes Produits & Logistique"}
           </h1>
           <p className="text-sm text-gray-400 mt-1">
@@ -948,28 +948,28 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
           </div>
         </div>
 
-        {/* Desktop Table (≥ md) */}
+        {/* Desktop Table (≥ md) — Compact Executive SaaS */}
         <div className="hidden md:block overflow-x-auto">
-          <table className="w-full min-w-[760px] text-left border-collapse">
+          <table className="w-full min-w-[720px] text-left border-collapse">
             <thead>
-              <tr className="bg-white/5 text-xs uppercase tracking-wider text-gray-400 font-semibold">
-                <th className="p-4 w-16">Image</th>
-                <th className="p-4">Produit & Marque</th>
-                <th className="p-4">Rayon</th>
-                <th className="p-4">Stock (Logistique)</th>
-                <th className="p-4">Prix</th>
-                <th className="p-4">Statut</th>
-                <th className="p-4 text-right">Actions</th>
+              <tr className="bg-white/[0.04] text-[10px] uppercase tracking-wider text-gray-400 font-semibold border-b border-white/[0.06]">
+                <th className="px-3 py-2.5 w-12">Img</th>
+                <th className="px-3 py-2.5">Produit &amp; N°</th>
+                <th className="px-3 py-2.5">Rayon</th>
+                <th className="px-3 py-2.5">Stock</th>
+                <th className="px-3 py-2.5">Prix</th>
+                <th className="px-3 py-2.5">Statut</th>
+                <th className="px-3 py-2.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-sm text-gray-300">
+            <tbody className="text-xs text-gray-300 divide-y divide-white/[0.05]">
               {isLoading ? (
                 <tr>
-                  <td colSpan={7} className="p-12 text-center text-gray-500 font-medium">Chargement...</td>
+                  <td colSpan={7} className="p-8 text-center text-gray-500 text-xs">Chargement...</td>
                 </tr>
               ) : filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-12 text-center text-gray-500 font-medium">
+                  <td colSpan={7} className="p-8 text-center text-gray-500 text-xs">
                     Aucun produit trouvé.
                   </td>
                 </tr>
@@ -982,23 +982,23 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                   return (
                     <tr 
                       key={product.id} 
-                      className={`border-b border-white/5 hover:bg-white/5 transition-colors group ${
-                        isLowStock ? "bg-red-500/[0.04] border-l-4 border-l-red-500" : ""
+                      className={`hover:bg-white/[0.04] transition-colors group ${
+                        isLowStock ? "bg-red-500/[0.03] border-l-2 border-l-red-500" : ""
                       }`}
                     >
-                      <td className="p-4">
-                        <div className="w-12 h-12 bg-white/5 rounded-lg overflow-hidden border border-white/10 flex items-center justify-center shrink-0">
+                      <td className="px-3 py-2">
+                        <div className="w-9 h-9 bg-white/5 rounded-lg overflow-hidden border border-white/10 flex items-center justify-center shrink-0">
                           {(product.image || product.imageUrl || product.images?.[0]) ? (
-                            <img src={product.image || product.imageUrl || product.images?.[0]} alt="produit" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                            <img src={product.image || product.imageUrl || product.images?.[0]} alt="produit" className="w-full h-full object-cover" />
                           ) : (
-                            <Package size={16} className="text-primary-light" />
+                            <Package size={14} className="text-primary-light" />
                           )}
                         </div>
                       </td>
-                      <td className="p-4 font-semibold text-white">
-                        <div className="flex flex-col">
-                          <span className="line-clamp-1">{getTitle(product.title)}</span>
-                          <div className="flex items-center flex-wrap gap-1.5 mt-1">
+                      <td className="px-3 py-2 max-w-[280px]">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="font-semibold text-white text-xs line-clamp-1">{getTitle(product.title)}</span>
+                          <div className="flex items-center flex-wrap gap-1">
                             <button
                               type="button"
                               onClick={() => {
@@ -1006,127 +1006,116 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                                 navigator.clipboard?.writeText(code).catch(() => {});
                                 setLookupMessage(`📋 Code copié : ${code}`);
                               }}
-                              className="px-1.5 py-0.5 rounded bg-[#C7D300]/15 border border-[#C7D300]/30 text-[#C7D300] font-mono text-[10px] font-bold hover:bg-[#C7D300]/25 transition-colors cursor-pointer"
+                              className="px-1.5 py-0.5 rounded bg-[#C7D300]/15 border border-[#C7D300]/30 text-[#C7D300] font-mono text-[9px] font-bold hover:bg-[#C7D300]/25 transition-colors cursor-pointer"
                               title="Cliquer pour copier le N° Produit"
                             >
                               {getDisplayProductCode(product)}
                             </button>
-                            {product.brand ? (
-                              <span className="text-[11px] font-bold text-gray-400 tracking-wider uppercase">
-                                🏷️ {product.brand}
+                            {product.brand && (
+                              <span className="text-[10px] text-gray-400 truncate max-w-[110px]">
+                                {product.brand}
                               </span>
-                            ) : (
-                              <span className="text-[10px] text-gray-500 italic">Marque standard</span>
                             )}
                             {isAdmin && (
                               <span
-                                className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${
+                                className={`px-1.5 py-0.5 rounded text-[9px] font-semibold border truncate max-w-[120px] ${
                                   product.isOfficialAdminStore || product.isAdminProduct || product.supplierId === "admin"
-                                    ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
-                                    : "bg-sky-500/15 text-sky-300 border-sky-500/30"
+                                    ? "bg-amber-500/10 text-amber-300 border-amber-500/25"
+                                    : "bg-sky-500/10 text-sky-300 border-sky-500/25"
                                 }`}
                               >
                                 {product.isOfficialAdminStore || product.isAdminProduct || product.supplierId === "admin"
                                   ? "Boutique Admin"
-                                  : (product.supplierName || product.supplierEmail || "Vendeur tiers")}
+                                  : (product.supplierName || product.supplierEmail || "Vendeur")}
                               </span>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="p-4">
-                        {getRayonBadge(product)}
+                      <td className="px-3 py-2 whitespace-nowrap">
+                        <span className="scale-90 origin-left inline-block">{getRayonBadge(product)}</span>
                       </td>
-                      <td className="p-4">
+                      <td className="px-3 py-2 whitespace-nowrap">
                         {isOutOfStock ? (
-                          <div className="flex flex-col gap-1">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black bg-red-500/25 text-red-300 border border-red-500/50 shadow-sm animate-pulse">
-                              <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                              Rupture Totale (0 pc)
-                            </span>
-                            <span className="text-[10px] text-red-400 font-bold uppercase tracking-wider">
-                              Réassort urgent requis
-                            </span>
-                          </div>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-500/20 text-red-300 border border-red-500/40">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                            Rupture (0)
+                          </span>
                         ) : isLowStock ? (
-                          <div className="flex flex-col gap-1">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black bg-red-500/20 text-red-400 border border-red-500/40 shadow-sm animate-pulse">
-                              <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                              Moins de 10 pcs ({stockNum} rest.)
-                            </span>
-                            <span className="text-[10px] text-red-300/80 font-semibold">
-                              Signal rouge (&lt; 10 pcs)
-                            </span>
-                          </div>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-500/15 text-red-300 border border-red-500/30">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                            {stockNum} pcs (bas)
+                          </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            {stockNum} pièces
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                            {stockNum} pcs
                           </span>
                         )}
                       </td>
-                      <td className="p-4">
+                      <td className="px-3 py-2 whitespace-nowrap tabular-nums">
                         <div className="flex flex-col">
-                          <span className="font-bold text-white text-sm">{formatPrice(product.price)}</span>
-                          {product.purchasePrice !== undefined && Number(product.purchasePrice) > 0 ? (
-                            <div className="flex flex-col text-[11px] mt-0.5 space-y-0.5">
-                              <span className="text-gray-400">Capital: {formatPrice(product.purchasePrice)}</span>
+                          <span className="font-bold text-white text-xs">{formatPrice(product.price)}</span>
+                          {product.purchasePrice !== undefined && Number(product.purchasePrice) > 0 && (
+                            <span className="text-[10px] text-gray-400">
+                              Cap. {formatPrice(product.purchasePrice)} ·{" "}
                               <span className={Number(product.price) - Number(product.purchasePrice) >= 0 ? "text-emerald-400 font-semibold" : "text-red-400 font-semibold"}>
-                                Intérêt: {Number(product.price) - Number(product.purchasePrice) >= 0 ? "+" : ""}{formatPrice(Number(product.price) - Number(product.purchasePrice))}
+                                {Number(product.price) - Number(product.purchasePrice) >= 0 ? "+" : ""}
+                                {formatPrice(Number(product.price) - Number(product.purchasePrice))}
                               </span>
-                            </div>
-                          ) : (
-                            <span className="text-[10px] text-gray-500 italic mt-0.5">Capital non renseigné</span>
+                            </span>
                           )}
                         </div>
                       </td>
-                      <td className="p-4">
+                      <td className="px-3 py-2 whitespace-nowrap">
                         {product.status === "pending_approval" || product.status === "PENDING_APPROVAL" ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-orange-500/10 text-orange-500 uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">
                             En attente
                           </span>
                         ) : product.status === "published" || product.status === "Disponible" ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-green-500/10 text-green-500 uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
                             Publié
                           </span>
                         ) : product.status === "REJECTED" ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-red-500/10 text-red-500 uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-red-500/15 text-red-400 border border-red-500/25">
                             Rejeté
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-white/10 text-gray-300 uppercase tracking-wider">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/10 text-gray-300">
                             {product.status || "Brouillon"}
                           </span>
                         )}
                       </td>
-                      <td className="p-4 text-right whitespace-nowrap">
+                      <td className="px-3 py-2 text-right whitespace-nowrap">
                         {isAdmin && (product.status !== "published" && product.status !== "Disponible") && (
                           <>
                             <button 
                               onClick={() => handleApproveProduct(product.id)}
                               title="Approuver et Publier"
-                              className="inline-flex p-2 bg-white/5 text-orange-500 hover:text-white rounded-lg hover:bg-green-500 transition-colors border border-transparent hover:border-green-500 mr-2"
+                              className="inline-flex p-1.5 bg-white/5 text-amber-400 hover:text-white rounded-lg hover:bg-emerald-600 transition-colors mr-1 cursor-pointer"
                             >
-                              <CheckCircle size={18} />
+                              <CheckCircle size={14} />
                             </button>
                             <button 
                               onClick={() => handleRejectProduct(product.id)}
                               title="Rejeter"
-                              className="inline-flex p-2 bg-white/5 text-red-500 hover:text-white rounded-lg hover:bg-red-500 transition-colors border border-transparent hover:border-red-500 mr-2"
+                              className="inline-flex p-1.5 bg-white/5 text-red-400 hover:text-white rounded-lg hover:bg-red-600 transition-colors mr-1 cursor-pointer"
                             >
-                              <XCircle size={18} />
+                              <XCircle size={14} />
                             </button>
                           </>
                         )}
                         <button 
                           onClick={() => openEditModal(product)}
-                          className="inline-flex p-2 bg-white/5 text-gray-400 hover:text-white rounded-lg hover:bg-blue-600 transition-colors border border-transparent hover:border-blue-600 mr-2"
+                          title="Modifier"
+                          className="inline-flex p-1.5 bg-white/5 text-gray-400 hover:text-[#0F1D27] rounded-lg hover:bg-[#C7D300] transition-colors mr-1 cursor-pointer"
                         >
-                          <Edit2 size={18} />
+                          <Edit2 size={14} />
                         </button>
                         <button 
                           onClick={() => handleDeleteProduct(product.id)}
-                          className="inline-flex p-2 bg-white/5 text-gray-400 hover:text-white rounded-lg hover:bg-red-600 transition-colors border border-transparent hover:border-red-600"
+                          title="Supprimer"
+                          className="inline-flex p-1.5 bg-white/5 text-gray-400 hover:text-white rounded-lg hover:bg-red-600 transition-colors cursor-pointer"
                         >
                           <Trash2 size={18} />
                         </button>
