@@ -37,8 +37,8 @@ export default function AlibabaClientBottomNav({
         href="/"
         className="flex flex-col items-center justify-center flex-1 py-1 text-gray-500 hover:text-gray-900 transition-colors"
       >
-        <Home size={20} strokeWidth={pathname === "/" ? 2.5 : 1.8} className={pathname === "/" ? "text-[#FF6600]" : "text-gray-500"} />
-        <span className={`text-[10px] mt-0.5 font-medium ${pathname === "/" ? "text-[#FF6600] font-bold" : "text-gray-600"}`}>
+        <Home size={20} strokeWidth={pathname === "/" ? 2.5 : 1.8} className={pathname === "/" ? "text-[#0F1D27]" : "text-gray-500"} />
+        <span className={`text-[10px] mt-0.5 font-medium ${pathname === "/" ? "text-[#0F1D27] font-bold" : "text-gray-600"}`}>
           {t("nav.home")}
         </span>
       </Link>
@@ -59,7 +59,7 @@ export default function AlibabaClientBottomNav({
           <MessageSquare 
             size={20} 
             strokeWidth={isMessagesActive ? 2.5 : 1.8} 
-            className={isMessagesActive ? "text-[#FF6600]" : "text-gray-500"} 
+            className={isMessagesActive ? "text-[#0F1D27]" : "text-gray-500"} 
           />
           {unreadMessagesCount > 0 && (
             <span className="absolute -top-1.5 -right-3 bg-[#FF3B30] text-white text-[9px] font-black px-1.5 py-0.2 rounded-full min-w-[17px] text-center shadow-xs">
@@ -67,7 +67,7 @@ export default function AlibabaClientBottomNav({
             </span>
           )}
         </div>
-        <span className={`text-[10px] mt-0.5 font-medium ${isMessagesActive ? "text-[#FF6600] font-bold" : "text-gray-600"}`}>
+        <span className={`text-[10px] mt-0.5 font-medium ${isMessagesActive ? "text-[#0F1D27] font-bold" : "text-gray-600"}`}>
           {t("nav.messages")}
         </span>
       </button>
@@ -79,16 +79,16 @@ export default function AlibabaClientBottomNav({
         className="flex flex-col items-center justify-center flex-1 py-1 text-gray-500 hover:text-gray-900 transition-colors relative cursor-pointer"
       >
         <div className="relative">
-          <ShoppingCart size={20} strokeWidth={1.8} className={effectivePendingCount > 0 ? "text-[#FF6600]" : "text-gray-500"} />
+          <ShoppingCart size={20} strokeWidth={1.8} className={effectivePendingCount > 0 ? "text-[#0F1D27]" : "text-gray-500"} />
           {cartBadgeCount > 0 && (
             <span className={`absolute -top-1.5 -right-2.5 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full min-w-[16px] text-center shadow-xs ${
-              effectivePendingCount > 0 ? "bg-[#FF6600] animate-pulse" : "bg-gray-700"
+              effectivePendingCount > 0 ? "bg-[#C7D300] animate-pulse" : "bg-gray-700"
             }`}>
               {cartBadgeCount}
             </span>
           )}
         </div>
-        <span className={`text-[10px] mt-0.5 font-medium ${effectivePendingCount > 0 ? "text-[#FF6600] font-bold" : "text-gray-600"}`}>
+        <span className={`text-[10px] mt-0.5 font-medium ${effectivePendingCount > 0 ? "text-[#0F1D27] font-bold" : "text-gray-600"}`}>
           {t("nav.cart")}
         </span>
       </button>
@@ -105,8 +105,8 @@ export default function AlibabaClientBottomNav({
         }}
         className="flex flex-col items-center justify-center flex-1 py-1 transition-colors cursor-pointer"
       >
-        <User size={20} strokeWidth={isProfileActive ? 2.5 : 1.8} className={isProfileActive ? "text-[#FF6600]" : "text-gray-500"} />
-        <span className={`text-[10px] mt-0.5 font-medium ${isProfileActive ? "text-[#FF6600] font-bold" : "text-gray-600"}`}>
+        <User size={20} strokeWidth={isProfileActive ? 2.5 : 1.8} className={isProfileActive ? "text-[#0F1D27]" : "text-gray-500"} />
+        <span className={`text-[10px] mt-0.5 font-medium ${isProfileActive ? "text-[#0F1D27] font-bold" : "text-gray-600"}`}>
           {t("nav.profile")}
         </span>
       </button>

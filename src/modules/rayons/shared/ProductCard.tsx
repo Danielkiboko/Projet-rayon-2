@@ -57,7 +57,7 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: (index % 4) * 0.08, duration: 0.4 }}
-      className="bg-white rounded-xl sm:rounded-2xl border border-gray-100 shadow-xs overflow-hidden hover:shadow-md transition-all group flex flex-col h-full"
+      className="rayons-card overflow-hidden group flex flex-col h-full"
     >
       {/* Product Image — compact, centrée et non zoomée */}
       <div

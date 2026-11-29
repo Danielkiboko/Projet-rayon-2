@@ -238,7 +238,7 @@ export function ChatBox({
   if (isLoading) {
     return (
       <div className="flex-1 flex items-center justify-center bg-[#F9FAFB]">
-        <Loader2 className="w-7 h-7 text-[#FF6600] animate-spin" />
+        <Loader2 className="w-7 h-7 text-[#0F1D27] animate-spin" />
       </div>
     );
   }
@@ -294,7 +294,7 @@ export function ChatBox({
                     className={`px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl shadow-2xs text-xs sm:text-sm leading-relaxed w-full ${
                       isMe 
                         ? (msg.type === 'proforma' 
-                            ? 'bg-[#FF6600] text-white rounded-tr-xs' 
+                            ? 'bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] rounded-tr-xs' 
                             : 'bg-[#FFF3E0] text-gray-900 border border-[#FFE0B2] rounded-tr-xs')
                         : (msg.type === 'proforma' 
                             ? 'bg-white border-2 border-amber-400 text-gray-900 rounded-tl-xs shadow-xs' 
@@ -306,7 +306,7 @@ export function ChatBox({
                       <div className="flex flex-col space-y-2.5 w-full sm:min-w-[260px] text-xs">
                         <div className="font-bold border-b border-amber-200 pb-1.5 flex items-center justify-between text-amber-900">
                           <span className="flex items-center gap-1.5 font-black uppercase text-[11px] tracking-wider">
-                            <FileText size={15} className="text-[#FF6600]" /> Facture Proforma Offcielle
+                            <FileText size={15} className="text-[#0F1D27]" /> Facture Proforma Offcielle
                           </span>
                           {msg.proforma.status === 'paid' && (
                             <span className="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">
@@ -339,7 +339,7 @@ export function ChatBox({
                           </div>
                           <div className="flex justify-between font-bold border-t border-gray-200 pt-1 text-xs">
                             <span className="text-gray-900">Total à régler :</span>
-                            <span className="text-[#FF6600] font-black text-sm">
+                            <span className="text-[#0F1D27] font-black text-sm">
                               {formatPrice(Number(msg.proforma.totalPrice || msg.proforma.price) + Number(msg.proforma.deliveryFee ?? 3))}
                             </span>
                           </div>
@@ -422,7 +422,7 @@ export function ChatBox({
             onClick={() => {
               setNewMessage("Bonjour, pouvez-vous m'envoyer une facture proforma pour ce produit avec vos meilleurs délais de livraison ?");
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200/80 text-[11px] font-bold text-[#FF6600] transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#C7D300]/15 hover:bg-[#C7D300]/20 border border-[#C7D300]/40 text-[11px] font-bold text-[#0F1D27] transition-colors cursor-pointer shrink-0"
           >
             <Sparkles size={13} />
             <span>Demander une Proforma / Devis</span>
@@ -495,7 +495,7 @@ export function ChatBox({
             <button
               type="submit"
               disabled={!newMessage.trim() || isSending}
-              className="ml-auto px-5 py-2 bg-gray-900 hover:bg-[#FF6600] text-white text-xs font-bold rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-98 flex items-center gap-1.5"
+              className="ml-auto px-5 py-2 bg-gray-900 hover:bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] text-xs font-bold rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-98 flex items-center gap-1.5"
             >
               {isSending ? (
                 <>

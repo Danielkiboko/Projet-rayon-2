@@ -286,7 +286,7 @@ export default function ProductDetails({ params }: { params: Promise<{ id: strin
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-4">
         <div className="max-w-md w-full bg-white rounded-3xl border border-gray-200/90 shadow-sm p-8 text-center flex flex-col items-center">
-          <div className="w-16 h-16 rounded-2xl bg-orange-50 text-[#FF6600] border border-orange-200/60 flex items-center justify-center mb-4">
+          <div className="w-16 h-16 rounded-2xl bg-[#C7D300]/15 text-[#0F1D27] border border-[#C7D300]/40 flex items-center justify-center mb-4">
             <PackageOpen size={32} />
           </div>
           <h2 className="text-xl font-black text-gray-900 mb-2">Produit non disponible</h2>

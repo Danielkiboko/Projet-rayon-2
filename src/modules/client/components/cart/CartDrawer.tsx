@@ -422,7 +422,7 @@ export function CartDrawer() {
                     <Link
                       href="/login"
                       onClick={closeCart}
-                      className="px-5 py-2.5 bg-[#FF6600] text-white text-xs font-bold rounded-xl hover:bg-[#e65c00] transition-colors"
+                      className="px-5 py-2.5 bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] text-xs font-bold rounded-xl hover:bg-[#B5C000] transition-colors"
                     >
                       Se connecter
                     </Link>
@@ -430,7 +430,7 @@ export function CartDrawer() {
                 ) : isLoadingProformas ? (
                   /* Loading State */
                   <div className="py-12 text-center text-gray-400 flex flex-col items-center justify-center">
-                    <Loader2 size={24} className="animate-spin text-[#FF6600] mb-2" />
+                    <Loader2 size={24} className="animate-spin text-[#0F1D27] mb-2" />
                     <span className="text-xs">Chargement de vos proformas en attente...</span>
                   </div>
                 ) : pendingProformas.length === 0 ? (
@@ -446,7 +446,7 @@ export function CartDrawer() {
                     <Link
                       href="/"
                       onClick={closeCart}
-                      className="px-5 py-2.5 bg-[#FF6600] text-white text-xs font-bold rounded-xl hover:bg-[#e65c00] transition-colors"
+                      className="px-5 py-2.5 bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] text-xs font-bold rounded-xl hover:bg-[#B5C000] transition-colors"
                     >
                       Explorer les Rayons & Contacter les Vendeurs
                     </Link>
@@ -466,7 +466,7 @@ export function CartDrawer() {
                           <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-gray-100">
                             <div>
                               <div className="flex items-center gap-1 text-[11px] font-bold text-gray-700">
-                                <Store size={12} className="text-[#FF6600]" />
+                                <Store size={12} className="text-[#0F1D27]" />
                                 <span className="truncate">{pf.supplierName || "Fournisseur Certifié"}</span>
                               </div>
                               <h4 className="font-bold text-gray-900 text-xs mt-0.5 leading-snug">
@@ -502,7 +502,7 @@ export function CartDrawer() {
                           <div className="pt-1 flex items-center justify-between gap-2">
                             <div>
                               <span className="text-[10px] text-gray-400 block">Total à payer :</span>
-                              <span className="font-black text-[#FF6600] text-sm sm:text-base">
+                              <span className="font-black text-[#0F1D27] text-sm sm:text-base">
                                 {formatPrice(pf.grandTotal)}
                               </span>
                             </div>
@@ -551,7 +551,7 @@ export function CartDrawer() {
                 <div className="p-4 bg-gray-50 border-t border-gray-200 shrink-0 space-y-2">
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-gray-500 font-medium">Total proformas en attente ({pendingProformas.length}) :</span>
-                    <span className="font-extrabold text-[#FF6600] text-sm">{formatPrice(totalProformasSum)}</span>
+                    <span className="font-extrabold text-[#0F1D27] text-sm">{formatPrice(totalProformasSum)}</span>
                   </div>
                   <Link
                     href="/dashboard/client?tab=proformas"

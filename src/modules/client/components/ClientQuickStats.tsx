@@ -65,7 +65,7 @@ export default function ClientQuickStats({
       value: unreadMessagesCount,
       subtext: unreadMessagesCount > 0 ? "Nouveaux messages reçus" : "Discussions & négociations directes",
       icon: MessageSquare,
-      iconBg: "bg-orange-50 text-[#FF6600] border border-orange-200/60",
+      iconBg: "bg-[#C7D300]/15 text-[#0F1D27] border border-[#C7D300]/40",
       cardBorder: "hover:border-orange-300",
       badgeCls: unreadMessagesCount > 0 ? "bg-red-50 text-red-600 border-red-200 animate-pulse font-bold" : "bg-gray-100 text-gray-600 border-gray-200",
       activeBadge: unreadMessagesCount > 0 ? `${unreadMessagesCount} non lu(s)` : "En direct",

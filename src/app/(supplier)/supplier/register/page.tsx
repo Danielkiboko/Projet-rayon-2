@@ -526,7 +526,7 @@ export default function SupplierRegisterPage() {
       <div className="w-full lg:w-7/12 flex flex-col justify-center px-4 sm:px-12 lg:px-16 py-8">
         <div className="max-w-xl w-full mx-auto">
           
-          <Link href="/" className="inline-flex items-center text-xs font-bold text-gray-500 hover:text-[#FF6600] mb-5 transition-colors">
+          <Link href="/" className="inline-flex items-center text-xs font-bold text-gray-500 hover:text-[#0F1D27] mb-5 transition-colors">
             <ArrowLeft size={16} className="mr-1.5" /> Retourner aux Rayons
           </Link>
 
@@ -534,7 +534,7 @@ export default function SupplierRegisterPage() {
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
             <div className="flex items-center gap-2">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
-                step === 1 ? "bg-[#FF6600] text-white shadow-xs" : "bg-emerald-500 text-white"
+                step === 1 ? "bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] shadow-xs" : "bg-emerald-500 text-white"
               }`}>
                 {step > 1 ? "✓" : "1"}
               </div>
@@ -548,7 +548,7 @@ export default function SupplierRegisterPage() {
 
             <div className="flex items-center gap-2">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
-                step === 2 ? "bg-[#FF6600] text-white shadow-xs" : "bg-gray-100 text-gray-400"
+                step === 2 ? "bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] shadow-xs" : "bg-gray-100 text-gray-400"
               }`}>
                 2
               </div>
@@ -562,7 +562,7 @@ export default function SupplierRegisterPage() {
           {/* Bandeau Client Détecté */}
           {user && (
             <div className="mb-5 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 flex items-start gap-3 shadow-2xs">
-              <UserCheck size={18} className="text-[#FF6600] shrink-0 mt-0.5" />
+              <UserCheck size={18} className="text-[#0F1D27] shrink-0 mt-0.5" />
               <div>
                 <strong className="block font-bold">Compte Acheteur Détecté : {user.email}</strong>
                 <p className="text-[11px] text-amber-800 mt-0.5">
@@ -591,7 +591,7 @@ export default function SupplierRegisterPage() {
             >
               <div>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FF6600] text-white">
+                  <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27]">
                     Frais d'adhésion requis
                   </span>
                   <span className="text-xs text-gray-400 font-medium">Requis avant ouverture</span>
@@ -674,7 +674,7 @@ export default function SupplierRegisterPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       disabled={Boolean(user && user.email)}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 disabled:bg-gray-100 disabled:text-gray-500"
+                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 disabled:bg-gray-100 disabled:text-gray-500"
                       placeholder="votre-email@domaine.com"
                     />
                   </div>
@@ -689,7 +689,7 @@ export default function SupplierRegisterPage() {
                         setPhone(e.target.value);
                         if (!paymentPhone) setPaymentPhone(e.target.value);
                       }}
-                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900"
+                      className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900"
                       placeholder="0821377072"
                     />
                   </div>
@@ -708,11 +708,11 @@ export default function SupplierRegisterPage() {
                     onClick={() => setPaymentMethod("mobile_money")}
                     className={`p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${
                       paymentMethod === "mobile_money" 
-                        ? "border-[#FF6600] bg-orange-50/50 ring-1 ring-[#FF6600]" 
+                        ? "border-[#C7D300] bg-[#C7D300]/15 ring-1 ring-[#C7D300]" 
                         : "border-gray-200 bg-white hover:border-gray-300"
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-orange-100 text-[#FF6600] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
                       <Smartphone size={20} />
                     </div>
                     <div>
@@ -726,7 +726,7 @@ export default function SupplierRegisterPage() {
                     onClick={() => setPaymentMethod("card")}
                     className={`p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${
                       paymentMethod === "card" 
-                        ? "border-[#FF6600] bg-orange-50/50 ring-1 ring-[#FF6600]" 
+                        ? "border-[#C7D300] bg-[#C7D300]/15 ring-1 ring-[#C7D300]" 
                         : "border-gray-200 bg-white hover:border-gray-300"
                     }`}
                   >
@@ -762,7 +762,7 @@ export default function SupplierRegisterPage() {
                           onClick={() => setMobileOperator("orange")}
                           className={`py-2 px-2 text-center text-xs font-bold rounded-xl border transition-all cursor-pointer ${
                             mobileOperator === "orange" 
-                              ? "bg-orange-50 text-orange-800 border-orange-400 ring-1 ring-orange-400" 
+                              ? "bg-[#C7D300]/15 text-orange-800 border-orange-400 ring-1 ring-orange-400" 
                               : "bg-gray-50 text-gray-700 border-gray-200"
                           }`}
                         >
@@ -791,7 +791,7 @@ export default function SupplierRegisterPage() {
                         required
                         value={paymentPhone}
                         onChange={(e) => setPaymentPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900"
                         placeholder="0821377072"
                       />
                     </div>
@@ -804,7 +804,7 @@ export default function SupplierRegisterPage() {
                         type="text"
                         value={operatorTxRef}
                         onChange={(e) => setOperatorTxRef(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 font-mono"
+                        className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 font-mono"
                         placeholder="Ex: MPESA-8493021 (si vous avez déjà effectué le dépôt)"
                       />
                       <span className="text-[10px] text-gray-500 block mt-1">
@@ -846,7 +846,7 @@ export default function SupplierRegisterPage() {
               <div className="p-4 bg-gray-50 border border-gray-200 rounded-2xl space-y-2.5">
                 <div className="flex items-center justify-between">
                   <label className="text-[11px] font-bold text-gray-700 flex items-center gap-1.5">
-                    <Sparkles size={14} className="text-[#FF6600]" />
+                    <Sparkles size={14} className="text-[#0F1D27]" />
                     <span>Code promo ou de parrainage (optionnel) :</span>
                   </label>
                   {promoValidation?.valid && (
@@ -864,7 +864,7 @@ export default function SupplierRegisterPage() {
                       if (promoValidation) setPromoValidation(null);
                     }}
                     placeholder="Ex: RAY-K7M2Q"
-                    className="flex-1 px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs font-mono uppercase font-bold tracking-wider text-gray-900"
+                    className="flex-1 px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs font-mono uppercase font-bold tracking-wider text-gray-900"
                   />
                   <button
                     type="button"
@@ -986,7 +986,7 @@ export default function SupplierRegisterPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 transition-all shadow-xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 transition-all shadow-xs"
                     placeholder="Jean Dupont"
                   />
                 </div>
@@ -998,7 +998,7 @@ export default function SupplierRegisterPage() {
                     required
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 transition-all shadow-xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 transition-all shadow-xs"
                     placeholder="Maison Élégance Kinshasa"
                   />
                 </div>
@@ -1025,7 +1025,7 @@ export default function SupplierRegisterPage() {
                   minLength={15}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 transition-all shadow-xs resize-none"
+                  className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 transition-all shadow-xs resize-none"
                   placeholder="Ex : Je vends des smartphones, accessoires tech et kits Starlink neufs avec garantie à Kinshasa ; ou : Je gère des appartements meublés à Gombe ; ou : Restaurant traiteur spécialisé dans..."
                 />
                 <span className="text-[10px] text-gray-400 block">
@@ -1040,7 +1040,7 @@ export default function SupplierRegisterPage() {
                     type="text"
                     value={commune}
                     onChange={(e) => setCommune(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 transition-all shadow-xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 transition-all shadow-xs"
                     placeholder="Gombe, Ngaliema, Limete..."
                   />
                 </div>
@@ -1051,7 +1051,7 @@ export default function SupplierRegisterPage() {
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#FF6600] text-xs text-gray-900 transition-all shadow-xs"
+                    className="w-full px-3.5 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C7D300] text-xs text-gray-900 transition-all shadow-xs"
                     placeholder="Avenue du Commerce, n° 12"
                   />
                 </div>
@@ -1061,7 +1061,7 @@ export default function SupplierRegisterPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-4 bg-[#FF6600] hover:bg-[#e65c00] text-white font-extrabold rounded-2xl transition-all shadow-md flex justify-center items-center gap-2 text-sm mt-4 cursor-pointer disabled:opacity-50"
+                className="w-full py-4 bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] font-extrabold rounded-2xl transition-all shadow-md flex justify-center items-center gap-2 text-sm mt-4 cursor-pointer disabled:opacity-50"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">
@@ -1080,7 +1080,7 @@ export default function SupplierRegisterPage() {
 
           <div className="text-center text-xs text-gray-500 mt-6">
             Vous avez déjà un compte Fournisseur ?{" "}
-            <Link href="/login" className="font-bold text-[#FF6600] hover:underline">
+            <Link href="/login" className="font-bold text-[#0F1D27] hover:underline">
               Se connecter
             </Link>
           </div>
@@ -1089,14 +1089,14 @@ export default function SupplierRegisterPage() {
       </div>
 
       {/* Colonne Droite : Présentation & Avantages */}
-      <div className="hidden lg:flex lg:w-5/12 bg-gradient-to-br from-gray-900 via-[#111C2E] to-gray-900 text-white p-12 flex-col justify-between relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-5/12 bg-[#0F1D27] rayons-hero-glow text-white p-12 flex-col justify-between relative overflow-hidden">
         <div className="relative z-10">
           <Link href="/" className="inline-flex items-center gap-2 font-black text-xl text-white mb-10">
-            <span className="w-8 h-8 rounded-lg bg-[#FF6600] flex items-center justify-center text-sm font-black">R</span>
-            <span>Rayons.net</span>
+            <span className="w-8 h-8 rounded-lg bg-[#C7D300] text-[#0F1D27] flex items-center justify-center text-sm font-black">R</span>
+            <span>Rayons<span className="text-[#C7D300]">.net</span></span>
           </Link>
 
-          <span className="text-[11px] uppercase tracking-widest font-bold text-[#FF6600] block mb-2">
+          <span className="text-[11px] uppercase tracking-widest font-bold text-[#C7D300] block mb-2">
             Réseau Marchand Certifié
           </span>
           <h2 className="text-3xl font-black tracking-tight leading-tight mb-4">
@@ -1108,7 +1108,7 @@ export default function SupplierRegisterPage() {
 
           <div className="space-y-4 text-xs text-gray-200">
             <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xs">
-              <Store size={18} className="text-[#FF6600] shrink-0 mt-0.5" />
+              <Store size={18} className="text-[#C7D300] shrink-0 mt-0.5" />
               <div>
                 <strong className="block text-white">Vitrine en ligne dédiée</strong>
                 <span className="text-gray-400 text-[11px]">Vos articles visibles par des milliers d'acheteurs à Kinshasa.</span>

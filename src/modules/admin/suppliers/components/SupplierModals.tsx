@@ -208,7 +208,7 @@ export function SupplierModals(p: SupplierModalsProps) {
       <AnimatePresence>
         {p.isSubModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#0B0F17] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#142430] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
               <div className="flex items-center justify-between p-5 border-b border-white/10">
                 <div>
                   <h2 className="text-lg font-bold text-white">Gérer Période d&apos;Essai &amp; Abonnement</h2>

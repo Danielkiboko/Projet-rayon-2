@@ -174,7 +174,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="bg-[#0B0F17] border border-white/15 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
+            <div className="bg-[#142430] border border-white/15 rounded-2xl p-6 sm:p-8 space-y-6 shadow-2xl">
               <h3 className="font-bold text-lg text-white flex items-center gap-2">
                 <Globe2 className="text-[#00B5A5]" size={20} />
                 <span>Nos Chiffres &amp; Présence</span>
@@ -219,7 +219,7 @@ export default function AboutPage() {
               <Link
                 key={dept.id}
                 href={dept.href}
-                className="group p-6 rounded-2xl bg-[#0B0F17] border border-white/10 hover:border-white/30 transition-all hover:bg-white/[0.04] flex flex-col justify-between"
+                className="group p-6 rounded-2xl bg-[#142430] border border-white/10 hover:border-white/30 transition-all hover:bg-white/[0.04] flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -252,7 +252,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {pillars.map((pillar, i) => (
-                <div key={i} className="p-6 rounded-2xl bg-[#0B0F17] border border-white/10 flex items-start gap-4">
+                <div key={i} className="p-6 rounded-2xl bg-[#142430] border border-white/10 flex items-start gap-4">
                   <div className="p-3 rounded-xl bg-[#C7D300]/15 text-[#C7D300] shrink-0">
                     <pillar.icon size={22} />
                   </div>

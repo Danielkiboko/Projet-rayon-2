@@ -139,12 +139,12 @@ export default function ClientProfileSection({
       {/* 1. Header Card Profil Client */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs relative overflow-hidden">
         {/* Decorative backdrop glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#FF6600]/10 via-[#FF6600]/5 to-transparent rounded-full blur-2xl pointer-events-none -mr-20 -mt-20" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#C7D300]/10 via-[#C7D300]/5 to-transparent rounded-full blur-2xl pointer-events-none -mr-20 -mt-20" />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center gap-4 sm:gap-5">
             {/* Avatar */}
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-[#0F1D27] via-[#1c3040] to-[#FF6600] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-[#0F1D27]/20 shrink-0 relative">
+            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-[#0F1D27] via-[#1c3040] to-[#C7D300] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-[#0F1D27]/20 shrink-0 relative">
               {clientDisplayName.charAt(0).toUpperCase()}
               <div 
                 className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-xs text-white shadow-xs" 
@@ -187,7 +187,7 @@ export default function ClientProfileSection({
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-[#FF6600] text-white text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] text-xs font-bold transition-all shadow-xs cursor-pointer active:scale-98"
               >
                 <Edit3 size={14} />
                 <span>Modifier mes infos</span>
@@ -246,7 +246,7 @@ export default function ClientProfileSection({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Ex: David Mwamba"
-                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#FF6600]/30 focus:border-[#FF6600] outline-hidden"
+                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C7D300]/30 focus:border-[#C7D300] outline-hidden"
                 />
               </div>
 
@@ -260,7 +260,7 @@ export default function ClientProfileSection({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Ex: +243 81 000 0000"
-                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#FF6600]/30 focus:border-[#FF6600] outline-hidden"
+                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C7D300]/30 focus:border-[#C7D300] outline-hidden"
                 />
               </div>
             </div>
@@ -273,7 +273,7 @@ export default function ClientProfileSection({
                 <select
                   value={commune}
                   onChange={(e) => setCommune(e.target.value)}
-                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-800 focus:ring-2 focus:ring-[#FF6600]/30 focus:border-[#FF6600] outline-hidden"
+                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-gray-800 focus:ring-2 focus:ring-[#C7D300]/30 focus:border-[#C7D300] outline-hidden"
                 >
                   {KINSHASA_COMMUNES.map((c) => (
                     <option key={c.name} value={c.name}>
@@ -292,7 +292,7 @@ export default function ClientProfileSection({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Ex: Av. Colonel Mondjiba n°30, Réf. Utexafrica..."
-                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#FF6600]/30 focus:border-[#FF6600] outline-hidden"
+                  className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C7D300]/30 focus:border-[#C7D300] outline-hidden"
                 />
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function ClientProfileSection({
                 value={deliveryNotes}
                 onChange={(e) => setDeliveryNotes(e.target.value)}
                 placeholder="Ex: Sonner au portail noir, appeler avant d'arriver..."
-                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#FF6600]/30 focus:border-[#FF6600] outline-hidden"
+                className="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C7D300]/30 focus:border-[#C7D300] outline-hidden"
               />
             </div>
 
@@ -321,7 +321,7 @@ export default function ClientProfileSection({
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF6600] hover:bg-[#e05a00] text-white text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C7D300] hover:bg-[#e05a00] text-white text-xs font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
               >
                 <Save size={14} />
                 <span>{isSaving ? "Enregistrement..." : "Enregistrer les modifications"}</span>
@@ -344,7 +344,7 @@ export default function ClientProfileSection({
             <button
               type="button"
               onClick={() => setIsEditing(true)}
-              className="text-xs text-[#FF6600] hover:underline font-bold"
+              className="text-xs text-[#0F1D27] hover:underline font-bold"
             >
               Modifier
             </button>
@@ -379,14 +379,14 @@ export default function ClientProfileSection({
           <button
             type="button"
             onClick={() => onSelectTab("orders")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-orange-50/60 border border-gray-200/70 hover:border-[#FF6600]/40 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-[#C7D300]/40 transition-all text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF6600] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
                 <Package size={20} />
               </div>
               <div>
-                <span className="font-bold text-gray-900 text-xs block group-hover:text-[#FF6600] transition-colors">
+                <span className="font-bold text-gray-900 text-xs block group-hover:text-[#0F1D27] transition-colors">
                   Mes Achats & Commandes
                 </span>
                 <span className="text-[11px] text-gray-500">
@@ -394,7 +394,7 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#FF6600] transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27] transition-transform group-hover:translate-x-0.5" />
           </button>
 
           {/* Proformas */}
@@ -474,14 +474,14 @@ export default function ClientProfileSection({
           <button
             type="button"
             onClick={() => onSelectTab("messages")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-orange-50/60 border border-gray-200/70 hover:border-orange-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-orange-400/50 transition-all text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#FF6600] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
                 <MessageSquare size={20} />
               </div>
               <div>
-                <span className="font-bold text-gray-900 text-xs block group-hover:text-[#FF6600] transition-colors">
+                <span className="font-bold text-gray-900 text-xs block group-hover:text-[#0F1D27] transition-colors">
                   Messagerie Fournisseurs
                 </span>
                 <span className="text-[11px] text-gray-500">
@@ -489,7 +489,7 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#FF6600] transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27] transition-transform group-hover:translate-x-0.5" />
           </button>
 
           {/* Assistance SAV */}

@@ -118,7 +118,7 @@ export default function ContactPage() {
             </div>
 
             {/* Téléphone & Email */}
-            <div className="p-6 rounded-2xl bg-[#0B0F17] border border-white/10 space-y-5">
+            <div className="p-6 rounded-2xl bg-[#142430] border border-white/10 space-y-5">
               <h3 className="font-bold text-white text-sm uppercase tracking-wider text-[#C7D300]">
                 Coordonnées Officielles
               </h3>
@@ -191,7 +191,7 @@ export default function ContactPage() {
           </div>
 
           {/* Formulaire de Contact (7 cols) */}
-          <div className="lg:col-span-7 bg-[#0B0F17] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
+          <div className="lg:col-span-7 bg-[#142430] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
             {submitted ? (
               <div className="text-center py-12 space-y-4">
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">

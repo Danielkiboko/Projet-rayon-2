@@ -227,7 +227,7 @@ export default function AdminSettingsPage() {
       ) : (
         <>
           {/* ── Section 1: Identité Boutique Admin ────────────────── */}
-          <div className="bg-[#111111] border border-white/5 rounded-2xl p-6 shadow-sm">
+          <div className="bg-[#142430] border border-white/5 rounded-2xl p-6 shadow-sm">
             <SectionTitle
               icon={Building}
               title="Boutique Officielle Rayons"
@@ -420,7 +420,7 @@ export default function AdminSettingsPage() {
                   <button
                     type="submit"
                     disabled={isSavingSettings}
-                    className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-semibold rounded-xl transition-colors shadow-sm"
+                    className="flex items-center gap-2 px-6 py-2.5 rayons-btn-primary disabled:opacity-60 text-sm cursor-pointer"
                   >
                     {isSavingSettings ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
                     {isSavingSettings ? "Sauvegarde..." : "Sauvegarder les paramètres"}
@@ -431,7 +431,7 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* ── Section 3: Les 4 Rayons Officiels Actifs ─────────────────── */}
-          <div className="bg-[#111111] border border-white/5 rounded-2xl p-6 shadow-sm">
+          <div className="bg-[#142430] border border-white/5 rounded-2xl p-6 shadow-sm">
             <SectionTitle
               icon={Tag}
               title="Rayons Officiels Actifs (4 univers)"

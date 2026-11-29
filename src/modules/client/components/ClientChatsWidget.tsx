@@ -321,7 +321,7 @@ export function ClientChatsWidget({
           {/* Logo Brand / Rayons Badge */}
           <Link
             href="/"
-            className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#FF6600] to-[#FF8533] flex items-center justify-center font-black text-white text-base shadow-sm hover:scale-105 transition-transform"
+            className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#C7D300] to-[#FF8533] flex items-center justify-center font-black text-white text-base shadow-sm hover:scale-105 transition-transform"
             title="Rayons.net"
           >
             R
@@ -333,7 +333,7 @@ export function ClientChatsWidget({
           <button
             type="button"
             onClick={() => onSelectTab ? onSelectTab("messages") : null}
-            className="w-10 h-10 rounded-xl bg-white/15 text-[#FF6600] flex items-center justify-center relative hover:bg-white/20 transition-colors cursor-pointer group"
+            className="w-10 h-10 rounded-xl bg-white/15 text-[#0F1D27] flex items-center justify-center relative hover:bg-white/20 transition-colors cursor-pointer group"
             title="Messagerie en direct"
           >
             <MessageSquare size={19} />
@@ -548,7 +548,7 @@ export function ClientChatsWidget({
               onClick={() => setActiveFilter(activeFilter === "unread" ? "all" : "unread")}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                 activeFilter === "unread"
-                  ? "bg-[#FFF0E6] text-[#FF6600] border border-[#FFD1B3]"
+                  ? "bg-[#FFF0E6] text-[#0F1D27] border border-[#FFD1B3]"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
             >
@@ -566,7 +566,7 @@ export function ClientChatsWidget({
               onClick={() => setActiveFilter(activeFilter === "ordered" ? "all" : "ordered")}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 activeFilter === "ordered"
-                  ? "bg-[#FFF0E6] text-[#FF6600] border border-[#FFD1B3]"
+                  ? "bg-[#FFF0E6] text-[#0F1D27] border border-[#FFD1B3]"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
             >
@@ -633,7 +633,7 @@ export function ClientChatsWidget({
                   type="button"
                   onClick={() => setActiveChatId(chat.id)}
                   className={`w-full text-left p-3.5 sm:p-4 hover:bg-gray-50/80 transition-colors flex items-center justify-between gap-3 cursor-pointer ${
-                    isSelected ? "bg-amber-50/30 border-l-4 border-[#FF6600]" : ""
+                    isSelected ? "bg-amber-50/30 border-l-4 border-[#C7D300]" : ""
                   }`}
                 >
                   {/* Left: Round Avatar with Alibaba Unread Red Dot/Badge */}
@@ -676,7 +676,7 @@ export function ClientChatsWidget({
                     <div className="text-xs text-gray-600 truncate mt-1">
                       {hasUnread ? (
                         <>
-                          <span className="text-[#FF6600] font-bold">[Non lus] </span>
+                          <span className="text-[#0F1D27] font-bold">[Non lus] </span>
                           <span className="text-gray-900 font-medium">{lastMsg}</span>
                         </>
                       ) : (
@@ -712,7 +712,7 @@ export function ClientChatsWidget({
             <div className="p-3.5 border-b border-gray-100 flex items-center justify-between bg-gray-50/70">
               <button 
                 onClick={() => setActiveChatId(null)}
-                className="flex items-center gap-1 text-xs font-bold text-[#FF6600] hover:text-[#e05a00] cursor-pointer md:hidden"
+                className="flex items-center gap-1 text-xs font-bold text-[#0F1D27] hover:text-[#e05a00] cursor-pointer md:hidden"
               >
                 <ChevronLeft size={18} />
                 <span>Retour</span>
@@ -730,7 +730,7 @@ export function ClientChatsWidget({
                 {(activeChat?.productId || paramProductId) && (
                   <Link
                     href={`/product/${activeChat?.productId || paramProductId}`}
-                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-[#FF6600] hover:bg-[#e05a00] text-white text-xs font-bold transition-all shadow-xs shrink-0"
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-[#C7D300] hover:bg-[#e05a00] text-white text-xs font-bold transition-all shadow-xs shrink-0"
                     title="Consulter ce produit sur Rayons"
                   >
                     <Store size={14} />
@@ -741,7 +741,7 @@ export function ClientChatsWidget({
 
                 <Link
                   href="/"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-700 hover:text-[#FF6600] hover:border-[#FF6600]/40 transition-colors shadow-2xs"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-xs font-bold text-gray-700 hover:text-[#0F1D27] hover:border-[#C7D300]/40 transition-colors shadow-2xs"
                   title="Continuer mes achats sur Rayons"
                 >
                   <span>Rayons</span>
@@ -783,7 +783,7 @@ export function ClientChatsWidget({
                   {(activeChat.productId || paramProductId) && (
                     <Link
                       href={`/product/${activeChat.productId || paramProductId}`}
-                      className="text-[11px] font-bold text-[#FF6600] hover:underline flex items-center gap-1"
+                      className="text-[11px] font-bold text-[#0F1D27] hover:underline flex items-center gap-1"
                     >
                       <span>Voir l'article</span>
                       <ExternalLink size={11} />
@@ -804,7 +804,7 @@ export function ClientChatsWidget({
           </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-gray-400 p-8 text-center bg-gray-50/30">
-            <div className="w-16 h-16 rounded-3xl bg-amber-50 text-[#FF6600] border border-amber-200/60 flex items-center justify-center mb-3 shadow-xs">
+            <div className="w-16 h-16 rounded-3xl bg-amber-50 text-[#0F1D27] border border-amber-200/60 flex items-center justify-center mb-3 shadow-xs">
               <MessageSquare size={32} />
             </div>
             <h3 className="text-gray-800 font-bold text-base mb-1">Centre de Messagerie Acheteur</h3>

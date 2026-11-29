@@ -302,9 +302,9 @@ export default function ClientDashboard() {
                 setActiveTab("orders");
                 setOrderFilter("all");
               }}
-              className="hover:text-[#FF6600] transition-colors cursor-pointer flex items-center gap-1 group"
+              className="hover:text-[#0F1D27] transition-colors cursor-pointer flex items-center gap-1 group"
             >
-              <Truck size={12} className="text-gray-400 group-hover:text-[#FF6600] transition-colors" />
+              <Truck size={12} className="text-gray-400 group-hover:text-[#0F1D27] transition-colors" />
               <span>Suivi colis</span>
               {orderCounts.active > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-700 font-bold text-[9px]">
@@ -316,9 +316,9 @@ export default function ClientDashboard() {
             <button
               type="button"
               onClick={() => setActiveTab("tickets")}
-              className="hover:text-[#FF6600] transition-colors cursor-pointer flex items-center gap-1 group"
+              className="hover:text-[#0F1D27] transition-colors cursor-pointer flex items-center gap-1 group"
             >
-              <LifeBuoy size={12} className="text-gray-400 group-hover:text-[#FF6600] transition-colors" />
+              <LifeBuoy size={12} className="text-gray-400 group-hover:text-[#0F1D27] transition-colors" />
               <span>Assistance</span>
               {unreadTicketsCount > 0 && (
                 <span className="px-1.5 py-0.2 rounded-full bg-red-100 text-red-600 font-bold text-[9px] animate-pulse">
@@ -327,7 +327,7 @@ export default function ClientDashboard() {
               )}
             </button>
             <span className="text-gray-300 hidden sm:inline">|</span>
-            <Link href="/supplier/register" className="hidden sm:inline font-semibold text-gray-700 hover:text-[#FF6600] transition-colors">
+            <Link href="/supplier/register" className="hidden sm:inline font-semibold text-gray-700 hover:text-[#0F1D27] transition-colors">
               Devenir Vendeur
             </Link>
           </div>
@@ -354,11 +354,11 @@ export default function ClientDashboard() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("profile")}
-                  className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight truncate hover:text-[#FF6600] transition-colors cursor-pointer text-left flex items-center gap-1.5"
+                  className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight truncate hover:text-[#0F1D27] transition-colors cursor-pointer text-left flex items-center gap-1.5"
                   title="Modifier mon nom et mes coordonnées"
                 >
                   <span>{clientDisplayName}</span>
-                  <Edit3 size={15} className="text-gray-400 hover:text-[#FF6600] shrink-0" />
+                  <Edit3 size={15} className="text-gray-400 hover:text-[#0F1D27] shrink-0" />
                 </button>
                 <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 bg-emerald-50 text-emerald-800 rounded-full border border-emerald-200">
                   <ShieldCheck size={12} className="text-emerald-600" /> Compte Vérifié
@@ -384,7 +384,7 @@ export default function ClientDashboard() {
           <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-100">
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-initial px-3.5 sm:px-4 py-2 bg-[#FF6600] hover:bg-[#e65c00] text-white font-extrabold rounded-xl shadow-xs hover:shadow-md transition-all text-xs sm:text-sm cursor-pointer group shrink-0"
+              className="inline-flex items-center justify-center gap-2 flex-1 sm:flex-initial px-3.5 sm:px-4 py-2 bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] font-extrabold rounded-xl shadow-xs hover:shadow-md transition-all text-xs sm:text-sm cursor-pointer group shrink-0"
               title="Consulter les rayons et les produits"
             >
               <ShoppingBag size={16} className="group-hover:scale-110 transition-transform" />
@@ -474,15 +474,15 @@ export default function ClientDashboard() {
             onClick={() => setActiveTab("orders")}
             className={`flex items-center gap-2 px-3.5 sm:px-4 py-3 border-b-2 whitespace-nowrap transition-all text-xs sm:text-sm cursor-pointer ${
               activeTab === "orders" 
-                ? "border-[#FF6600] text-gray-900 font-extrabold" 
+                ? "border-[#C7D300] text-gray-900 font-extrabold" 
                 : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 font-medium"
             }`}
           >
-            <Package size={17} className={activeTab === "orders" ? "text-[#FF6600]" : "text-gray-400"} /> 
+            <Package size={17} className={activeTab === "orders" ? "text-[#0F1D27]" : "text-gray-400"} /> 
             <span>Mes Achats</span>
             {orders.length > 0 && (
               <span className={`px-2 py-0.5 text-xs rounded-full font-bold ${
-                activeTab === "orders" ? "bg-[#FF6600]/10 text-[#FF6600]" : "bg-gray-100 text-gray-600"
+                activeTab === "orders" ? "bg-[#C7D300]/10 text-[#0F1D27]" : "bg-gray-100 text-gray-600"
               }`}>
                 {orders.length}
               </span>
@@ -544,11 +544,11 @@ export default function ClientDashboard() {
             onClick={() => setActiveTab("messages")}
             className={`flex items-center gap-2 px-3.5 sm:px-4 py-3 border-b-2 whitespace-nowrap transition-all text-xs sm:text-sm cursor-pointer ${
               activeTab === "messages" 
-                ? "border-[#FF6600] text-gray-900 font-extrabold" 
+                ? "border-[#C7D300] text-gray-900 font-extrabold" 
                 : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 font-medium"
             }`}
           >
-            <MessageSquare size={17} className={activeTab === "messages" ? "text-[#FF6600]" : "text-gray-400"} /> 
+            <MessageSquare size={17} className={activeTab === "messages" ? "text-[#0F1D27]" : "text-gray-400"} /> 
             <span>Messagerie Vendeurs</span>
             {unreadMessagesCount > 0 ? (
               <span className="px-2 py-0.5 text-xs rounded-full bg-red-500 text-white font-bold animate-pulse">
@@ -578,11 +578,11 @@ export default function ClientDashboard() {
             onClick={() => setActiveTab("profile")}
             className={`flex items-center gap-2 px-3.5 sm:px-4 py-3 border-b-2 whitespace-nowrap transition-all text-xs sm:text-sm cursor-pointer ${
               activeTab === "profile" 
-                ? "border-[#FF6600] text-gray-900 font-extrabold" 
+                ? "border-[#C7D300] text-gray-900 font-extrabold" 
                 : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 font-medium"
             }`}
           >
-            <UserCheck size={17} className={activeTab === "profile" ? "text-[#FF6600]" : "text-gray-400"} /> 
+            <UserCheck size={17} className={activeTab === "profile" ? "text-[#0F1D27]" : "text-gray-400"} /> 
             <span>Mon Profil</span>
           </button>
         </div>

@@ -298,7 +298,7 @@ export async function POST(req: NextRequest) {
                 ${adminNote ? `<p style="margin: 6px 0 0 0; font-size: 13px; color: #065F46;"><strong>Message de l'équipe :</strong> ${adminNote}</p>` : ""}
               </div>
               <p style="margin: 20px 0;">
-                <a href="${siteUrl}/supplier" style="display: inline-block; background: #FF6600; color: #FFFFFF; text-decoration: none; font-weight: bold; padding: 12px 22px; border-radius: 10px;">
+                <a href="${siteUrl}/supplier" style="display: inline-block; background: #C7D300; color: #0F1D27; text-decoration: none; font-weight: bold; padding: 12px 22px; border-radius: 10px;">
                   Accéder à mon Espace Fournisseur →
                 </a>
               </p>
