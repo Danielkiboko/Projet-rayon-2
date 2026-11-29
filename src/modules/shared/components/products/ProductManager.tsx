@@ -976,7 +976,11 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
               ) : (
                 filteredProducts.map((product) => {
                   const stockNum = Number(product.stock ?? 0);
-                  const isLowStock = stockNum < 10;
+                  const isOwnAdminProduct = Boolean(
+                    product.isOfficialAdminStore || product.isAdminProduct || product.supplierId === "admin"
+                  );
+                  const canSeePrivateInventory = !isAdmin || isOwnAdminProduct;
+                  const isLowStock = canSeePrivateInventory && stockNum < 10;
                   const isOutOfStock = stockNum <= 0;
 
                   return (
@@ -1036,7 +1040,19 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                         <span className="scale-90 origin-left inline-block">{getRayonBadge(product)}</span>
                       </td>
                       <td className="px-3 py-2 whitespace-nowrap">
-                        {isOutOfStock ? (
+                        {!canSeePrivateInventory ? (
+                          isOutOfStock ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                              Épuisé
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              Disponible
+                            </span>
+                          )
+                        ) : isOutOfStock ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-500/20 text-red-300 border border-red-500/40">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                             Rupture (0)
@@ -1056,7 +1072,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                       <td className="px-3 py-2 whitespace-nowrap tabular-nums">
                         <div className="flex flex-col">
                           <span className="font-bold text-white text-xs">{formatPrice(product.price)}</span>
-                          {product.purchasePrice !== undefined && Number(product.purchasePrice) > 0 && (
+                          {canSeePrivateInventory && product.purchasePrice !== undefined && Number(product.purchasePrice) > 0 && (
                             <span className="text-[10px] text-gray-400">
                               Cap. {formatPrice(product.purchasePrice)} ·{" "}
                               <span className={Number(product.price) - Number(product.purchasePrice) >= 0 ? "text-emerald-400 font-semibold" : "text-red-400 font-semibold"}>

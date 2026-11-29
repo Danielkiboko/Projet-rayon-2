@@ -4,6 +4,7 @@ import { adminDb } from "@/lib/firebase-admin";
 import { sendSMS } from "@/lib/notifications";
 import { sendEmail } from "@/lib/email";
 import { requireCronOrAdminCaller } from "@/server/guards";
+import { resolveSubscriptionReminder } from "@/lib/subscriptionReminders";
 import { dispatchAccountNotification } from "@/lib/pushNotifications";
 import { escapeHtml, safeApiError } from "@/lib/sanitize";
 
@@ -173,21 +174,43 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // 2. Contrôle automatique des échéances d'abonnements & dépôts des fournisseurs
+    // 2. Contrôle & Rappels personnalisés d'abonnement fournisseurs (J-7, J-3, J-1, J0, J+1, puis Mois 1 → Mois 12 sur 1 an)
     try {
       const suppliersSnapshot = await adminDb
         .collection("users")
-        .where("role", "in", ["SUPPLIER", "supplier", "SUPPLIER_IMMO", "supplier_immo", "SUPPLIER_SAVEURS"])
+        .where("role", "in", [
+          "SUPPLIER",
+          "supplier",
+          "SUPPLIER_IMMO",
+          "supplier_immo",
+          "SUPPLIER_SAVEURS",
+          "SUPPLIER_MODE",
+          "SUPPLIER_CONNECT",
+          "FOURNISSEUR",
+        ])
         .get();
+
+      let monthlyFeeUsd = 50;
+      try {
+        const settingsSnap = await adminDb.collection("settings").doc("platform").get();
+        const fee = Number(settingsSnap.data()?.monthlySubscriptionPrice);
+        if (fee > 0) monthlyFeeUsd = fee;
+      } catch {}
 
       suppliersSnapshot.forEach((docSnap: any) => {
         const sData = docSnap.data();
         if (!sData.subscriptionEndDate) return;
+        // Ignorer les boutiques officielles Admin (exemptées) et les comptes supprimés
+        if (sData.isOfficialAdminStore || sData.isAdminSupplier || sData.isDeleted) return;
 
         const endDate = sData.subscriptionEndDate?.toDate
           ? sData.subscriptionEndDate.toDate()
           : new Date(sData.subscriptionEndDate);
 
+        const supName = sData.displayName || sData.name || sData.company || "Partenaire";
+        const shopName = sData.companyName || sData.company || supName;
+
+        // Suspension automatique si expiré et pas encore bloqué
         if (now > endDate && sData.subscriptionStatus !== "SUSPENDED_PAYMENT" && !sData.isBlocked) {
           sendPromises.push(
             adminDb.collection("users").doc(docSnap.id).update({
@@ -196,25 +219,70 @@ export async function GET(request: NextRequest) {
               blockedAt: now.toISOString(),
             })
           );
+        }
 
-          const supPhone = sData.phone;
-          const supName = sData.displayName || sData.company || "Partenaire";
-          const supMessage = `URGENT: Bonjour ${supName}, votre période sur Rayons.net est arrivée à échéance. Votre compte a été suspendu (publications et messages verrouillés). Veuillez régulariser votre dépôt mensuel ($50) pour débloquer votre compte.`;
+        const decision = resolveSubscriptionReminder({
+          now,
+          endDate,
+          supplierName: supName,
+          shopName,
+          monthlyFeeUsd,
+          sentKeys: sData.subscriptionRemindersSent || {},
+        });
 
-          if (supPhone) {
-            sendPromises.push(sendSMS(supPhone, supMessage).catch(() => {}));
-            notifications.push(`SMS Blocage Fournisseur à ${supPhone}`);
-          }
-          if (sData.email) {
-            sendPromises.push(
-              sendEmail({
-                to: sData.email,
-                subject: "Suspension de Compte Fournisseur — Rayons.net",
-                html: `<p>${escapeHtml(supMessage)}</p>`,
-              }).catch(() => {})
-            );
-            notifications.push(`Email Blocage Fournisseur à ${sData.email}`);
-          }
+        if (!decision) return;
+
+        // Marquer le palier comme envoyé (verrou anti-doublon par cycle d'échéance)
+        sendPromises.push(
+          adminDb
+            .collection("users")
+            .doc(docSnap.id)
+            .set(
+              {
+                subscriptionRemindersSent: {
+                  [decision.cycleKey]: now.toISOString(),
+                },
+                lastSubscriptionReminderAt: now.toISOString(),
+                lastSubscriptionReminderStage: decision.stage,
+              },
+              { merge: true }
+            )
+            .catch(() => {})
+        );
+
+        // Notification in-app dans l'espace fournisseur
+        sendPromises.push(
+          adminDb
+            .collection("inapp_notifications")
+            .add({
+              supplierId: docSnap.id,
+              userId: docSnap.id,
+              type: "subscription_reminder",
+              stage: decision.stage,
+              title: decision.inAppTitle,
+              message: decision.inAppMessage,
+              link: "/supplier/finance",
+              read: false,
+              time: Date.now(),
+              createdAt: FieldValue.serverTimestamp(),
+            })
+            .catch(() => {})
+        );
+
+        const supPhone = sData.phone;
+        if (supPhone) {
+          sendPromises.push(sendSMS(supPhone, decision.smsText).catch(() => {}));
+          notifications.push(`SMS Rappel [${decision.stage}] à ${supPhone}`);
+        }
+        if (sData.email) {
+          sendPromises.push(
+            sendEmail({
+              to: sData.email,
+              subject: decision.subject,
+              html: decision.emailHtml,
+            }).catch(() => {})
+          );
+          notifications.push(`Email Rappel [${decision.stage}] à ${sData.email}`);
         }
       });
     } catch (supErr) {
