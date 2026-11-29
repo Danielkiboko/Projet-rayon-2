@@ -294,7 +294,7 @@ export default function Home() {
           HEADER — Floating Ultra-Glass Navbar
       ═══════════════════════════════════════════════════════ */}
       <header className="sticky top-2 z-50 px-2 sm:px-6">
-        <div className="max-w-7xl mx-auto bg-[#0F1D27]/90 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/30 px-2 sm:px-4 h-13 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 text-white min-w-0">
+        <div className="max-w-7xl mx-auto rayons-glass-nav rounded-2xl px-2 sm:px-4 h-13 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 text-white min-w-0">
 
           {/* Logo & Mobile Menu Trigger */}
           <div className="flex items-center gap-1 sm:gap-3 shrink-0 min-w-0">
@@ -537,8 +537,8 @@ export default function Home() {
       ═══════════════════════════════════════════════════════ */}
       <section className="relative min-h-[90vh] sm:min-h-[92vh] flex items-center bg-[#0F1D27] overflow-hidden -mt-16 sm:-mt-20 pt-24 sm:pt-28 pb-24 sm:pb-16">
         {/* Ambient Glow mesh */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(700px,120vw)] h-[500px] bg-gradient-to-tr from-[#C7D300]/15 via-[#00B5A5]/15 to-[#4C6EF5]/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-10 right-0 sm:right-10 w-[min(350px,80vw)] h-[350px] bg-[#FF6B35]/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(700px,120vw)] h-[500px] bg-gradient-to-tr from-[#C7D300]/20 via-[#00B5A5]/18 to-[#4C6EF5]/18 rounded-full blur-[120px] pointer-events-none animate-rayons-aurora" />
+        <div className="absolute top-10 right-0 sm:right-10 w-[min(350px,80vw)] h-[350px] bg-[#FF6B35]/14 rounded-full blur-[100px] pointer-events-none animate-pulse" />
         <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         {/* Supermarket Photo Panel on Right (Desktop) */}
@@ -557,11 +557,14 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/60 via-transparent to-transparent" />
           
           {/* Floating badge */}
-          <div className="absolute bottom-12 right-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
-            <span className="text-2xl">🛒</span>
+          <div className="absolute bottom-12 right-8 bg-[#0F1D27]/75 backdrop-blur-xl border border-[#C7D300]/30 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl animate-rayons-float">
+            <span className="relative flex h-3 w-3 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C7D300] opacity-75" />
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-[#C7D300]" />
+            </span>
             <div>
               <p className="text-white font-bold text-sm">4 800+ produits</p>
-              <p className="text-gray-400 text-xs">disponibles maintenant</p>
+              <p className="text-gray-300 text-xs">disponibles maintenant</p>
             </div>
           </div>
         </div>
@@ -592,10 +595,10 @@ export default function Home() {
             {/* Original main headline */}
             <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-[1.12] mb-5 tracking-tight">
               {t("home.heroTitle1")}{" "}
-              <span className="text-[#C7D300] relative">
+              <span className="rayons-text-shimmer relative">
                 {t("home.heroTitle2")}
                 <svg className="absolute -bottom-1 left-0 w-full" height="6" viewBox="0 0 200 6" fill="none">
-                  <path d="M0 5 Q50 1 100 5 Q150 1 200 5" stroke="#C7D300" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.6" />
+                  <path d="M0 5 Q50 1 100 5 Q150 1 200 5" stroke="#C7D300" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
                 </svg>
               </span>
             </h1>
@@ -614,7 +617,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
               <button
                 onClick={() => document.getElementById("rayons")?.scrollIntoView({ behavior: "smooth" })}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#C7D300] text-[#0F1D27] font-heading font-extrabold px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl hover:bg-[#b5c000] active:scale-95 transition-all shadow-xl shadow-[#C7D300]/25 text-sm sm:text-base cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rayons-btn-primary rayons-btn-sheen font-heading px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base cursor-pointer"
               >
                 <span>{t("home.exploreRayons")}</span>
                 <ArrowRight size={18} />

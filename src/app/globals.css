@@ -240,3 +240,101 @@ h3, h4, h5, h6 {
     radial-gradient(circle at 15% 20%, rgba(199, 211, 0, 0.16), transparent 42%),
     radial-gradient(circle at 85% 80%, rgba(0, 181, 165, 0.14), transparent 45%);
 }
+
+/* ── Live Visual Effects & Micro-Interactions (60fps GPU-accelerated) ── */
+@keyframes rayons-aurora {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-48%, -53%) scale(1.08) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes rayons-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rayons-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-rayons-aurora {
+  animation: rayons-aurora 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-rayons-float {
+  animation: rayons-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rayons-text-shimmer {
+  background-image: linear-gradient(100deg, #C7D300 0%, #E8F553 35%, #00E0CB 65%, #C7D300 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rayons-gradient-flow 6s ease-in-out infinite;
+}
+
+.rayons-glass-nav {
+  background-color: rgba(15, 29, 39, 0.86);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 20px 40px -15px rgba(0, 0, 0, 0.45);
+}
+
+.rayons-btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rayons-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rayons-btn-sheen:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rayons-aurora,
+  .animate-rayons-float,
+  .rayons-text-shimmer {
+    animation: none !important;
+  }
+  .rayons-btn-sheen::after {
+    display: none;
+  }
+}
