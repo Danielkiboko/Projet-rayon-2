@@ -74,15 +74,29 @@ const DICT = {
   }
 };
 
+const IMMO_HERO_SLIDES = [
+  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000",
+  "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=2000",
+];
+
 function ImmoContent() {
   const { lang, setLang } = useLanguage();
   const t = DICT[lang] || DICT.fr;
   const { user, loading, signOut } = useAuth();
   const { openChatForProduct } = useChat();
   const { formatPrice } = useCurrency();
+  const [activeSlide, setActiveSlide] = useState(0);
   const [products, setProducts] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<"all" | "sale" | "rent" | "hotel">("all");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % IMMO_HERO_SLIDES.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, []);
   
   // Recherche avancée et filtres multicritères
   const [searchQuery, setSearchQuery] = useState("");
@@ -222,14 +236,32 @@ function ImmoContent() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-24 sm:pb-12">
         
-        {/* Immo Hero */}
+        {/* Immo Hero with Slideshow */}
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden mb-6 sm:mb-8 shadow-lg h-[220px] sm:h-[280px]">
-          <img 
-            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=2000" 
-            alt="Modern House" 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#4C6EF5]/90 via-[#0F1D27]/80 to-transparent"></div>
+          {IMMO_HERO_SLIDES.map((src, idx) => (
+            <img
+              key={src}
+              src={src}
+              alt={`Rayons Immo ${idx + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+                idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#4C6EF5]/85 via-[#0F1D27]/65 to-transparent"></div>
+          <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+            {IMMO_HERO_SLIDES.map((src, idx) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`Image ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
+          </div>
           <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 md:px-14 w-full md:w-2/3">
             <span className="inline-block px-2.5 py-0.5 bg-white/20 text-white text-[11px] font-bold tracking-wider rounded-full mb-2.5 border border-white/30 uppercase w-max">
               {t.tag}

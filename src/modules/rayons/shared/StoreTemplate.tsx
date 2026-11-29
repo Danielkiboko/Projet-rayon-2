@@ -17,19 +17,30 @@ import AlibabaClientBottomNav from "@/modules/client/components/AlibabaClientBot
 interface StoreTemplateProps {
   category: "mode" | "connect" | "saveurs";
   heroImage: string;
+  heroImages?: string[];
   dict: any;
 }
 
-function StoreTemplateContent({ category, heroImage, dict }: StoreTemplateProps) {
+function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTemplateProps) {
   const { lang, setLang } = useLanguage();
   const t = dict[lang] || dict.fr;
   const { openChatForProduct } = useChat();
   const searchParams = useSearchParams();
 
+  const slides = heroImages && heroImages.length > 0 ? heroImages : [heroImage];
+  const [activeSlide, setActiveSlide] = useState(0);
   const [products, setProducts] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBuyProduct, setSelectedBuyProduct] = useState<any | null>(null);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
   // Sync with search parameter in URL
   useEffect(() => {
@@ -191,14 +202,34 @@ function StoreTemplateContent({ category, heroImage, dict }: StoreTemplateProps)
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-24 sm:pb-12">
         
-        {/* Hero Section */}
+        {/* Hero Section with Slideshow */}
         <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden mb-5 sm:mb-8 shadow-lg sm:shadow-xl h-[190px] sm:h-[280px] md:h-[320px]">
-          <img 
-            src={heroImage} 
-            alt={t[category] || category} 
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          {slides.map((src, idx) => (
+            <img
+              key={src}
+              src={src}
+              alt={`${t[category] || category} ${idx + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+                idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+              }`}
+            />
+          ))}
           <div className={`absolute inset-0 bg-gradient-to-r ${bgGradient} to-transparent`}></div>
+          {slides.length > 1 && (
+            <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+              {slides.map((src, idx) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Image ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
           <div className="absolute inset-0 flex flex-col justify-center px-4 sm:px-8 md:px-16 w-full md:w-2/3">
             <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-4 border border-white/30 uppercase w-max backdrop-blur-xs">
               {t[category] || category}

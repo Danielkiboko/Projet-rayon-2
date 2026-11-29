@@ -12,7 +12,7 @@ import { LanguageSelector } from "@/modules/shared/components/LanguageSelector";
 import { useLanguage, LanguageCode } from "@/context/LanguageContext";
 
 interface RayonNavbarProps {
-  category: "immo" | "mode" | "connect" | "saveurs";
+  category?: "home" | "immo" | "mode" | "connect" | "saveurs";
   lang?: LanguageCode;
   setLang?: (lang: LanguageCode) => void;
   t?: any;
@@ -23,7 +23,7 @@ const cleanLabel = (text?: string, fallback: string = ""): string => {
   return text.replace(/^Rayons?\s+/i, "").trim() || fallback;
 };
 
-export function RayonNavbar({ category, t }: RayonNavbarProps) {
+export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
   const { user, signOut } = useAuth();
   const { totalItems, openCart } = useCart();
   const { lang, setLang, t: gt } = useLanguage();
@@ -48,14 +48,18 @@ export function RayonNavbar({ category, t }: RayonNavbarProps) {
           >
             {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
-          <RayonsLogo rayon={category} size="md" variant="dark" href="/" />
+          <RayonsLogo rayon={category === "home" ? undefined : category} size="md" variant="dark" href="/" />
         </div>
 
         {/* Desktop Categories Hub */}
         <nav className="hidden lg:flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full">
           <Link 
             href="/" 
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-all"
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all ${
+              category === "home"
+                ? "bg-[#C7D300] text-[#0F1D27] font-bold shadow-md shadow-[#C7D300]/20"
+                : "font-semibold text-gray-300 hover:text-white hover:bg-white/10"
+            }`}
           >
             <HomeIcon size={14} /> 
             <span>{homeLabel}</span>
@@ -115,12 +119,12 @@ export function RayonNavbar({ category, t }: RayonNavbarProps) {
           <CurrencySelector variant="dark" />
           <LanguageSelector variant="dark" />
 
-          {user ? (
+          {user && (
             <div className="hidden sm:flex items-center gap-2">
               <Link 
                 href="/dashboard" 
                 aria-label={gt("nav.account")}
-                className="flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 rounded-xl transition-all"
+                className="flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 rounded-xl transition-all"
               >
                 <User size={14} className="text-[#C7D300]" />
                 <span className="max-w-[110px] truncate">
@@ -129,19 +133,11 @@ export function RayonNavbar({ category, t }: RayonNavbarProps) {
               </Link>
               <button 
                 onClick={() => signOut()} 
-                className="hidden md:block text-xs font-medium text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                className="hidden md:block text-xs font-medium text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 px-2.5 py-2 rounded-xl transition-colors cursor-pointer"
               >
                 {gt("nav.logout")}
               </button>
             </div>
-          ) : (
-            <Link 
-              href="/login" 
-              aria-label={gt("nav.login")}
-              className="hidden sm:flex items-center gap-1.5 text-xs font-bold text-gray-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/10 px-3.5 py-2 rounded-xl transition-colors"
-            >
-              <span>{t?.login || gt("nav.login")}</span>
-            </Link>
           )}
 
           <NotificationBell />

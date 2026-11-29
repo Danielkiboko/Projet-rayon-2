@@ -24,6 +24,7 @@ import { LanguageSelector } from "@/modules/shared/components/LanguageSelector";
 import { RayonsLogo } from "@/modules/shared/components/brand/RayonsLogo";
 import { UniversalSearchBar } from "@/modules/client/components/home/UniversalSearchBar";
 import NotificationBell from "@/modules/shared/components/notifications/NotificationBell";
+import { RayonNavbar } from "@/modules/rayons/shared/RayonNavbar";
 import { ProductCard } from "@/modules/rayons/shared/ProductCard";
 import { DirectBuyModal } from "@/modules/client/components/DirectBuyModal";
 import AlibabaClientBottomNav from "@/modules/client/components/AlibabaClientBottomNav";
@@ -164,35 +165,35 @@ const whyFeatures = [
   },
 ];
 
-// --- Hero Background Carousel Slides ---
+// --- Hero Background Carousel Slides (Vraies photos réelles lumineuses, identiques aux Rayons) ---
 const heroSlides = [
   {
-    src: "/hero/hero-connect.jpg",
-    alt: "Rayons Connect — Tech, Starlink & Smartphones en RDC",
-    label: "Rayons Connect",
-    caption: "Starlink, Smartphones & High-Tech",
-    href: "/rayon/connect",
-    accent: "#00B5A5",
-  },
-  {
-    src: "/hero/hero-mode.jpg",
-    alt: "Rayons Mode — Prêt-à-porter & Accessoires de Luxe",
+    src: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=2000",
+    alt: "Rayons Mode — Prêt-à-porter & Accessoires",
     label: "Rayons Mode",
-    caption: "Mode, Montres & Lifestyle",
+    caption: "Collections & Accessoires",
     href: "/rayon/mode",
     accent: "#D4B08C",
   },
   {
-    src: "/hero/hero-immo.jpg",
-    alt: "Rayons Immo — Villas, Appartements & Hôtels de standing",
+    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2000",
+    alt: "Rayons Connect — Tech, Starlink & Smartphones",
+    label: "Rayons Connect",
+    caption: "Starlink, Smartphones & Tech",
+    href: "/rayon/connect",
+    accent: "#00B5A5",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=2000",
+    alt: "Rayons Immo — Villas, Appartements & Hôtels",
     label: "Rayons Immo",
     caption: "Villas, Appartements & Hôtels",
     href: "/rayon/immo",
     accent: "#4C6EF5",
   },
   {
-    src: "/hero/hero-saveurs.jpg",
-    alt: "Rayons Saveurs — Gastronomie, Restaurants & Traiteurs",
+    src: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=2000",
+    alt: "Rayons Saveurs — Restaurants & Gastronomie",
     label: "Rayons Saveurs",
     caption: "Restaurants & Gastronomie",
     href: "/rayon/saveurs",
@@ -336,253 +337,16 @@ export default function Home() {
     <div className="min-h-screen bg-[#F8FAFC] font-sans overflow-x-clip selection:bg-[#C7D300]/30 selection:text-[#0F1D27]">
 
       {/* ═══════════════════════════════════════════════════════
-          HEADER — Floating Ultra-Glass Navbar
+          HEADER — Identique aux pages Rayons (RayonNavbar)
       ═══════════════════════════════════════════════════════ */}
-      <header className="sticky top-2 z-50 px-2 sm:px-6">
-        <div className="max-w-7xl mx-auto rayons-glass-nav rounded-2xl px-2 sm:px-4 h-13 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 text-white min-w-0">
-
-          {/* Logo & Mobile Menu Trigger */}
-          <div className="flex items-center gap-1 sm:gap-3 shrink-0 min-w-0">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 -ml-0.5 sm:-ml-2 text-gray-300 hover:text-white lg:hidden rounded-xl hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-              aria-label="Menu"
-            >
-              {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
-            </button>
-            <RayonsLogo size="md" variant="dark" href="/" />
-          </div>
-
-          {/* Desktop Categories Hub */}
-          <nav className="hidden lg:flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-xs font-bold text-[#0F1D27] bg-[#C7D300] px-4 py-1.5 rounded-full shadow-md shadow-[#C7D300]/20 transition-all"
-            >
-              <HomeIcon size={14} />
-              <span>{t("nav.home")}</span>
-            </Link>
-
-            <Link
-              href="/rayon/connect"
-              className="flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition-all group"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#00B5A5] group-hover:scale-125 transition-transform" />
-              <span>{t("nav.connect")}</span>
-            </Link>
-
-            <Link
-              href="/rayon/immo"
-              className="flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition-all group"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#4C6EF5] group-hover:scale-125 transition-transform" />
-              <span>{t("nav.immo")}</span>
-            </Link>
-
-            <Link
-              href="/rayon/mode"
-              className="flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition-all group"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#D4B08C] group-hover:scale-125 transition-transform" />
-              <span>{t("nav.mode")}</span>
-            </Link>
-
-            <Link
-              href="/rayon/saveurs"
-              className="flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3.5 py-1.5 rounded-full transition-all group"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#FF6B35] group-hover:scale-125 transition-transform" />
-              <span>{t("nav.saveurs")}</span>
-            </Link>
-
-            <span className="w-px h-4 bg-white/15 mx-1" />
-
-            <Link
-              href="/about"
-              className="text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-full transition-all"
-            >
-              {lang === "zh" ? "关于我们" : lang === "en" ? "About" : "À propos"}
-            </Link>
-
-            <Link
-              href="/contact"
-              className="text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-full transition-all"
-            >
-              {lang === "zh" ? "联系我们" : "Contact"}
-            </Link>
-          </nav>
-
-          {/* Right Utilities */}
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            <CurrencySelector variant="dark" />
-            <LanguageSelector variant="dark" />
-
-            {user ? (
-              <div className="hidden sm:flex items-center gap-2">
-                <Link
-                  href="/dashboard"
-                  className="flex items-center gap-1.5 text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 rounded-xl transition-all"
-                >
-                  <User size={14} className="text-[#C7D300]" />
-                  <span className="max-w-[120px] truncate">
-                    {userData?.displayName || user.displayName || t("nav.account")}
-                  </span>
-                </Link>
-                <button
-                  onClick={signOut}
-                  className="hidden md:block text-xs font-medium text-rose-300 hover:text-rose-200 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-2 rounded-xl transition-colors cursor-pointer"
-                >
-                  {t("nav.logout")}
-                </button>
-              </div>
-            ) : (
-              <div className="hidden sm:flex items-center gap-1.5">
-                <Link
-                  href="/login"
-                  aria-label={t("nav.login")}
-                  className="flex items-center gap-1.5 text-xs font-bold text-gray-200 hover:text-white bg-white/10 hover:bg-white/15 border border-white/10 px-3.5 py-2 rounded-xl transition-colors"
-                >
-                  <span>{t("nav.login")}</span>
-                </Link>
-              </div>
-            )}
-
-            <NotificationBell />
-
-            {/* Cart Trigger */}
-            <button
-              onClick={openCart}
-              className="relative p-1.5 sm:p-2.5 text-white bg-white/10 hover:bg-[#C7D300] hover:text-[#0F1D27] rounded-xl border border-white/15 transition-all duration-200 group cursor-pointer shadow-md shrink-0"
-              title="Votre Panier & Factures Proformas"
-            >
-              <ShoppingBag size={17} className="sm:w-[19px] sm:h-[19px] group-hover:scale-110 transition-transform" />
-              {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-[#FF6B35] text-white text-[9px] sm:text-[10px] font-black rounded-full flex items-center justify-center border-2 border-[#0F1D27] shadow-sm animate-pulse">
-                  {totalItems}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-2 max-w-7xl mx-auto bg-[#0F1D27]/95 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 flex flex-col gap-1 shadow-2xl text-white animate-in slide-in-from-top-2 duration-200">
-            <div className="flex items-center gap-2 pb-2 mb-1 border-b border-white/10">
-              {user ? (
-                <>
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-bold bg-white/10 hover:bg-white/15 text-white rounded-xl border border-white/15"
-                  >
-                    <User size={14} className="text-[#C7D300]" />
-                    <span className="truncate">{userData?.displayName || user.displayName || t("nav.account")}</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      signOut();
-                    }}
-                    className="py-2.5 px-3 text-xs font-semibold bg-rose-500/15 text-rose-300 rounded-xl border border-rose-500/20 cursor-pointer"
-                  >
-                    {t("nav.logout")}
-                  </button>
-                </>
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 text-xs font-bold bg-white/10 hover:bg-white/15 text-white rounded-xl border border-white/15"
-                >
-                  <User size={14} className="text-[#C7D300]" />
-                  <span>{t("nav.login")}</span>
-                </Link>
-              )}
-            </div>
-            {[
-              { href: "/rayon/connect", icon: Wifi, label: "Rayon Connect & Tech", color: "#00B5A5" },
-              { href: "/rayon/immo", icon: Building, label: "Rayon Immobilier & Hôtels", color: "#4C6EF5" },
-              { href: "/rayon/mode", icon: Shirt, label: "Rayon Mode & Lifestyle", color: "#D4B08C" },
-              { href: "/rayon/saveurs", icon: UtensilsCrossed, label: "Rayon Saveurs & Restos", color: "#FF6B35" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-white/10 transition-colors text-sm font-medium"
-              >
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: `${item.color}20`, color: item.color }}
-                >
-                  <item.icon size={16} />
-                </div>
-                <span>{item.label}</span>
-              </Link>
-            ))}
-            <div className="grid grid-cols-2 gap-2 border-t border-white/10 mt-2 pt-3">
-              <Link
-                href="/about"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 text-center text-xs font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10"
-              >
-                À propos
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2 px-3 text-center text-xs font-semibold bg-white/5 hover:bg-white/10 text-white rounded-xl border border-white/10"
-              >
-                Contact
-              </Link>
-            </div>
-            <div className="flex gap-2 pt-1">
-              <Link
-                href="/supplier/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex-1 py-2.5 text-center text-xs font-bold bg-[#C7D300] text-[#0F1D27] rounded-xl"
-              >
-                {t("nav.becomeSupplier")}
-              </Link>
-              <Link
-                href="/help"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-4 text-center text-xs font-semibold bg-white/10 text-white rounded-xl"
-              >
-                {lang === "zh" ? "帮助" : lang === "en" ? "Help" : "Aide"}
-              </Link>
-            </div>
-            <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 mt-2">
-              {(["fr", "en", "zh"] as LanguageCode[]).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => {
-                    setLang(code);
-                    setMobileMenuOpen(false);
-                  }}
-                  className={`py-2 text-center text-xs font-bold rounded-xl border transition-colors ${
-                    lang === code
-                      ? "bg-[#C7D300]/20 text-[#C7D300] border-[#C7D300]/40"
-                      : "bg-white/10 text-white border-white/10"
-                  }`}
-                >
-                  {code === "fr" ? "🇫🇷 FR" : code === "en" ? "🇬🇧 EN" : "🇨🇳 中文"}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </header>
+      <RayonNavbar category="home" />
 
       {/* ═══════════════════════════════════════════════════════
-          HERO SECTION — Compact Modern Rayon Banner + 4-Slide Carousel
+          HERO SECTION — Compact, Clair, Vraies Photos + Diaporama
       ═══════════════════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5">
-        <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl bg-[#0F1D27] px-4 sm:px-8 md:px-12 py-6 sm:py-9 md:py-11">
-          {/* Full-Bleed Sliding Background Images behind the headline (Mobile + Desktop) */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl min-h-[230px] sm:min-h-[290px] md:min-h-[330px] flex items-center px-4 sm:px-8 md:px-14 py-6 sm:py-8">
+          {/* Diaporama plein cadre de 4 vraies photos lumineuses */}
           <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
             {heroSlides.map((slide, idx) => {
               const isActive = idx === activeHeroSlide;
@@ -590,180 +354,84 @@ export default function Home() {
                 <div
                   key={slide.src}
                   aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-all duration-[1400ms] ease-out ${
+                  className={`absolute inset-0 transition-all duration-1000 ease-out ${
                     isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
                   }`}
                 >
-                  <OptimizedImage
+                  <img
                     src={slide.src}
                     alt={slide.alt}
-                    fill
-                    priority={idx === 0}
-                    className="object-cover object-center"
-                    sizes="(max-width: 1280px) 100vw, 1280px"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
               );
             })}
 
-            {/* Cinematic readability scrim matching Rayon StoreTemplate */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/95 via-[#0F1D27]/78 to-[#0F1D27]/30" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/85 via-transparent to-[#0F1D27]/35" />
+            {/* Dégradé léger identique aux Rayons : image claire et texte lisible */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/80 via-[#0F1D27]/48 to-transparent" />
           </div>
 
-          {/* Desktop Compact Active Slide Pill + Dots (Bottom-Right) */}
-          <div className="hidden lg:flex flex-col items-end gap-2 absolute bottom-6 right-7 z-20">
+          {/* Indicateurs discrets du diaporama (bas droite) */}
+          <div className="absolute bottom-3.5 right-4 sm:right-6 z-20 flex items-center gap-2 bg-[#0F1D27]/55 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1">
             <Link
               href={heroSlides[activeHeroSlide].href}
-              className="group bg-[#0F1D27]/75 hover:bg-[#0F1D27]/90 backdrop-blur-md border border-white/15 hover:border-[#C7D300]/45 rounded-xl px-3.5 py-2 flex items-center gap-2.5 shadow-lg transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-white pr-1 border-r border-white/20"
             >
-              <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span
-                  className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-                />
-                <span
-                  className="relative inline-flex rounded-full h-2.5 w-2.5"
-                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-                />
-              </span>
-              <div>
-                <p className="text-white font-bold text-xs leading-tight flex items-center gap-1">
-                  <span>{heroSlides[activeHeroSlide].label}</span>
-                  <ArrowRight size={12} className="text-[#C7D300] transition-transform group-hover:translate-x-0.5" />
-                </p>
-                <p className="text-gray-300 text-[11px]">{heroSlides[activeHeroSlide].caption}</p>
-              </div>
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+              />
+              <span>{heroSlides[activeHeroSlide].label}</span>
             </Link>
-
-            <div className="flex items-center gap-1.5 bg-[#0F1D27]/70 backdrop-blur-md border border-white/15 rounded-full px-2.5 py-1.5">
-              {heroSlides.map((slide, idx) => {
-                const isActive = idx === activeHeroSlide;
-                return (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    onClick={() => setActiveHeroSlide(idx)}
-                    aria-label={`Afficher ${slide.label}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      isActive ? "w-6 bg-[#C7D300]" : "w-1.5 bg-white/35 hover:bg-white/65"
-                    }`}
-                  />
-                );
-              })}
-              <span className="ml-1 text-[10px] font-mono font-bold text-white/75 tabular-nums">
-                0{activeHeroSlide + 1}/0{heroSlides.length}
-              </span>
+            <div className="flex items-center gap-1.5">
+              {heroSlides.map((slide, idx) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveHeroSlide(idx)}
+                  aria-label={`Afficher ${slide.label}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeHeroSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/55 hover:bg-white/85"
+                  }`}
+                />
+              ))}
             </div>
           </div>
 
-          {/* Content Container — Exact Rayon Typography & Compact Scale */}
-          <div className="relative z-10 max-w-2xl">
-            {/* Compact Trust Badge */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-xs mb-3 sm:mb-4 max-w-full">
-              <div className="flex -space-x-1 shrink-0">
-                {["MC", "PB", "AK"].map((init, i) => (
-                  <div
-                    key={i}
-                    className="w-4 h-4 rounded-full bg-gradient-to-br from-[#C7D300] to-[#96a000] flex items-center justify-center text-[7px] font-black text-[#0F1D27] ring-1 ring-[#0F1D27]"
-                  >
-                    {init}
-                  </div>
-                ))}
-              </div>
-              <span className="text-[10px] sm:text-xs font-bold tracking-wide text-white truncate">
-                <span className="sm:hidden">+12 000 commandes livrées en RDC</span>
-                <span className="hidden sm:inline">Déjà +12 000 commandes livrées avec succès en RDC</span>
-              </span>
-              <span className="hidden sm:inline text-[#C7D300] text-[11px] font-bold shrink-0">★★★★★</span>
-            </div>
+          {/* Contenu Hero — Compact & Typographie identique aux Rayons */}
+          <div className="relative z-10 w-full max-w-xl">
+            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-3 border border-white/30 uppercase backdrop-blur-xs">
+              Rayons.net · Marketplace RDC
+            </span>
 
-            {/* Main Headline — Same clean compact scale as StoreTemplate */}
-            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2 sm:mb-3 drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
+            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1.5 sm:mb-2.5 drop-shadow-sm">
               {t("home.heroTitle1")}{" "}
-              <span className="rayons-text-shimmer relative">
-                {t("home.heroTitle2")}
-                <svg className="absolute -bottom-1 left-0 w-full" height="5" viewBox="0 0 200 6" fill="none">
-                  <path d="M0 5 Q50 1 100 5 Q150 1 200 5" stroke="#C7D300" strokeWidth="2" strokeLinecap="round" fill="none" opacity="0.7" />
-                </svg>
-              </span>
+              <span className="text-[#C7D300]">{t("home.heroTitle2")}</span>
             </h1>
 
-            {/* Subtitle — Compact & Clean */}
-            <p className="text-gray-200 text-xs sm:text-sm md:text-base mb-4 sm:mb-5 max-w-lg leading-relaxed">
+            <p className="text-white/90 text-xs sm:text-sm md:text-base mb-4 max-w-lg leading-relaxed hidden sm:block">
               {t("home.heroSubtitle")}
             </p>
 
-            {/* Universal Search Bar */}
-            <div className="mb-4 sm:mb-5 max-w-xl p-1 bg-[#0F1D27]/55 backdrop-blur-xl border border-white/20 rounded-xl sm:rounded-2xl shadow-xl">
+            {/* Barre de recherche universelle compacte */}
+            <div className="max-w-lg p-1 bg-white/15 backdrop-blur-md border border-white/25 rounded-xl sm:rounded-2xl shadow-lg">
               <UniversalSearchBar products={dbProducts} properties={dbProperties} />
-            </div>
-
-            {/* Compact Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                onClick={() => document.getElementById("rayons")?.scrollIntoView({ behavior: "smooth" })}
-                className="inline-flex items-center justify-center gap-1.5 rayons-btn-primary rayons-btn-sheen px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer"
-              >
-                <span>{t("home.exploreRayons")}</span>
-                <ArrowRight size={15} />
-              </button>
-
-              <Link
-                href="/supplier/register"
-                className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl text-white font-bold text-xs sm:text-sm bg-[#0F1D27]/65 hover:bg-[#0F1D27]/85 border border-white/25 backdrop-blur-md transition-all active:scale-95"
-              >
-                <span>{t("home.openShop")}</span>
-                <BadgeCheck size={15} className="text-[#C7D300]" />
-              </Link>
-            </div>
-
-            {/* Mobile / Tablet Slide Indicators */}
-            <div className="mt-4 flex lg:hidden items-center justify-between gap-2 bg-[#0F1D27]/65 backdrop-blur-md border border-white/15 rounded-xl px-3 py-2">
-              <Link
-                href={heroSlides[activeHeroSlide].href}
-                className="flex items-center gap-2 min-w-0"
-              >
-                <span
-                  className="h-2 w-2 rounded-full shrink-0"
-                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-                />
-                <span className="text-[11px] font-bold text-white truncate">
-                  {heroSlides[activeHeroSlide].label}
-                </span>
-                <span className="text-[10px] text-gray-300 truncate hidden xs:inline">
-                  · {heroSlides[activeHeroSlide].caption}
-                </span>
-              </Link>
-              <div className="flex items-center gap-1 shrink-0">
-                {heroSlides.map((slide, idx) => (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    onClick={() => setActiveHeroSlide(idx)}
-                    aria-label={`Slide ${idx + 1}: ${slide.label}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      idx === activeHeroSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/35"
-                    }`}
-                  />
-                ))}
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Compact Stats Bar */}
+        {/* Barre de statistiques claire & compacte */}
         <section
           ref={statsRef}
-          className="mt-4 sm:mt-5 rounded-2xl bg-[#0F1D27] border border-white/10 px-4 py-4 sm:py-5 grid grid-cols-2 md:grid-cols-4 gap-4 text-center shadow-sm"
+          className="mt-4 sm:mt-5 rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 sm:py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center shadow-xs"
         >
           {stats.map((stat, i) => (
             <div key={i} className="flex flex-col items-center">
-              <div className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+              <div className="text-lg sm:text-2xl font-extrabold text-[#0F1D27] tracking-tight">
                 <span>{statCounts[i].toLocaleString()}</span>
-                <span className="text-[#C7D300]">{stat.suffix}</span>
+                <span className="text-[#00B5A5]">{stat.suffix}</span>
               </div>
-              <p className="text-[11px] sm:text-xs text-gray-400 font-medium">{stat.label}</p>
+              <p className="text-[11px] sm:text-xs text-slate-500 font-medium">{stat.label}</p>
             </div>
           ))}
         </section>
@@ -1176,12 +844,6 @@ export default function Home() {
             >
               <span>Créer mon espace vendeur</span>
               <ArrowRight size={15} />
-            </Link>
-            <Link
-              href="/login"
-              className="inline-flex items-center justify-center px-5 py-3 rounded-xl text-white font-semibold text-xs sm:text-sm bg-white/10 hover:bg-white/15 border border-white/20 transition-all text-center"
-            >
-              J&apos;ai déjà un compte
             </Link>
           </div>
         </section>
