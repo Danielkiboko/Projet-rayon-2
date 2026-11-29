@@ -164,6 +164,42 @@ const whyFeatures = [
   },
 ];
 
+// --- Hero Background Carousel Slides ---
+const heroSlides = [
+  {
+    src: "/hero/hero-connect.jpg",
+    alt: "Rayons Connect — Tech, Starlink & Smartphones en RDC",
+    label: "Rayons Connect",
+    caption: "Starlink, Smartphones & High-Tech",
+    href: "/rayon/connect",
+    accent: "#00B5A5",
+  },
+  {
+    src: "/hero/hero-mode.jpg",
+    alt: "Rayons Mode — Prêt-à-porter & Accessoires de Luxe",
+    label: "Rayons Mode",
+    caption: "Mode, Montres & Lifestyle",
+    href: "/rayon/mode",
+    accent: "#D4B08C",
+  },
+  {
+    src: "/hero/hero-immo.jpg",
+    alt: "Rayons Immo — Villas, Appartements & Hôtels de standing",
+    label: "Rayons Immo",
+    caption: "Villas, Appartements & Hôtels",
+    href: "/rayon/immo",
+    accent: "#4C6EF5",
+  },
+  {
+    src: "/hero/hero-saveurs.jpg",
+    alt: "Rayons Saveurs — Gastronomie, Restaurants & Traiteurs",
+    label: "Rayons Saveurs",
+    caption: "Restaurants & Gastronomie",
+    href: "/rayon/saveurs",
+    accent: "#FF6B35",
+  },
+];
+
 export default function Home() {
   const { user, userData, signOut } = useAuth();
   const { openChatForProduct } = useChat();
@@ -176,6 +212,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [selectedQuickRayon, setSelectedQuickRayon] = useState<string>("all");
   const [selectedBuyProduct, setSelectedBuyProduct] = useState<any | null>(null);
 
@@ -189,6 +226,14 @@ export default function Home() {
     }, { threshold: 0.3 });
     if (statsRef.current) observer.observe(statsRef.current);
     return () => observer.disconnect();
+  }, []);
+
+  // Auto-rotate hero background carousel (4 univers Rayons)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveHeroSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5500);
+    return () => clearInterval(timer);
   }, []);
 
   // Auto-rotate testimonials
@@ -533,48 +578,95 @@ export default function Home() {
       </header>
 
       {/* ═══════════════════════════════════════════════════════
-          HERO SECTION — Luxury Ambient Glow & High CRO
+          HERO SECTION — Full-Bleed Sliding Carousel & High CRO
       ═══════════════════════════════════════════════════════ */}
       <section className="relative min-h-[90vh] sm:min-h-[92vh] flex items-center bg-[#0F1D27] overflow-hidden -mt-16 sm:-mt-20 pt-24 sm:pt-28 pb-24 sm:pb-16">
-        {/* Ambient Glow mesh */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(700px,120vw)] h-[500px] bg-gradient-to-tr from-[#C7D300]/20 via-[#00B5A5]/18 to-[#4C6EF5]/18 rounded-full blur-[120px] pointer-events-none animate-rayons-aurora" />
-        <div className="absolute top-10 right-0 sm:right-10 w-[min(350px,80vw)] h-[350px] bg-[#FF6B35]/14 rounded-full blur-[100px] pointer-events-none animate-pulse" />
-        <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
+        {/* Full-Bleed Sliding Background Images behind the headline (Mobile + Desktop) */}
+        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+          {heroSlides.map((slide, idx) => {
+            const isActive = idx === activeHeroSlide;
+            return (
+              <div
+                key={slide.src}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-all duration-[1400ms] ease-out ${
+                  isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
+                }`}
+              >
+                <OptimizedImage
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={idx === 0}
+                  className="object-cover object-center"
+                  sizes="100vw"
+                />
+              </div>
+            );
+          })}
 
-        {/* Supermarket Photo Panel on Right (Desktop) */}
-        <div className="absolute right-0 top-0 bottom-0 w-[52%] hidden lg:block pointer-events-none">
-          <OptimizedImage
-            src="/supermarket-hero.jpg"
-            alt="Rayons d'un supermarché — Rayons marketplace"
-            fill
-            priority
-            className="object-cover"
-            sizes="52vw"
-          />
-          {/* Left fade to blend seamlessly with dark background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27] via-[#0F1D27]/30 to-transparent" />
-          {/* Bottom fade */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/60 via-transparent to-transparent" />
-          
-          {/* Floating badge */}
-          <div className="absolute bottom-12 right-8 bg-[#0F1D27]/75 backdrop-blur-xl border border-[#C7D300]/30 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl animate-rayons-float">
+          {/* Multi-layer cinematic readability scrim (preserves crisp text contrast on all 4 slides) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/95 via-[#0F1D27]/75 to-[#0F1D27]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27] via-[#0F1D27]/20 to-[#0F1D27]/55" />
+          <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]" />
+        </div>
+
+        {/* Subtle Brand Ambient Glow */}
+        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[min(640px,110vw)] h-[440px] bg-gradient-to-tr from-[#C7D300]/16 via-[#00B5A5]/14 to-[#4C6EF5]/14 rounded-full blur-[120px] pointer-events-none animate-rayons-aurora" />
+
+        {/* Desktop Floating Active Slide Card & Controls (Bottom-Right) */}
+        <div className="hidden lg:flex flex-col items-end gap-3 absolute bottom-10 right-8 z-20">
+          <Link
+            href={heroSlides[activeHeroSlide].href}
+            className="group bg-[#0F1D27]/75 hover:bg-[#0F1D27]/90 backdrop-blur-xl border border-white/15 hover:border-[#C7D300]/45 rounded-2xl px-5 py-3.5 flex items-center gap-3.5 shadow-2xl transition-all"
+          >
             <span className="relative flex h-3 w-3 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C7D300] opacity-75" />
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-[#C7D300]" />
+              <span
+                className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+              />
+              <span
+                className="relative inline-flex rounded-full h-3 w-3"
+                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+              />
             </span>
             <div>
-              <p className="text-white font-bold text-sm">4 800+ produits</p>
-              <p className="text-gray-300 text-xs">disponibles maintenant</p>
+              <p className="text-white font-bold text-sm leading-tight flex items-center gap-1.5">
+                <span>{heroSlides[activeHeroSlide].label}</span>
+                <ArrowRight size={13} className="text-[#C7D300] transition-transform group-hover:translate-x-0.5" />
+              </p>
+              <p className="text-gray-300 text-xs">{heroSlides[activeHeroSlide].caption}</p>
             </div>
+          </Link>
+
+          {/* Slide Navigation Dots (Desktop) */}
+          <div className="flex items-center gap-2 bg-[#0F1D27]/70 backdrop-blur-xl border border-white/15 rounded-full px-3 py-2">
+            {heroSlides.map((slide, idx) => {
+              const isActive = idx === activeHeroSlide;
+              return (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setActiveHeroSlide(idx)}
+                  aria-label={`Afficher ${slide.label}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    isActive ? "w-8 bg-[#C7D300]" : "w-2 bg-white/35 hover:bg-white/65"
+                  }`}
+                />
+              );
+            })}
+            <span className="ml-1.5 text-[11px] font-mono font-bold text-white/75 tabular-nums">
+              0{activeHeroSlide + 1}/0{heroSlides.length}
+            </span>
           </div>
         </div>
 
         {/* Content Container */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
-          <div className="max-w-3xl lg:max-w-[52%]">
+          <div className="max-w-3xl lg:max-w-[58%]">
 
             {/* Human trust signal with customer avatars */}
-            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/8 border border-white/15 backdrop-blur-sm mb-5 sm:mb-6 max-w-full">
+            <div className="inline-flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#0F1D27]/65 border border-white/20 backdrop-blur-md mb-5 sm:mb-6 max-w-full">
               <div className="flex -space-x-1.5 shrink-0">
                 {["MC", "PB", "AK"].map((init, i) => (
                   <div
@@ -585,7 +677,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <span className="text-[11px] sm:text-sm font-medium text-gray-200 truncate">
+              <span className="text-[11px] sm:text-sm font-medium text-gray-100 truncate">
                 <span className="sm:hidden">+12 000 commandes livrées en RDC</span>
                 <span className="hidden sm:inline">Déjà +12 000 commandes livrées avec succès en RDC</span>
               </span>
@@ -593,7 +685,7 @@ export default function Home() {
             </div>
 
             {/* Original main headline */}
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-[1.12] mb-5 tracking-tight">
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-[1.12] mb-5 tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
               {t("home.heroTitle1")}{" "}
               <span className="rayons-text-shimmer relative">
                 {t("home.heroTitle2")}
@@ -604,12 +696,12 @@ export default function Home() {
             </h1>
 
             {/* Original subheadline */}
-            <p className="text-gray-300 text-sm sm:text-base md:text-lg mb-7 max-w-xl leading-relaxed">
+            <p className="text-gray-200 text-sm sm:text-base md:text-lg mb-7 max-w-xl leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
               {t("home.heroSubtitle")}
             </p>
 
             {/* Universal Search Bar with Glass Glow */}
-            <div className="mb-8 max-w-2xl p-1 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl">
+            <div className="mb-8 max-w-2xl p-1 bg-[#0F1D27]/55 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl">
               <UniversalSearchBar products={dbProducts} properties={dbProperties} />
             </div>
 
@@ -625,15 +717,47 @@ export default function Home() {
 
               <Link
                 href="/supplier/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-xl text-white font-bold text-sm sm:text-base bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all active:scale-95"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-xl text-white font-bold text-sm sm:text-base bg-[#0F1D27]/65 hover:bg-[#0F1D27]/85 border border-white/25 backdrop-blur-md transition-all active:scale-95"
               >
                 <span>{t("home.openShop")}</span>
                 <BadgeCheck size={18} className="text-[#C7D300]" />
               </Link>
             </div>
 
+            {/* Mobile / Tablet Slide Indicators */}
+            <div className="mt-6 flex lg:hidden items-center justify-between gap-3 bg-[#0F1D27]/65 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5">
+              <Link
+                href={heroSlides[activeHeroSlide].href}
+                className="flex items-center gap-2 min-w-0"
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
+                />
+                <span className="text-xs font-bold text-white truncate">
+                  {heroSlides[activeHeroSlide].label}
+                </span>
+                <span className="text-[11px] text-gray-300 truncate hidden xs:inline">
+                  · {heroSlides[activeHeroSlide].caption}
+                </span>
+              </Link>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveHeroSlide(idx)}
+                    aria-label={`Slide ${idx + 1}: ${slide.label}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeHeroSlide ? "w-6 bg-[#C7D300]" : "w-1.5 bg-white/35"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
             {/* Trust Mini-Bar */}
-            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-gray-400">
+            <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-gray-200">
               <div className="flex items-center gap-2">
                 <CheckCircle size={15} className="text-[#C7D300]" />
                 <span>Paiement consigné : 0 risque d&apos;arnaque</span>
