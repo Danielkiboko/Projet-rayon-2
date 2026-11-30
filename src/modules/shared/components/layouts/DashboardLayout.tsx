@@ -293,13 +293,13 @@ export function DashboardLayout({
                   }
                 }}
               >
-                <div className={`flex items-center justify-between px-3 py-2 rounded-xl transition-all ${
+                <div className={`rayons-nav-pill group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-200 ${
                   isActive 
                     ? `${activeBg} ${activeText} shadow-sm font-bold` 
-                    : "text-gray-400 hover:bg-white/5 hover:text-white"
+                    : "text-gray-400 hover:bg-white/8 hover:text-white"
                 }`}>
                   <div className="flex items-center space-x-2.5 min-w-0">
-                    <Icon size={17} strokeWidth={isActive ? 2.4 : 1.9} className="shrink-0" />
+                    <Icon size={17} strokeWidth={isActive ? 2.4 : 1.9} className="shrink-0 group-hover:scale-110 transition-transform duration-200" />
                     <span className={`text-[13px] truncate ${isActive ? "font-semibold" : "font-medium"}`}>{translateLabel(item.title)}</span>
                   </div>
                   {item.badge !== undefined && item.badge > 0 && (

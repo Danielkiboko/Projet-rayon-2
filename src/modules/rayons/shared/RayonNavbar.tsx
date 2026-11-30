@@ -55,10 +55,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
         <nav className="hidden lg:flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-full">
           <Link 
             href="/" 
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 hover:-translate-y-0.5 ${
               category === "home"
-                ? "bg-[#C7D300] text-[#0F1D27] font-bold shadow-md shadow-[#C7D300]/20"
-                : "font-semibold text-gray-300 hover:text-white hover:bg-white/10"
+                ? "bg-[#C7D300] text-[#0F1D27] font-bold shadow-md shadow-[#C7D300]/25"
+                : "font-semibold text-gray-300 hover:text-white hover:bg-white/12"
             }`}
           >
             <HomeIcon size={14} /> 
@@ -67,10 +67,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
           
           <Link 
             href="/rayon/connect" 
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
               category === 'connect' 
-                ? 'bg-[#00B5A5] text-[#0F1D27] font-bold shadow-md shadow-[#00B5A5]/20' 
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                ? 'bg-[#00B5A5] text-[#0F1D27] font-bold shadow-md shadow-[#00B5A5]/25' 
+                : 'text-gray-300 hover:text-white hover:bg-white/12'
             }`}
           >
             <Wifi size={14} className={category === 'connect' ? 'text-[#0F1D27]' : 'text-[#00B5A5]'} /> 
@@ -79,10 +79,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
 
           <Link 
             href="/rayon/immo" 
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
               category === 'immo' 
-                ? 'bg-[#4C6EF5] text-white font-bold shadow-md shadow-[#4C6EF5]/20' 
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                ? 'bg-[#4C6EF5] text-white font-bold shadow-md shadow-[#4C6EF5]/25' 
+                : 'text-gray-300 hover:text-white hover:bg-white/12'
             }`}
           >
             <Building2 size={14} className={category === 'immo' ? 'text-white' : 'text-[#4C6EF5]'} /> 
@@ -91,10 +91,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
           
           <Link 
             href="/rayon/mode" 
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
               category === 'mode' 
-                ? 'bg-[#D4B08C] text-[#0F1D27] font-bold shadow-md shadow-[#D4B08C]/20' 
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                ? 'bg-[#D4B08C] text-[#0F1D27] font-bold shadow-md shadow-[#D4B08C]/25' 
+                : 'text-gray-300 hover:text-white hover:bg-white/12'
             }`}
           >
             <Shirt size={14} className={category === 'mode' ? 'text-[#0F1D27]' : 'text-[#D4B08C]'} /> 
@@ -103,10 +103,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
 
           <Link 
             href="/rayon/saveurs" 
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
               category === 'saveurs' 
-                ? 'bg-[#FF6B35] text-white font-bold shadow-md shadow-[#FF6B35]/20' 
-                : 'text-gray-300 hover:text-white hover:bg-white/10'
+                ? 'bg-[#FF6B35] text-white font-bold shadow-md shadow-[#FF6B35]/25' 
+                : 'text-gray-300 hover:text-white hover:bg-white/12'
             }`}
           >
             <UtensilsCrossed size={14} className={category === 'saveurs' ? 'text-white' : 'text-[#FF6B35]'} /> 
@@ -145,10 +145,10 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
           {/* Cart Trigger */}
           <button
             onClick={openCart}
-            className="relative p-1.5 sm:p-2.5 text-white bg-white/10 hover:bg-[#C7D300] hover:text-[#0F1D27] rounded-xl border border-white/15 transition-all duration-200 group cursor-pointer shadow-md shrink-0"
+            className="rayons-icon-btn relative p-1.5 sm:p-2.5 text-white bg-white/10 hover:bg-[#C7D300] hover:text-[#0F1D27] rounded-xl border border-white/15 hover:border-[#C7D300] transition-all duration-200 group cursor-pointer shadow-md shrink-0"
             title="Votre panier"
           >
-            <ShoppingBag size={17} className="sm:w-[18px] sm:h-[18px] group-hover:scale-110 transition-transform" />
+            <ShoppingBag size={17} className="sm:w-[18px] sm:h-[18px] group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200" />
             {totalItems > 0 && (
               <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-[#FF6B35] text-white text-[9px] sm:text-[10px] font-black rounded-full flex items-center justify-center border-2 border-[#0F1D27] shadow-sm animate-pulse">
                 {totalItems}

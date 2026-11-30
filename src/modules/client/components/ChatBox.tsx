@@ -432,14 +432,14 @@ export function ChatBox({
 
       {/* Toolbar Icons Above Textarea (Smileys, Images, Attachments, Translate) */}
       <div className="px-4 pt-2 bg-white flex items-center justify-between text-gray-400 border-t border-gray-100 shrink-0">
-        <div className="flex items-center gap-3">
-          <button type="button" className="hover:text-gray-700 transition-colors cursor-pointer" title="Émojis">
+        <div className="flex items-center gap-2">
+          <button type="button" className="rayons-icon-btn p-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F1D27] cursor-pointer" title="Émojis">
             <Smile size={18} />
           </button>
           <button 
             type="button" 
             onClick={() => alert("Pour partager une photo ou spécification technique, vous pouvez glisser-déposer votre fichier ou l'envoyer via le chat.")}
-            className="hover:text-gray-700 transition-colors cursor-pointer" 
+            className="rayons-icon-btn p-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F1D27] cursor-pointer" 
             title="Image"
           >
             <ImageIcon size={18} />
@@ -447,7 +447,7 @@ export function ChatBox({
           <button 
             type="button" 
             onClick={() => alert("Partage de documents de conformité / bons de commande disponible.")}
-            className="hover:text-gray-700 transition-colors cursor-pointer" 
+            className="rayons-icon-btn p-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F1D27] cursor-pointer" 
             title="Fichier"
           >
             <Paperclip size={18} />
@@ -457,7 +457,7 @@ export function ChatBox({
             onClick={() => {
               setNewMessage("Pouvez-vous me contacter par téléphone ou WhatsApp pour finaliser la commande ?");
             }}
-            className="hover:text-gray-700 transition-colors cursor-pointer" 
+            className="rayons-icon-btn p-1.5 rounded-lg hover:bg-emerald-50 hover:text-emerald-600 cursor-pointer" 
             title="Contact direct"
           >
             <Phone size={17} />
@@ -495,7 +495,7 @@ export function ChatBox({
             <button
               type="submit"
               disabled={!newMessage.trim() || isSending}
-              className="ml-auto px-5 py-2 bg-gray-900 hover:bg-[#C7D300] hover:bg-[#B5C000] text-[#0F1D27] text-xs font-bold rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-98 flex items-center gap-1.5"
+              className="ml-auto px-5 py-2 bg-[#0F1D27] hover:bg-[#C7D300] text-[#C7D300] hover:text-[#0F1D27] text-xs font-bold rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#C7D300]/30 shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-95 flex items-center gap-1.5"
             >
               {isSending ? (
                 <>
@@ -503,7 +503,10 @@ export function ChatBox({
                   <span>Envoi...</span>
                 </>
               ) : (
-                <span>Envoyer</span>
+                <>
+                  <Send size={13} />
+                  <span>Envoyer</span>
+                </>
               )}
             </button>
           </div>

@@ -427,7 +427,7 @@ export default function Home() {
           className="mt-4 sm:mt-5 rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 sm:py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center shadow-xs"
         >
           {stats.map((stat, i) => (
-            <div key={i} className="flex flex-col items-center">
+            <div key={i} className="rayons-kpi-hover flex flex-col items-center rounded-xl py-1.5 px-2 border border-transparent hover:bg-slate-50/80">
               <div className="text-lg sm:text-2xl font-extrabold text-[#0F1D27] tracking-tight">
                 <span>{statCounts[i].toLocaleString()}</span>
                 <span className="text-[#00B5A5]">{stat.suffix}</span>
@@ -529,7 +529,7 @@ export default function Home() {
             {whyFeatures.map((f, i) => (
               <div
                 key={i}
-                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 hover:bg-white/10 hover:border-white/20 transition-all flex flex-col justify-between group"
+                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 hover:bg-white/10 hover:border-[#C7D300]/40 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div
@@ -791,7 +791,7 @@ export default function Home() {
             {testimonials.map((t, i) => (
               <div
                 key={i}
-                className={`bg-white rounded-3xl p-6 border transition-all duration-300 shadow-sm ${
+                className={`bg-white rounded-3xl p-6 border transition-all duration-300 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#C7D300]/60 ${
                   i === activeTestimonial
                     ? "border-[#C7D300] ring-2 ring-[#C7D300]/20 shadow-xl"
                     : "border-slate-200/80"
