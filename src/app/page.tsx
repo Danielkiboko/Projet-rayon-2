@@ -26,6 +26,7 @@ import { UniversalSearchBar } from "@/modules/client/components/home/UniversalSe
 import NotificationBell from "@/modules/shared/components/notifications/NotificationBell";
 import { RayonNavbar } from "@/modules/rayons/shared/RayonNavbar";
 import { ProductCard } from "@/modules/rayons/shared/ProductCard";
+import { isNewProperty } from "@/lib/propertyFreshness";
 import { DirectBuyModal } from "@/modules/client/components/DirectBuyModal";
 import AlibabaClientBottomNav from "@/modules/client/components/AlibabaClientBottomNav";
 
@@ -676,8 +677,16 @@ export default function Home() {
                                 className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                               />
                             </Link>
-                            <div className="absolute top-2 left-2 pointer-events-none flex items-center gap-1 bg-white/95 backdrop-blur-md px-1.5 sm:px-2 py-0.5 rounded border border-gray-200/80 shadow-xs text-[8px] sm:text-[9px] font-bold text-[#4C6EF5] uppercase tracking-wider">
-                              <span>{itemCategory}</span>
+                            <div className="absolute top-2 left-2 pointer-events-none flex items-center gap-1 flex-wrap max-w-[75%]">
+                              <span className="flex items-center gap-1 bg-white/95 backdrop-blur-md px-1.5 sm:px-2 py-0.5 rounded border border-gray-200/80 shadow-xs text-[8px] sm:text-[9px] font-bold text-[#4C6EF5] uppercase tracking-wider">
+                                {itemCategory}
+                              </span>
+                              {isNewProperty(item.createdAt, 15) && (
+                                <span className="px-1.5 py-0.5 rounded bg-[#C7D300] text-[#0F1D27] text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs flex items-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#0F1D27] animate-pulse" />
+                                  NEW
+                                </span>
+                              )}
                             </div>
                             <button
                               type="button"

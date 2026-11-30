@@ -16,6 +16,10 @@ function sanitizeDoc(id: string, data: Record<string, any>) {
     ? data.createdAt.toMillis()
     : data.createdAt?.seconds
     ? data.createdAt.seconds * 1000
+    : typeof data.createdAt === "number"
+    ? data.createdAt
+    : typeof data.createdAt === "string"
+    ? Date.parse(data.createdAt) || 0
     : 0;
 
   return {

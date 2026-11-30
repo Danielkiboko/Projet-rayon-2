@@ -16,6 +16,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useChat } from "@/context/ChatContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { isNewProperty } from "@/lib/propertyFreshness";
 import { ImmoContactModal } from "./ImmoContactModal";
 import PropertyDetailModal from "@/modules/shared/components/properties/PropertyDetailModal";
 import AlibabaClientBottomNav from "@/modules/client/components/AlibabaClientBottomNav";
@@ -500,8 +501,8 @@ function ImmoContent() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     
-                    {/* Badge top left */}
-                    <div className="absolute top-2 left-2">
+                    {/* Badge top left (+ Badge NEW pendant 15 jours) */}
+                    <div className="absolute top-2 left-2 flex items-center gap-1 flex-wrap max-w-[72%]">
                       {isHotel ? (
                         <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider rounded-md uppercase bg-black/85 text-white border border-white/20 backdrop-blur-md shadow-xs flex items-center gap-1">
                           <Hotel size={10} className="text-amber-400" />
@@ -521,6 +522,12 @@ function ImmoContent() {
                             : "bg-white/95 text-[#4C6EF5] border-[#4C6EF5]/30"
                         }`}>
                           {isSale ? "À Vendre" : "À Louer"}
+                        </span>
+                      )}
+                      {isNewProperty(property.createdAt, 15) && (
+                        <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-black tracking-wider rounded-md uppercase bg-[#C7D300] text-[#0F1D27] shadow-sm flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0F1D27] animate-pulse" />
+                          NEW
                         </span>
                       )}
                     </div>
