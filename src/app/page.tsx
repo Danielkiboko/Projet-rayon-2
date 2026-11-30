@@ -661,7 +661,7 @@ export default function Home() {
                       return (
                         <div
                           key={item.id}
-                          className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col justify-between h-full"
+                          className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-[0_18px_36px_-10px_rgba(15,29,39,0.2)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#4C6EF5]/50 transition-all duration-300 border border-gray-100 flex flex-col justify-between h-full will-change-transform"
                         >
                           <div
                             className="relative h-24 sm:h-28 w-full max-h-28 overflow-hidden bg-slate-100 flex items-center justify-center shrink-0"
@@ -690,7 +690,7 @@ export default function Home() {
                                   image: item.images?.[0] || item.imageUrl || "",
                                 })
                               }
-                              className="absolute top-2 right-2 w-7 h-7 bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] rounded-full flex items-center justify-center shadow-sm transition-all active:scale-90 cursor-pointer"
+                              className="absolute top-2 right-2 w-7 h-7 bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] rounded-full flex items-center justify-center shadow-sm hover:shadow-md hover:shadow-[#C7D300]/30 hover:scale-115 hover:-translate-y-0.5 hover:rotate-6 transition-all duration-200 active:scale-90 cursor-pointer"
                               title="Discuter / Négocier le devis"
                             >
                               <MessageCircle size={13} />
@@ -741,10 +741,10 @@ export default function Home() {
                                     image: item.images?.[0] || item.imageUrl || "",
                                   })
                                 }
-                                className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center transition-all active:scale-95 cursor-pointer shrink-0"
+                                className="group/chat w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-500/30 active:scale-95 cursor-pointer shrink-0"
                                 title="Discuter / Négocier le devis"
                               >
-                                <MessageCircle size={12} className="text-emerald-600" />
+                                <MessageCircle size={12} className="text-emerald-600 group-hover/chat:text-white group-hover/chat:scale-110 group-hover/chat:-rotate-6 transition-transform duration-200" />
                               </button>
                             </div>
                           </div>

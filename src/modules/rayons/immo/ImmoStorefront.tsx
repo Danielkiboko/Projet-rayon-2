@@ -474,8 +474,14 @@ function ImmoContent() {
                   key={property.id}
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: Math.min(idx * 0.05, 0.4), duration: 0.35 }}
-                  className="bg-white rounded-xl sm:rounded-2xl border border-gray-200/75 shadow-2xs hover:shadow-md transition-all duration-300 group flex flex-col overflow-hidden"
+                  whileHover={{ y: -7, scale: 1.02 }}
+                  transition={{
+                    delay: Math.min(idx * 0.04, 0.35),
+                    duration: 0.35,
+                    y: { type: "spring", stiffness: 360, damping: 24 },
+                    scale: { type: "spring", stiffness: 360, damping: 24 },
+                  }}
+                  className="bg-white rounded-xl sm:rounded-2xl border border-gray-200/75 shadow-2xs hover:shadow-[0_18px_36px_-10px_rgba(76,110,245,0.22)] hover:border-[#4C6EF5]/55 transition-[box-shadow,border-color] duration-300 group flex flex-col overflow-hidden will-change-transform"
                 >
                   {/* Image with click to open detail - Compact height */}
                   <div 
@@ -636,9 +642,9 @@ function ImmoContent() {
                           });
                         }}
                         title={isHotel ? "Contacter l'hôtel" : "Discuter directement"}
-                        className="p-1.5 sm:p-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors shrink-0 cursor-pointer"
+                        className="group/chat p-1.5 sm:p-2 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-500/30 active:scale-95 shrink-0 cursor-pointer"
                       >
-                        <MessageSquare size={13} />
+                        <MessageSquare size={13} className="group-hover/chat:scale-110 group-hover/chat:-rotate-6 transition-transform duration-200" />
                       </button>
                     </div>
                   </div>

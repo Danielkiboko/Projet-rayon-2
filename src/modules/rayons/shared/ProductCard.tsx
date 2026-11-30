@@ -57,8 +57,14 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
     <motion.div
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: (index % 4) * 0.08, duration: 0.4 }}
-      className="rayons-card overflow-hidden group flex flex-col h-full"
+      whileHover={{ y: -7, scale: 1.02 }}
+      transition={{
+        delay: (index % 4) * 0.05,
+        duration: 0.35,
+        y: { type: "spring", stiffness: 360, damping: 24 },
+        scale: { type: "spring", stiffness: 360, damping: 24 },
+      }}
+      className="rayons-card overflow-hidden group flex flex-col h-full will-change-transform hover:shadow-[0_18px_36px_-10px_rgba(15,29,39,0.22)] hover:border-[#C7D300]/75 transition-[box-shadow,border-color] duration-300"
     >
       {/* Product Image — compact, centrée et non zoomée */}
       <div
@@ -93,7 +99,7 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
             e.stopPropagation();
             handleChat(product);
           }}
-          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] shadow-sm flex items-center justify-center transition-all active:scale-90 z-10 cursor-pointer"
+          className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] shadow-sm hover:shadow-md hover:shadow-[#C7D300]/30 hover:scale-115 hover:-translate-y-0.5 hover:rotate-6 flex items-center justify-center transition-all duration-200 active:scale-90 z-10 cursor-pointer"
           title="Discuter / Négocier (Devis & Proforma)"
         >
           <MessageCircle size={13} />
@@ -174,7 +180,7 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
             <button 
               type="button"
               onClick={() => onBuy(product)}
-              className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1 active:scale-95 cursor-pointer shadow-2xs"
+              className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0F1D27]/25 flex items-center justify-center gap-1 active:scale-95 cursor-pointer shadow-2xs"
               title="Achat direct express"
             >
               <ShoppingBag size={11} className="shrink-0" />
@@ -184,7 +190,7 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
             <button 
               type="button"
               onClick={() => addToCart(product, 1)}
-              className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1 active:scale-95 cursor-pointer shadow-2xs"
+              className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:shadow-[#0F1D27]/25 flex items-center justify-center gap-1 active:scale-95 cursor-pointer shadow-2xs"
               title="Ajouter au panier"
             >
               <ShoppingCart size={11} className="shrink-0" />
@@ -196,25 +202,25 @@ export function ProductCard({ product, lang, t, category, index, handleChat, onB
             <button 
               type="button"
               onClick={() => addToCart(product, 1)}
-              className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-all flex items-center justify-center shrink-0 active:scale-95 cursor-pointer"
+              className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-100 hover:bg-[#0F1D27] hover:text-[#C7D300] text-gray-700 rounded-lg transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md flex items-center justify-center shrink-0 active:scale-95 cursor-pointer"
               title="Ajouter au panier"
             >
-              <ShoppingCart size={12} className="text-gray-700" />
+              <ShoppingCart size={12} />
             </button>
           )}
 
           <button 
             type="button"
             onClick={() => handleChat(product)}
-            className="hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg transition-all items-center justify-center shrink-0 active:scale-95 cursor-pointer"
+            className="group/chat hidden sm:flex w-7 h-7 sm:w-8 sm:h-8 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-500/30 items-center justify-center shrink-0 active:scale-95 cursor-pointer"
             title="Négocier / Devis proforma"
           >
-            <MessageCircle size={12} className="text-emerald-600" />
+            <MessageCircle size={12} className="text-emerald-600 group-hover/chat:text-white group-hover/chat:scale-110 group-hover/chat:-rotate-6 transition-transform duration-200" />
           </button>
 
           <Link 
             href={`/product/${product.id}`}
-            className="hidden md:flex h-8 px-2 bg-white hover:bg-gray-50 border border-gray-200 text-gray-600 text-[10px] font-semibold rounded-lg transition-colors items-center justify-center shrink-0"
+            className="hidden md:flex h-8 px-2 bg-white hover:bg-[#0F1D27] hover:text-white border border-gray-200 hover:border-[#0F1D27] text-gray-600 text-[10px] font-semibold rounded-lg transition-all duration-200 hover:-translate-y-0.5 items-center justify-center shrink-0"
             title="Détails de l'article"
           >
             {t?.details || "Détails"}
