@@ -20,6 +20,8 @@ import { useCurrency, CurrencyCode } from "@/context/CurrencyContext";
 import { evaluateSupplierSubscription } from "@/lib/supplierSubscription";
 import PricingCurrencySelector from "@/modules/shared/components/pricing/PricingCurrencySelector";
 import ValidationSuccessView from "@/modules/shared/components/ui/ValidationSuccessView";
+import toast from "react-hot-toast";
+import { useConfirm, usePrompt } from "@/context/ConfirmContext";
 
 interface PropertyManagerProps {
   isAdmin: boolean;
@@ -27,6 +29,8 @@ interface PropertyManagerProps {
 
 export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
   const { user, userData } = useAuth();
+  const confirmDialog = useConfirm();
+  const promptDialog = usePrompt();
   const subscriptionInfo = evaluateSupplierSubscription(userData);
   const { formatPrice, currency, rates } = useCurrency();
   const [inputCurrency, setInputCurrency] = useState<CurrencyCode>("USD");
@@ -185,7 +189,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
   const openAddModal = () => {
     if (!isAdmin && subscriptionInfo.isBlocked) {
-      alert("Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Vous ne pouvez pas ajouter de nouveaux biens ou chambres d'hôtel tant que votre compte n'est pas régularisé dans l'espace Finance.");
+      toast.error("Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Vous ne pouvez pas ajouter de nouveaux biens ou chambres d'hôtel tant que votre compte n'est pas régularisé dans l'espace Finance.");
       return;
     }
     resetForm();
@@ -240,12 +244,12 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
         },
         (error) => {
           console.error("Erreur GPS:", error);
-          alert("Impossible de récupérer la position. Assurez-vous d'avoir autorisé l'accès au GPS.");
+          toast.error("Impossible de récupérer la position. Assurez-vous d'avoir autorisé l'accès au GPS.");
           setIsFetchingGps(false);
         }
       );
     } else {
-      alert("La géolocalisation n'est pas supportée par votre navigateur.");
+      toast.error("La géolocalisation n'est pas supportée par votre navigateur.");
       setIsFetchingGps(false);
     }
   };
@@ -448,26 +452,38 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
       );
     } catch (error: any) {
       console.error("Erreur lors de la sauvegarde de la propriété:", error);
-      alert("Une erreur est survenue: " + error.message);
+      toast.error("Une erreur est survenue: " + error.message);
     } finally {
       setIsProcessing(false);
     }
   };
 
   const handleDeleteProperty = async (id: string) => {
-    if (confirm("Voulez-vous vraiment supprimer cette propriété ? Cette action est irréversible.")) {
+    const ok = await confirmDialog({
+      title: "Supprimer cette propriété",
+      message: "Voulez-vous vraiment supprimer cette propriété ? Cette action est irréversible.",
+      confirmLabel: "Supprimer",
+      tone: "danger",
+    });
+    if (ok) {
       try {
         await deleteDoc(doc(db, "properties", id));
+        toast.success("Propriété supprimée.");
       } catch (error) {
         console.error("Erreur lors de la suppression:", error);
-        alert("Erreur lors de la suppression.");
+        toast.error("Erreur lors de la suppression.");
       }
     }
   };
 
   const handleApproveProperty = async (property: any) => {
     if (!isAdmin) return;
-    if (confirm("Approuver et publier ce bien immobilier ?")) {
+    const ok = await confirmDialog({
+      title: "Approuver le bien immobilier",
+      message: "Approuver et publier ce bien immobilier sur la vitrine ?",
+      confirmLabel: "Publier",
+    });
+    if (ok) {
       let isSuccess = false;
       try {
         const token = await auth.currentUser?.getIdToken();
@@ -512,7 +528,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
           }
         } catch (directError: any) {
           console.error("Error approving property:", directError);
-          alert("Erreur lors de l'approbation: " + (apiError?.message || directError?.message));
+          toast.error("Erreur lors de l'approbation: " + (apiError?.message || directError?.message));
           return;
         }
       }
@@ -544,7 +560,12 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
   const handleRejectProperty = async (id: string) => {
     if (!isAdmin) return;
-    const reason = prompt("Motif de rejet (sera visible par le fournisseur) :");
+    const reason = await promptDialog({
+      title: "Rejeter l'annonce immobilière",
+      message: "Indiquez le motif de rejet (sera visible par le fournisseur) :",
+      placeholder: "Ex: Photos manquantes, tarif incohérent, adresse incomplète...",
+      confirmLabel: "Rejeter",
+    });
     if (reason !== null) {
       const prop = properties.find(p => p.id === id);
       try {
@@ -566,6 +587,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
         const result = await response.json();
         if (!result.success) throw new Error(result.error);
+        toast.success("Annonce rejetée et fournisseur notifié.");
       } catch (apiError: any) {
         console.warn("API reject update failed, fallback to direct Firestore update:", apiError);
         try {
@@ -585,9 +607,10 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
               createdAt: serverTimestamp()
             });
           }
+          toast.success("Annonce rejetée.");
         } catch (directError: any) {
           console.error("Error rejecting property:", directError);
-          alert("Erreur lors du rejet: " + (apiError?.message || directError?.message));
+          toast.error("Erreur lors du rejet: " + (apiError?.message || directError?.message));
         }
       }
     }

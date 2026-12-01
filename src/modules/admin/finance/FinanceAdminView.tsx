@@ -31,6 +31,8 @@ import { AdminShopProfitTab } from "./components/AdminShopProfitTab";
 import { FinanceSettingsTab } from "./components/FinanceSettingsTab";
 import { FinanceModals } from "./components/FinanceModals";
 import { formatRayonBadge, formatEntryDate, PAYMENT_CHANNELS } from "./components/financeHelpers";
+import toast from "react-hot-toast";
+import { useConfirm } from "@/context/ConfirmContext";
 
 interface Transaction {
   id: string;
@@ -67,6 +69,7 @@ interface UserSupplier {
 export default function AdminFinancePage() {
   const { user, userData, loading } = useAuth();
   const router = useRouter();
+  const confirmDialog = useConfirm();
 
   const [activeTab, setActiveTab] = useState<"deposits" | "commissions" | "ledger" | "admin_shop" | "settings" | "overview">("deposits");
 
@@ -526,11 +529,11 @@ export default function AdminFinancePage() {
     if (!paymentTargetSupplier) return;
     const parsedAmt = parseFloat(subAmount);
     if (!Number.isFinite(parsedAmt) || parsedAmt <= 0) {
-      alert("Veuillez saisir un montant valide.");
+      toast.error("Veuillez saisir un montant valide.");
       return;
     }
     if (subRef.trim().length < 3) {
-      alert("Une référence de preuve de paiement (ID Mobile Money ou n° reçu) est obligatoire pour éviter tout double encaissement.");
+      toast.error("Une référence de preuve de paiement (ID Mobile Money ou n° reçu) est obligatoire pour éviter tout double encaissement.");
       return;
     }
 
@@ -564,7 +567,7 @@ export default function AdminFinancePage() {
       setActionNotice(json.message);
       setTimeout(() => setActionNotice(""), 7000);
     } catch (err: any) {
-      alert(err.message || "Erreur lors de l'encaissement sécurisé.");
+      toast.error(err.message || "Erreur lors de l'encaissement sécurisé.");
     } finally {
       setIsSubmittingSub(false);
     }
@@ -574,7 +577,7 @@ export default function AdminFinancePage() {
     e.preventDefault();
     const val = parseFloat(adjAmount);
     if (!Number.isFinite(val) || val <= 0) {
-      alert("Veuillez saisir un montant valide.");
+      toast.error("Veuillez saisir un montant valide.");
       return;
     }
 
@@ -609,7 +612,7 @@ export default function AdminFinancePage() {
       setActionNotice(json.message);
       setTimeout(() => setActionNotice(""), 6000);
     } catch (err: any) {
-      alert(err.message || "Erreur lors de l'ajustement de caisse.");
+      toast.error(err.message || "Erreur lors de l'ajustement de caisse.");
     } finally {
       setIsSubmittingAdj(false);
     }
@@ -619,7 +622,7 @@ export default function AdminFinancePage() {
     e.preventDefault();
     const val = parseFloat(txAmount);
     if (!Number.isFinite(val) || val <= 0) {
-      alert("Veuillez saisir un montant valide.");
+      toast.error("Veuillez saisir un montant valide.");
       return;
     }
 
@@ -652,7 +655,7 @@ export default function AdminFinancePage() {
       setActionNotice(json.message);
       setTimeout(() => setActionNotice(""), 6000);
     } catch (err: any) {
-      alert(err.message || "Erreur lors de l'enregistrement de l'écriture.");
+      toast.error(err.message || "Erreur lors de l'enregistrement de l'écriture.");
     } finally {
       setIsSubmittingTx(false);
     }
@@ -661,7 +664,7 @@ export default function AdminFinancePage() {
   const handleSaveVisaConfig = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!isSuperAdmin) {
-      alert("Seul le Super Admin / DG peut modifier les liens de paiement Visa.");
+      toast.error("Seul le Super Admin / DG peut modifier les liens de paiement Visa.");
       return;
     }
 
@@ -692,7 +695,7 @@ export default function AdminFinancePage() {
       setActionNotice(json.message || "Configuration Carte Visa enregistrée et synchronisée.");
       setTimeout(() => setActionNotice(""), 6500);
     } catch (err: any) {
-      alert(err.message || "Erreur lors de la mise à jour des liens Visa.");
+      toast.error(err.message || "Erreur lors de la mise à jour des liens Visa.");
     } finally {
       setIsSavingVisa(false);
     }
@@ -706,14 +709,14 @@ export default function AdminFinancePage() {
       setCopiedWebhook(true);
       setTimeout(() => setCopiedWebhook(false), 2500);
     } catch {
-      alert(`Copiez manuellement ce lien Webhook : ${endpoint}`);
+      toast.error(`Copiez manuellement ce lien Webhook : ${endpoint}`);
     }
   };
 
   const handleCreditCommissionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPartnerId || !commissionAmount || Number(commissionAmount) <= 0) {
-      alert("Veuillez sélectionner un partenaire et un montant valide.");
+      toast.error("Veuillez sélectionner un partenaire et un montant valide.");
       return;
     }
 
@@ -747,7 +750,7 @@ export default function AdminFinancePage() {
       fetchPartners();
       fetchExecutiveOverview(true);
     } catch (err: any) {
-      alert(err.message || "Erreur réseau.");
+      toast.error(err.message || "Erreur réseau.");
     } finally {
       setIsSubmittingCommission(false);
     }
@@ -786,14 +789,19 @@ export default function AdminFinancePage() {
       setTimeout(() => setActionNotice(""), 6000);
       fetchFinancialSettings();
     } catch (err: any) {
-      alert(err.message || "Erreur.");
+      toast.error(err.message || "Erreur.");
     } finally {
       setIsSubmittingProposal(false);
     }
   };
 
   const handleApproveProposal = async () => {
-    if (!confirm("Confirmez-vous l'approbation et l'application immédiate de cette proposition financière ?")) return;
+    const ok = await confirmDialog({
+      title: "Approuver la proposition financière",
+      message: "Confirmez-vous l'approbation et l'application immédiate de cette proposition financière ?",
+      confirmLabel: "Approuver",
+    });
+    if (!ok) return;
     try {
       const token = await user?.getIdToken();
       const res = await fetch("/api/admin/financial-settings", {
@@ -810,7 +818,7 @@ export default function AdminFinancePage() {
       setTimeout(() => setActionNotice(""), 6000);
       fetchFinancialSettings();
     } catch (err: any) {
-      alert(err.message);
+      toast.error(err.message);
     }
   };
 
@@ -834,7 +842,7 @@ export default function AdminFinancePage() {
       setTimeout(() => setActionNotice(""), 5000);
       fetchFinancialSettings();
     } catch (err: any) {
-      alert(err.message);
+      toast.error(err.message);
     }
   };
 

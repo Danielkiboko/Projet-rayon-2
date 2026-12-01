@@ -39,6 +39,8 @@ import {
   resolveStaffPermissions 
 } from "@/domain/permissions";
 import ValidationSuccessView from "@/modules/shared/components/ui/ValidationSuccessView";
+import toast from "react-hot-toast";
+import { useConfirm } from "@/context/ConfirmContext";
 
 interface TeamMember {
   id: string;
@@ -57,6 +59,7 @@ interface TeamMember {
 export default function AdminTeamPage() {
   const { user, userData, loading } = useAuth();
   const router = useRouter();
+  const confirmDialog = useConfirm();
 
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
   const [subSuppliers, setSubSuppliers] = useState<any[]>([]);
@@ -348,12 +351,12 @@ export default function AdminTeamPage() {
     if (!editingMember) return;
     const targetEmail = (editingMember.email || "").toLowerCase().trim();
     if (SUPER_ADMIN_EMAILS.includes(targetEmail) || targetEmail === "admin@rayons.net") {
-      alert("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être affecté à un poste subalterne.");
+      toast.error("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être affecté à un poste subalterne.");
       setEditingMember(null);
       return;
     }
     if (editPositions.length === 0) {
-      alert("Veuillez assigner au moins un poste ou fonction.");
+      toast.error("Veuillez assigner au moins un poste ou fonction.");
       return;
     }
 
@@ -391,13 +394,13 @@ export default function AdminTeamPage() {
 
   const handleChangeRole = async (userId: string, targetRole: string) => {
     if (!isSuper) {
-      alert("Seul le Super Administrateur peut modifier les attributions de l'équipe.");
+      toast.error("Seul le Super Administrateur peut modifier les attributions de l'équipe.");
       return;
     }
     const targetMember = teamMembers.find(m => m.id === userId);
     const targetEmail = (targetMember?.email || "").toLowerCase().trim();
     if (targetMember && (SUPER_ADMIN_EMAILS.includes(targetEmail) || targetMember.role?.toUpperCase().includes("SUPER"))) {
-      alert("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être modifié.");
+      toast.error("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être modifié.");
       return;
     }
 
@@ -422,16 +425,22 @@ export default function AdminTeamPage() {
 
   const handleRevokeRole = async (userId: string, userName: string) => {
     if (!isSuper) {
-      alert("Seul le Super Administrateur peut révoquer un collaborateur.");
+      toast.error("Seul le Super Administrateur peut révoquer un collaborateur.");
       return;
     }
     const targetMember = teamMembers.find(m => m.id === userId);
     const targetEmail = (targetMember?.email || "").toLowerCase().trim();
     if (targetMember && (SUPER_ADMIN_EMAILS.includes(targetEmail) || targetMember.role?.toUpperCase().includes("SUPER"))) {
-      alert("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être révoqué.");
+      toast.error("Action interdite : Le Super Administrateur (Directeur Général) ne peut pas être révoqué.");
       return;
     }
-    if (!confirm(`Supprimer DÉFINITIVEMENT le compte de "${userName}" ? Il disparaîtra immédiatement de Firebase Auth et de la base de données (zéro accès résiduel).`)) {
+    const ok = await confirmDialog({
+      title: "Supprimer définitivement ce compte",
+      message: `Supprimer DÉFINITIVEMENT le compte de "${userName}" ? Il disparaîtra immédiatement de Firebase Auth et de la base de données (zéro accès résiduel).`,
+      confirmLabel: "Supprimer définitivement",
+      tone: "danger",
+    });
+    if (!ok) {
       return;
     }
 
@@ -499,7 +508,13 @@ export default function AdminTeamPage() {
   };
 
   const handleApproveDeletion = async (driverId: string) => {
-    if (!confirm("Voulez-vous vraiment supprimer définitivement ce livreur ?")) return;
+    const ok = await confirmDialog({
+      title: "Supprimer ce livreur",
+      message: "Voulez-vous vraiment supprimer définitivement ce livreur ?",
+      confirmLabel: "Supprimer",
+      tone: "danger",
+    });
+    if (!ok) return;
     setIsUpdating(true);
     try {
       const token = await auth.currentUser?.getIdToken();
@@ -522,7 +537,12 @@ export default function AdminTeamPage() {
   };
 
   const handleRejectDeletion = async (driverId: string) => {
-    if (!confirm("Voulez-vous annuler la demande et réactiver ce livreur ?")) return;
+    const ok = await confirmDialog({
+      title: "Réactiver ce livreur",
+      message: "Voulez-vous annuler la demande et réactiver ce livreur ?",
+      confirmLabel: "Réactiver",
+    });
+    if (!ok) return;
     setIsUpdating(true);
     try {
       await updateDoc(doc(db, "drivers", driverId), { status: "active" });
@@ -1047,7 +1067,7 @@ export default function AdminTeamPage() {
                             {isSuper && (
                               <button
                                 onClick={async () => {
-                                  if (!confirm(`Supprimer définitivement le sous-agent "${sub.name}" ?`)) return;
+                                  const ok = await confirmDialog({ title: "Supprimer ce sous-agent", message: `Supprimer définitivement le sous-agent "${sub.name}" ?`, confirmLabel: "Supprimer", tone: "danger" }); if (!ok) return;
                                   setIsUpdating(true);
                                   try {
                                     const token = await auth.currentUser?.getIdToken();
@@ -1288,7 +1308,7 @@ export default function AdminTeamPage() {
                       {isSuper && (
                         <button
                           onClick={async () => {
-                            if (!confirm(`Supprimer définitivement le sous-agent "${sub.name}" ?`)) return;
+                            const ok = await confirmDialog({ title: "Supprimer ce sous-agent", message: `Supprimer définitivement le sous-agent "${sub.name}" ?`, confirmLabel: "Supprimer", tone: "danger" }); if (!ok) return;
                             setIsUpdating(true);
                             try {
                               const token = await auth.currentUser?.getIdToken();

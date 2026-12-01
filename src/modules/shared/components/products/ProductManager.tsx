@@ -23,6 +23,8 @@ import PricingCurrencySelector from "@/modules/shared/components/pricing/Pricing
 import { optimizeImageToWebP } from "@/lib/imageOptimizer";
 import ValidationSuccessView from "@/modules/shared/components/ui/ValidationSuccessView";
 import { generateProductCode, getDisplayProductCode, normalizeProductCode } from "@/lib/productCode";
+import toast from "react-hot-toast";
+import { useConfirm, usePrompt } from "@/context/ConfirmContext";
 
 interface ProductManagerProps {
   isAdmin: boolean;
@@ -30,6 +32,8 @@ interface ProductManagerProps {
 
 export default function ProductManager({ isAdmin }: ProductManagerProps) {
   const { user, userData } = useAuth();
+  const confirmDialog = useConfirm();
+  const promptDialog = usePrompt();
   const activeSupplierId = userData?.parentSupplierId || user?.uid;
   const { formatPrice, currency, rates } = useCurrency();
   const [products, setProducts] = useState<any[]>([]);
@@ -216,7 +220,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
 
   const openAddModal = () => {
     if (!isAdmin && subscriptionInfo.isBlocked) {
-      alert("Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Vous ne pouvez pas ajouter de nouveaux produits tant que votre compte n'est pas régularisé dans l'espace Finance.");
+      toast.error("Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Vous ne pouvez pas ajouter de nouveaux produits tant que votre compte n'est pas régularisé dans l'espace Finance.");
       return;
     }
     resetForm();
@@ -407,11 +411,11 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
 
   const handleAddToBatchQueue = () => {
     if (!productTitle.trim()) {
-      alert("Veuillez renseigner au moins le titre de ce produit avant d'en ajouter un autre.");
+      toast.error("Veuillez renseigner au moins le titre de ce produit avant d'en ajouter un autre.");
       return;
     }
     if (!productCategory) {
-      alert("Veuillez sélectionner un rayon pour ce produit.");
+      toast.error("Veuillez sélectionner un rayon pour ce produit.");
       return;
     }
     const item = buildCurrentProductPayload();
@@ -425,14 +429,14 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     setIsProcessing(true);
 
     if (!isAdmin && subscriptionInfo.isBlocked) {
-      alert("Action refusée : Votre compte est suspendu pour impayé. Veuillez régulariser votre dépôt.");
+      toast.error("Action refusée : Votre compte est suspendu pour impayé. Veuillez régulariser votre dépôt.");
       setIsProcessing(false);
       return;
     }
 
     const hasCurrentFormFilled = productTitle.trim().length > 0;
     if (!hasCurrentFormFilled && queuedProducts.length === 0) {
-      alert("Veuillez renseigner un titre pour le produit.");
+      toast.error("Veuillez renseigner un titre pour le produit.");
       setIsProcessing(false);
       return;
     }
@@ -511,29 +515,41 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
       }
     } catch (error: any) {
       console.error("Erreur lors de la sauvegarde du produit", error);
-      alert("Erreur lors de la sauvegarde : " + (error?.message || "Vérifiez vos permissions réseau."));
+      toast.error("Erreur lors de la sauvegarde : " + (error?.message || "Vérifiez vos permissions réseau."));
     } finally {
       setIsProcessing(false);
     }
   };
 
   const handleDeleteProduct = async (id: string) => {
-    if (confirm("Voulez-vous vraiment supprimer ce produit ? Cette action est irréversible.")) {
+    const ok = await confirmDialog({
+      title: "Supprimer ce produit",
+      message: "Voulez-vous vraiment supprimer ce produit ? Cette action est irréversible.",
+      confirmLabel: "Supprimer",
+      tone: "danger",
+    });
+    if (ok) {
       try {
         await deleteDoc(doc(db, "products", id));
         if (!isAdmin) {
           setProducts(products.filter(p => p.id !== id));
         }
+        toast.success("Produit supprimé.");
       } catch (error) {
         console.error("Error deleting product", error);
-        alert("Erreur lors de la suppression.");
+        toast.error("Erreur lors de la suppression.");
       }
     }
   };
 
   const handleApproveProduct = async (id: string) => {
     if (!isAdmin) return;
-    if (confirm("Approuver et publier ce produit ?")) {
+    const ok = await confirmDialog({
+      title: "Approuver le produit",
+      message: "Approuver et publier ce produit sur la vitrine ?",
+      confirmLabel: "Publier",
+    });
+    if (ok) {
       try {
         const prod = products.find(p => p.id === id);
         await updateDoc(doc(db, "products", id), {
@@ -560,14 +576,19 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
         );
       } catch (error) {
         console.error("Error approving product", error);
-        alert("Erreur lors de l'approbation.");
+        toast.error("Erreur lors de l'approbation.");
       }
     }
   };
 
   const handleRejectProduct = async (id: string) => {
     if (!isAdmin) return;
-    const reason = prompt("Motif de rejet (sera visible par le fournisseur) :");
+    const reason = await promptDialog({
+      title: "Rejeter le produit",
+      message: "Indiquez le motif de rejet (sera visible par le fournisseur) :",
+      placeholder: "Ex: Photo floue, prix incorrect, informations incomplètes...",
+      confirmLabel: "Rejeter",
+    });
     if (reason !== null) {
       try {
         const prod = products.find(p => p.id === id);
@@ -587,16 +608,23 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
             createdAt: serverTimestamp()
           });
         }
+        toast.success("Produit rejeté et fournisseur notifié.");
       } catch (error) {
         console.error("Error rejecting product", error);
-        alert("Erreur lors du rejet.");
+        toast.error("Erreur lors du rejet.");
       }
     }
   };
 
   const handleCleanupOldProducts = async () => {
     if (!isAdmin) return;
-    if (confirm("ATTENTION : Cela va supprimer TOUS les produits dont le titre est dans l'ancien format (texte simple au lieu de bilingue). Continuer ?")) {
+    const ok = await confirmDialog({
+      title: "Nettoyer les anciens produits",
+      message: "ATTENTION : Cela va supprimer TOUS les produits dont le titre est dans l'ancien format (texte simple au lieu de bilingue). Continuer ?",
+      confirmLabel: "Supprimer",
+      tone: "danger",
+    });
+    if (ok) {
       setIsProcessing(true);
       try {
         let deletedCount = 0;
@@ -606,10 +634,10 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
             deletedCount++;
           }
         }
-        alert(`${deletedCount} ancien(s) produit(s) supprimé(s) avec succès !`);
+        toast.success(`${deletedCount} ancien(s) produit(s) supprimé(s) avec succès !`);
       } catch (error) {
         console.error("Erreur lors du nettoyage", error);
-        alert("Erreur lors du nettoyage.");
+        toast.error("Erreur lors du nettoyage.");
       } finally {
         setIsProcessing(false);
       }
