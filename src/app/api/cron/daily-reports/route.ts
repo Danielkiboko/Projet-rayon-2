@@ -36,24 +36,24 @@ async function handleDailyReports(req: Request) {
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://rayons.net";
     const now = new Date();
+    // Calcul précis sur le fuseau horaire de Kinshasa (UTC+1) pour éviter le décalage UTC de Cloud Run
+    const KINSHASA_OFFSET_MS = 60 * 60 * 1000;
+    const nowKinshasa = new Date(now.getTime() + KINSHASA_OFFSET_MS);
     const periodParam = searchParams.get("period");
-    const isMorningRun = periodParam === "yesterday" || (!periodParam && now.getHours() < 12);
+    const isMorningRun = periodParam === "yesterday" || (!periodParam && nowKinshasa.getUTCHours() < 12);
 
-    const reportTargetDate = isMorningRun
-      ? new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
-      : now;
-    const periodStart = new Date(
-      reportTargetDate.getFullYear(),
-      reportTargetDate.getMonth(),
-      reportTargetDate.getDate(),
-      0, 0, 0, 0
-    );
+    const targetYear = nowKinshasa.getUTCFullYear();
+    const targetMonth = nowKinshasa.getUTCMonth();
+    const targetDay = isMorningRun ? nowKinshasa.getUTCDate() - 1 : nowKinshasa.getUTCDate();
+
+    const periodStart = new Date(Date.UTC(targetYear, targetMonth, targetDay, 0, 0, 0, 0) - KINSHASA_OFFSET_MS);
     const periodEnd = isMorningRun
-      ? new Date(reportTargetDate.getFullYear(), reportTargetDate.getMonth(), reportTargetDate.getDate(), 23, 59, 59, 999)
+      ? new Date(Date.UTC(targetYear, targetMonth, targetDay, 23, 59, 59, 999) - KINSHASA_OFFSET_MS)
       : now;
+    const reportTargetDate = new Date(Date.UTC(targetYear, targetMonth, targetDay, 12, 0, 0, 0));
 
     const dateFormatted = reportTargetDate.toLocaleDateString("fr-FR", {
-      weekday: "long", year: "numeric", month: "long", day: "numeric",
+      weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "Africa/Kinshasa",
     });
     const isWithinPeriod = (date: Date | null) => !!date && date >= periodStart && date <= periodEnd;
 
@@ -162,8 +162,8 @@ async function handleDailyReports(req: Request) {
     SUPER_ADMIN_EMAILS.forEach((e) => adminEmails.add(e));
     adminEmails.add("daniel.k@telkosh.com");
 
-    // 2. Fetch all collections once
-    const [ordersSnap, paymentsSnap, tenantsSnap, propertiesSnap, productsSnap, visitsSnap] =
+    // 2. Fetch collections once (+ finance_entries pour la Trésorerie Plateforme SaaS)
+    const [ordersSnap, paymentsSnap, tenantsSnap, propertiesSnap, productsSnap, visitsSnap, financeSnap] =
       await Promise.all([
         adminDb.collection("orders").get(),
         adminDb.collection("payments").get(),
@@ -171,14 +171,28 @@ async function handleDailyReports(req: Request) {
         adminDb.collection("properties").get(),
         adminDb.collection("products").get(),
         adminDb.collection("visits").get(),
+        adminDb.collection("finance_entries").get().catch(() => ({ forEach: () => {} })),
       ]);
+
+    const PAID_ORDER_STATUSES = new Set([
+      "PAID", "CONFIRMED", "PREPARING", "READY", "SHIPPED", "IN_TRANSIT", "DELIVERED", "COMPLETED",
+    ]);
 
     const allOrders: any[] = [];
     const periodOrders: any[] = [];
+    const paidPeriodOrders: any[] = [];
     ordersSnap.forEach((doc: any) => {
       const data = doc.data();
-      allOrders.push({ id: doc.id, ...data });
-      if (isWithinPeriod(parseReportDate(data.createdAt))) periodOrders.push({ id: doc.id, ...data });
+      const orderObj = { id: doc.id, ...data };
+      allOrders.push(orderObj);
+      if (isWithinPeriod(parseReportDate(data.createdAt))) {
+        periodOrders.push(orderObj);
+        const st = String(data.status || "").toUpperCase();
+        const paySt = String(data.paymentStatus || "").toUpperCase();
+        if (PAID_ORDER_STATUSES.has(st) || paySt === "PAID" || paySt === "COMPLETED") {
+          paidPeriodOrders.push(orderObj);
+        }
+      }
     });
 
     const allPayments: any[] = [];
@@ -191,12 +205,10 @@ async function handleDailyReports(req: Request) {
 
     const allTenants: any[] = [];
     const periodTenants: any[] = [];
-    let overdueTenantsCount = 0;
     tenantsSnap.forEach((doc: any) => {
       const data = doc.data();
       allTenants.push({ id: doc.id, ...data });
       if (isWithinPeriod(parseReportDate(data.createdAt))) periodTenants.push({ id: doc.id, ...data });
-      if (data.status === "En retard" || data.status === "LATE") overdueTenantsCount++;
     });
 
     const allProperties: any[] = [];
@@ -212,37 +224,84 @@ async function handleDailyReports(req: Request) {
       if (isWithinPeriod(parseReportDate(data.createdAt))) periodVisits.push({ id: doc.id, ...data });
     });
 
-    // 3. Global admin metrics
-    let globalSalesRevenue = 0;
-    let globalRentRevenue = 0;
+    // 3. Métriques SaaS Plateforme (strictement étanches des livres privés fournisseurs)
+    let subscriptionsRevenue = 0;
+    let commissionsRevenue = 0;
+    let adminOwnShopRevenue = 0;
+
+    financeSnap.forEach((doc: any) => {
+      const entry = doc.data() || {};
+      if (entry.accountingScope && entry.accountingScope !== "PLATFORM_ADMIN") return;
+      if (String(entry.type || "").toUpperCase() !== "INCOME") return;
+      if (!isWithinPeriod(parseReportDate(entry.date || entry.createdAt))) return;
+      const amt = Number(entry.amountUsd ?? entry.amount ?? 0);
+      if (!Number.isFinite(amt) || amt <= 0) return;
+      const cat = String(entry.category || "").toLowerCase();
+      if (cat.includes("abonnement") || cat.includes("subscription")) {
+        subscriptionsRevenue += amt;
+      } else if (cat.includes("commission")) {
+        commissionsRevenue += amt;
+      } else if (cat.includes("boutique") || cat.includes("vente")) {
+        adminOwnShopRevenue += amt;
+      }
+    });
+
+    // Ventilation GMV informatif (uniquement commandes réellement payées, sans biais saveurs)
+    let gmvPaidOrders = 0;
     const rayonBreakdown: Record<string, { count: number; revenue: number }> = {
-      saveurs: { count: 0, revenue: 0 },
-      mode: { count: 0, revenue: 0 },
       connect: { count: 0, revenue: 0 },
+      mode: { count: 0, revenue: 0 },
+      saveurs: { count: 0, revenue: 0 },
       immo: { count: 0, revenue: 0 },
     };
 
-    periodOrders.forEach((o) => {
+    paidPeriodOrders.forEach((o) => {
       const amount = Number(o.totalAmount || o.total || 0);
-      globalSalesRevenue += amount;
-      const r = (o.rayon || "saveurs").toLowerCase();
-      if (!rayonBreakdown[r]) rayonBreakdown[r] = { count: 0, revenue: 0 };
-      rayonBreakdown[r].count += 1;
-      rayonBreakdown[r].revenue += amount;
+      gmvPaidOrders += amount;
+      const rawRayon = String(o.rayon || o.category || "").toLowerCase();
+      const key = rawRayon.includes("connect") || rawRayon.includes("tech")
+        ? "connect"
+        : rawRayon.includes("mode") || rawRayon.includes("fashion")
+        ? "mode"
+        : rawRayon.includes("immo") || rawRayon.includes("hotel")
+        ? "immo"
+        : rawRayon.includes("saveur") || rawRayon.includes("food") || rawRayon.includes("resto")
+        ? "saveurs"
+        : null;
+      if (key) {
+        rayonBreakdown[key].count += 1;
+        rayonBreakdown[key].revenue += amount;
+      }
+      if (!o.supplierId || o.supplierId === "admin" || o.isAdminProduct === true) {
+        adminOwnShopRevenue += amount;
+      }
     });
 
-    periodPayments.forEach((p) => {
-      const amount = Number(p.amount || 0);
-      globalRentRevenue += amount;
-      rayonBreakdown.immo.count += 1;
-      rayonBreakdown.immo.revenue += amount;
+    const platformTotalRevenue = subscriptionsRevenue + commissionsRevenue + adminOwnShopRevenue;
+
+    // Santé des abonnements fournisseurs
+    let activeSuppliersCount = 0;
+    let trialSuppliersCount = 0;
+    let expiredSuppliersCount = 0;
+    const eligibleSuppliersForDailyReport: any[] = [];
+
+    suppliersList.forEach((s) => {
+      const subSt = String(s.subscriptionStatus || "").toUpperCase();
+      const isBlocked = s.isBlocked === true || s.status === "suspended" || subSt === "EXPIRED" || subSt === "BLOCKED";
+      if (isBlocked) {
+        expiredSuppliersCount++;
+      } else if (subSt === "TRIAL") {
+        trialSuppliersCount++;
+        eligibleSuppliersForDailyReport.push(s);
+      } else {
+        activeSuppliersCount++;
+        eligibleSuppliersForDailyReport.push(s);
+      }
     });
 
-    const totalGlobalTurnover = globalSalesRevenue + globalRentRevenue;
-
-    // 4. Send personalized reports to each supplier
+    // 4. Send personalized private reports ONLY to active/trial suppliers (économise SMS & évite spam sur comptes suspendus)
     let suppliersNotified = 0;
-    for (const supplier of suppliersList) {
+    for (const supplier of eligibleSuppliersForDailyReport) {
       const { emailHtml, notifSummary, smsContent } = buildSupplierDailyReport({
         supplier, dateFormatted, baseUrl,
         allOrders, periodOrders, allPayments, periodPayments,
@@ -288,16 +347,27 @@ async function handleDailyReports(req: Request) {
       suppliersNotified++;
     }
 
-    // 5. Admin consolidated report
+    // 5. Admin SaaS executive report (étanche des données privées des bailleurs/vendeurs tiers)
     const adminHtml = buildAdminEmail({
-      dateFormatted, baseUrl, totalGlobalTurnover, globalSalesRevenue, globalRentRevenue,
-      ordersCount: periodOrders.length, paymentsCount: periodPayments.length,
-      tenantsCount: periodTenants.length, newUsersCount, rayonBreakdown,
-      overdueTenantsCount, suppliersCount: suppliersList.length, suppliersNotified,
+      dateFormatted,
+      baseUrl,
+      platformTotalRevenue,
+      subscriptionsRevenue,
+      commissionsRevenue,
+      adminOwnShopRevenue,
+      activeSuppliersCount,
+      trialSuppliersCount,
+      expiredSuppliersCount,
+      newUsersCount,
+      paidOrdersCount: paidPeriodOrders.length,
+      gmvPaidOrders,
+      rayonBreakdown,
+      suppliersCount: eligibleSuppliersForDailyReport.length,
+      suppliersNotified,
     });
     for (const email of Array.from(adminEmails)) {
       try {
-        await sendEmail({ to: email, subject: `📈 Rapport Journalier Plateforme Rayons (07h00) — ${dateFormatted}`, html: adminHtml });
+        await sendEmail({ to: email, subject: `📈 Rapport SaaS Plateforme Rayons (07h00) — ${dateFormatted}`, html: adminHtml });
       } catch (err) {
         console.error(`[DailyReport] Admin email error (${email}):`, err);
       }
@@ -309,11 +379,15 @@ async function handleDailyReports(req: Request) {
       if (!subAdmin.email) continue;
       try {
         const subAdminHtml = buildSubAdminEmail({
-          dateFormatted, baseUrl, subAdminName: subAdmin.name, roleTitle: subAdmin.roleTitle,
-          assignedRayons: subAdmin.assignedRayons, rayonBreakdown, totalGlobalTurnover,
-          globalSalesRevenue, globalRentRevenue, ordersCount: periodOrders.length,
-          paymentsCount: periodPayments.length, tenantsCount: periodTenants.length,
-          newUsersCount, overdueTenantsCount,
+          dateFormatted,
+          baseUrl,
+          subAdminName: subAdmin.name,
+          roleTitle: subAdmin.roleTitle,
+          assignedRayons: subAdmin.assignedRayons,
+          rayonBreakdown,
+          gmvPaidOrders,
+          paidOrdersCount: paidPeriodOrders.length,
+          newUsersCount,
         });
         const subject = subAdmin.assignedRayons?.length > 0
           ? `📋 Rapport Quotidien Rayons (${subAdmin.assignedRayons.map((r: string) => r.toUpperCase()).join(", ")}) — ${dateFormatted}`
@@ -331,16 +405,24 @@ async function handleDailyReports(req: Request) {
       date: dateFormatted,
       periodStart: periodStart.toISOString(),
       periodEnd: periodEnd.toISOString(),
-      suppliersCount: suppliersList.length,
+      suppliersCount: eligibleSuppliersForDailyReport.length,
       suppliersNotified,
       subAdminsCount: subAdminsList.length,
       subAdminsNotified,
       adminEmails: Array.from(adminEmails),
       subAdmins: subAdminsList.map((s) => ({ email: s.email, name: s.name, role: s.role, assignedRayons: s.assignedRayons })),
       metrics: {
-        totalGlobalTurnover, globalSalesRevenue, globalRentRevenue,
-        ordersCount: periodOrders.length, paymentsCount: periodPayments.length,
-        newTenantsCount: periodTenants.length, newUsersToday: newUsersCount, rayonBreakdown,
+        platformTotalRevenue,
+        subscriptionsRevenue,
+        commissionsRevenue,
+        adminOwnShopRevenue,
+        activeSuppliersCount,
+        trialSuppliersCount,
+        expiredSuppliersCount,
+        gmvPaidOrders,
+        paidOrdersCount: paidPeriodOrders.length,
+        newUsersToday: newUsersCount,
+        rayonBreakdown,
       },
     });
   } catch (error: any) {

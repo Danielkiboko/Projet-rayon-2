@@ -215,15 +215,20 @@ export function buildStoreEmail(p: StoreEmailParams): string {
 export interface AdminEmailParams {
   dateFormatted: string;
   baseUrl: string;
-  totalGlobalTurnover: number;
-  globalSalesRevenue: number;
-  globalRentRevenue: number;
-  ordersCount: number;
-  paymentsCount: number;
-  tenantsCount: number;
+  // Revenus Plateforme SaaS (Trésorerie Rayons uniquement)
+  platformTotalRevenue: number;
+  subscriptionsRevenue: number;
+  commissionsRevenue: number;
+  adminOwnShopRevenue: number;
+  // Santé Abonnements Fournisseurs
+  activeSuppliersCount: number;
+  trialSuppliersCount: number;
+  expiredSuppliersCount: number;
   newUsersCount: number;
+  // Activité Marketplace (GMV informatif — commandes payées uniquement)
+  paidOrdersCount: number;
+  gmvPaidOrders: number;
   rayonBreakdown: Record<string, { count: number; revenue: number }>;
-  overdueTenantsCount: number;
   suppliersCount: number;
   suppliersNotified: number;
 }
@@ -231,77 +236,91 @@ export interface AdminEmailParams {
 export function buildAdminEmail(p: AdminEmailParams): string {
   const rb = p.rayonBreakdown;
   const rayons = [
-    { label: "🍽️ Rayon Saveurs", key: "saveurs" },
-    { label: "👗 Rayon Mode", key: "mode" },
     { label: "📱 Rayon Connect", key: "connect" },
+    { label: "👗 Rayon Mode", key: "mode" },
+    { label: "🍽️ Rayon Saveurs", key: "saveurs" },
     { label: "🏢 Rayon Immo", key: "immo" },
   ];
+
+  const fmtUsd = (val: number) =>
+    `${val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`;
 
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;padding:36px 28px;background:#ffffff;border:1px solid #cbd5e0;border-radius:16px;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F1D27;padding-bottom:16px;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
       <div>
         <h1 style="color:#0F1D27;font-size:26px;font-weight:800;margin:0;">Rayons<span style="color:#C7D300;">.net</span></h1>
-        <p style="color:#4a5568;font-size:13px;font-weight:600;margin:4px 0 0;">RAPPORT ADMINISTRATEUR CONSOLIDÉ</p>
+        <p style="color:#4a5568;font-size:12px;font-weight:700;letter-spacing:0.6px;margin:4px 0 0;text-transform:uppercase;">RAPPORT EXÉCUTIF SAAS — ADMINISTRATION</p>
       </div>
       <div style="text-align:right;">
-        <span style="background:#ebf8ff;color:#2b6cb0;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;">Édition 07h00</span>
+        <span style="background:#0F1D27;color:#C7D300;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;">Édition 07h00 (Kinshasa)</span>
         <p style="color:#718096;font-size:12px;margin:6px 0 0;">${p.dateFormatted}</p>
       </div>
     </div>
-    <p style="color:#1a202c;font-size:15px;margin-bottom:20px;">Bonjour Daniel, voici le rapport financier consolidé de la plateforme pour la journée du <strong>${p.dateFormatted}</strong> :</p>
-    <div style="background:linear-gradient(135deg,#0F1D27 0%,#1A365D 100%);border-radius:16px;padding:24px;color:#fff;margin-bottom:24px;">
-      <p style="margin:0;font-size:12px;color:#cbd5e0;text-transform:uppercase;letter-spacing:1px;">Volume d'Affaires Global Encaissé</p>
-      <p style="margin:8px 0 0;font-size:38px;font-weight:900;color:#C7D300;">+${p.totalGlobalTurnover.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} $</p>
-      <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;display:flex;gap:24px;flex-wrap:wrap;">
-        <div><span style="color:#a0aec0;font-size:12px;">Ventes e-commerce :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">${p.globalSalesRevenue.toFixed(2)} $</span></div>
-        <div><span style="color:#a0aec0;font-size:12px;">Loyers immo :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">${p.globalRentRevenue.toFixed(2)} $</span></div>
+
+    <p style="color:#1a202c;font-size:15px;margin-bottom:20px;">Bonjour Daniel, voici le bilan <strong>SaaS Plateforme</strong> de Rayons.net pour la journée du <strong>${p.dateFormatted}</strong> :</p>
+
+    <!-- Bloc 1 : Revenus Plateforme (Trésorerie Rayons uniquement) -->
+    <div style="background:linear-gradient(135deg,#0F1D27 0%,#162d3d 100%);border-radius:16px;padding:24px;color:#fff;margin-bottom:20px;">
+      <p style="margin:0;font-size:11px;color:#cbd5e0;text-transform:uppercase;letter-spacing:1px;">Revenus Plateforme Encaissés (Trésorerie Rayons)</p>
+      <p style="margin:8px 0 0;font-size:36px;font-weight:900;color:#C7D300;">+${fmtUsd(p.platformTotalRevenue)}</p>
+      <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;">
+        <div><span style="color:#a0aec0;">Abonnements fournisseurs :</span> <strong style="color:#fff;">${fmtUsd(p.subscriptionsRevenue)}</strong></div>
+        <div><span style="color:#a0aec0;">Commissions plateforme :</span> <strong style="color:#fff;">${fmtUsd(p.commissionsRevenue)}</strong></div>
+        <div><span style="color:#a0aec0;">Boutique Officielle Admin :</span> <strong style="color:#fff;">${fmtUsd(p.adminOwnShopRevenue)}</strong></div>
       </div>
     </div>
-    <table style="width:100%;border-collapse:separate;border-spacing:10px;margin-bottom:24px;">
+
+    <!-- Bloc 2 : Santé des Abonnements Fournisseurs -->
+    <table style="width:100%;border-collapse:separate;border-spacing:8px;margin-bottom:22px;">
       <tr>
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:25%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Commandes</p>
-          <p style="margin:6px 0 0;font-size:26px;font-weight:800;color:#0F1D27;">${p.ordersCount}</p>
+        <td style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;width:25%;text-align:center;">
+          <p style="margin:0;color:#166534;font-size:10px;text-transform:uppercase;font-weight:700;">Fournisseurs Actifs</p>
+          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#15803d;">${p.activeSuppliersCount}</p>
         </td>
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:25%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Loyers émis</p>
-          <p style="margin:6px 0 0;font-size:26px;font-weight:800;color:#0F1D27;">${p.paymentsCount}</p>
+        <td style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px;width:25%;text-align:center;">
+          <p style="margin:0;color:#1e40af;font-size:10px;text-transform:uppercase;font-weight:700;">En Période d'Essai</p>
+          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#2563eb;">${p.trialSuppliersCount}</p>
         </td>
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:25%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Nouveaux baux</p>
-          <p style="margin:6px 0 0;font-size:26px;font-weight:800;color:#3182ce;">${p.tenantsCount}</p>
+        <td style="background:${p.expiredSuppliersCount > 0 ? "#fff7ed" : "#f8fafc"};border:1px solid ${p.expiredSuppliersCount > 0 ? "#fed7aa" : "#e2e8f0"};border-radius:12px;padding:14px;width:25%;text-align:center;">
+          <p style="margin:0;color:#9a3412;font-size:10px;text-transform:uppercase;font-weight:700;">Expirés / En pause</p>
+          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:${p.expiredSuppliersCount > 0 ? "#c2410c" : "#0F1D27"};">${p.expiredSuppliersCount}</p>
         </td>
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:25%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Inscriptions</p>
-          <p style="margin:6px 0 0;font-size:26px;font-weight:800;color:#38a169;">+${p.newUsersCount}</p>
+        <td style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;width:25%;text-align:center;">
+          <p style="margin:0;color:#475569;font-size:10px;text-transform:uppercase;font-weight:700;">Inscriptions (J-1)</p>
+          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#0F1D27;">+${p.newUsersCount}</p>
         </td>
       </tr>
     </table>
-    <h3 style="color:#0F1D27;font-size:15px;font-weight:700;margin:0 0 12px;">Répartition par Rayon</h3>
-    <table style="width:100%;border-collapse:collapse;margin-bottom:24px;font-size:14px;">
-      <tr style="background:#f1f5f9;text-align:left;color:#475569;font-size:11px;text-transform:uppercase;">
-        <th style="padding:10px 14px;border-radius:8px 0 0 8px;">Rayon</th>
-        <th style="padding:10px 14px;text-align:center;">Opérations</th>
-        <th style="padding:10px 14px;text-align:right;border-radius:0 8px 8px 0;">Chiffre d'Affaires</th>
-      </tr>
-      ${rayons.map(r => `<tr style="border-bottom:1px solid #edf2f7;">
-        <td style="padding:11px 14px;font-weight:600;color:#0F1D27;">${r.label}</td>
-        <td style="padding:11px 14px;text-align:center;color:#4a5568;">${rb[r.key]?.count || 0}</td>
-        <td style="padding:11px 14px;text-align:right;font-weight:700;color:#38a169;">+${(rb[r.key]?.revenue || 0).toFixed(2)} $</td>
-      </tr>`).join("")}
-    </table>
-    ${p.overdueTenantsCount > 0 ? `
-    <div style="background:#fffaf0;border-left:4px solid #dd6b20;padding:14px 18px;border-radius:8px;margin-bottom:24px;">
-      <p style="color:#9c4221;font-size:13px;font-weight:700;margin:0;">⚠️ Vigilance Recouvrement Immo</p>
-      <p style="color:#7b341e;font-size:13px;margin:4px 0 0;">${p.overdueTenantsCount} locataire(s) avec échéance dépassée sur la plateforme.</p>
-    </div>` : ""}
+
+    <!-- Bloc 3 : Activité Marketplace (GMV informatif — commandes payées) -->
+    <div style="margin-bottom:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+        <h3 style="color:#0F1D27;font-size:14px;font-weight:700;margin:0;">Activité Marketplace par Rayon (GMV informatif)</h3>
+        <span style="font-size:12px;color:#64748b;">${p.paidOrdersCount} commande(s) payée(s) · Total GMV : <strong>${fmtUsd(p.gmvPaidOrders)}</strong></span>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr style="background:#f1f5f9;text-align:left;color:#475569;font-size:11px;text-transform:uppercase;">
+          <th style="padding:10px 14px;border-radius:8px 0 0 8px;">Rayon</th>
+          <th style="padding:10px 14px;text-align:center;">Commandes payées</th>
+          <th style="padding:10px 14px;text-align:right;border-radius:0 8px 8px 0;">Volume GMV (Tiers)</th>
+        </tr>
+        ${rayons.map(r => `<tr style="border-bottom:1px solid #edf2f7;">
+          <td style="padding:10px 14px;font-weight:600;color:#0F1D27;">${r.label}</td>
+          <td style="padding:10px 14px;text-align:center;color:#4a5568;">${rb[r.key]?.count || 0}</td>
+          <td style="padding:10px 14px;text-align:right;font-weight:700;color:#0F1D27;">${fmtUsd(rb[r.key]?.revenue || 0)}</td>
+        </tr>`).join("")}
+      </table>
+      <p style="margin:8px 0 0;font-size:11px;color:#64748b;">Confidentialité SaaS : les loyers privés, stocks et marges des fournisseurs tiers restent strictement privés dans leurs espaces dédiés.</p>
+    </div>
+
     <div style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:14px 18px;margin-bottom:24px;">
-      <p style="color:#4a5568;font-size:13px;margin:0;">📧 Rapports personnalisés envoyés à <strong>${p.suppliersNotified}/${p.suppliersCount}</strong> partenaire(s).</p>
+      <p style="color:#4a5568;font-size:13px;margin:0;">📧 Rapports privés envoyés à <strong>${p.suppliersNotified}/${p.suppliersCount}</strong> fournisseur(s) actif(s).</p>
     </div>
+
     <div style="text-align:center;margin-bottom:24px;">
-      <a href="${p.baseUrl}/admin/dashboard" style="background:#0F1D27;color:#fff;padding:14px 32px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;display:inline-block;">Ouvrir la console d'administration</a>
+      <a href="${p.baseUrl}/admin/dashboard" style="background:#0F1D27;color:#C7D300;padding:13px 30px;font-size:14px;font-weight:800;text-decoration:none;border-radius:10px;display:inline-block;">Ouvrir la console d'administration</a>
     </div>
-    <p style="color:#a0aec0;font-size:11px;text-align:center;margin:0;border-top:1px solid #edf2f7;padding-top:16px;">Rapport automatique quotidien 07h00 • Rayons.net</p>
+    <p style="color:#a0aec0;font-size:11px;text-align:center;margin:0;border-top:1px solid #edf2f7;padding-top:16px;">Rapport SaaS automatique 07h00 (Kinshasa) • Rayons.net</p>
   </div>`;
 }
 
@@ -312,21 +331,16 @@ export interface SubAdminEmailParams {
   roleTitle: string;
   assignedRayons: string[];
   rayonBreakdown: Record<string, { count: number; revenue: number }>;
-  totalGlobalTurnover: number;
-  globalSalesRevenue: number;
-  globalRentRevenue: number;
-  ordersCount: number;
-  paymentsCount: number;
-  tenantsCount: number;
+  gmvPaidOrders: number;
+  paidOrdersCount: number;
   newUsersCount: number;
-  overdueTenantsCount: number;
 }
 
 export function buildSubAdminEmail(p: SubAdminEmailParams): string {
   const allRayons = [
-    { label: "🍽️ Rayon Saveurs", key: "saveurs" },
-    { label: "👗 Rayon Mode", key: "mode" },
     { label: "📱 Rayon Connect", key: "connect" },
+    { label: "👗 Rayon Mode", key: "mode" },
+    { label: "🍽️ Rayon Saveurs", key: "saveurs" },
     { label: "🏢 Rayon Immo", key: "immo" },
   ];
 
@@ -337,19 +351,22 @@ export function buildSubAdminEmail(p: SubAdminEmailParams): string {
 
   const relevantRevenue = hasSpecificRayons
     ? displayedRayons.reduce((sum, r) => sum + (p.rayonBreakdown[r.key]?.revenue || 0), 0)
-    : p.totalGlobalTurnover;
+    : p.gmvPaidOrders;
 
   const relevantOrders = hasSpecificRayons
     ? displayedRayons.reduce((sum, r) => sum + (p.rayonBreakdown[r.key]?.count || 0), 0)
-    : p.ordersCount;
+    : p.paidOrdersCount;
+
+  const fmtUsd = (val: number) =>
+    `${val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`;
 
   const titleBadge = hasSpecificRayons
     ? `RAPPORT OPÉRATIONNEL — ${p.assignedRayons.map(r => r.toUpperCase()).join(" & ")}`
     : `RAPPORT DE COORDINATION & OPÉRATIONS`;
 
   const bannerTitle = hasSpecificRayons
-    ? `Volume d'Affaires — Rayons Assignés`
-    : `Volume d'Affaires Global de la Plateforme`;
+    ? `Volume Commandes Payées — Rayons Assignés`
+    : `Activité Marketplace (Commandes Payées)`;
 
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:680px;margin:0 auto;padding:36px 28px;background:#ffffff;border:1px solid #cbd5e0;border-radius:16px;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F1D27;padding-bottom:16px;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
@@ -365,49 +382,27 @@ export function buildSubAdminEmail(p: SubAdminEmailParams): string {
     <p style="color:#1a202c;font-size:15px;margin-bottom:20px;">Bonjour <strong>${p.subAdminName}</strong>, voici votre synthèse opérationnelle ${hasSpecificRayons ? `pour vos rayons assignés (${p.assignedRayons.map(r => r.toUpperCase()).join(", ")})` : "de la plateforme"} pour la journée du <strong>${p.dateFormatted}</strong> :</p>
     <div style="background:linear-gradient(135deg,#0F1D27 0%,#2D3748 100%);border-radius:16px;padding:24px;color:#fff;margin-bottom:24px;">
       <p style="margin:0;font-size:12px;color:#cbd5e0;text-transform:uppercase;letter-spacing:1px;">${bannerTitle}</p>
-      <p style="margin:8px 0 0;font-size:36px;font-weight:900;color:#C7D300;">+${relevantRevenue.toLocaleString("fr-FR", { minimumFractionDigits: 2 })} $</p>
-      <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;display:flex;gap:24px;flex-wrap:wrap;">
-        <div><span style="color:#a0aec0;font-size:12px;">Opérations / Commandes :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">${relevantOrders}</span></div>
-        ${!hasSpecificRayons || p.assignedRayons.includes("immo") ? `<div><span style="color:#a0aec0;font-size:12px;">Loyers immo :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">${p.globalRentRevenue.toFixed(2)} $</span></div>` : ""}
+      <p style="margin:8px 0 0;font-size:34px;font-weight:900;color:#C7D300;">${fmtUsd(relevantRevenue)}</p>
+      <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;display:flex;gap:24px;flex-wrap:wrap;">
+        <div><span style="color:#a0aec0;font-size:12px;">Commandes payées :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">${relevantOrders}</span></div>
+        <div><span style="color:#a0aec0;font-size:12px;">Nouvelles inscriptions :</span><span style="color:#fff;font-weight:700;font-size:14px;margin-left:6px;">+${p.newUsersCount}</span></div>
       </div>
     </div>
-    <table style="width:100%;border-collapse:separate;border-spacing:10px;margin-bottom:24px;">
-      <tr>
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:33%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Commandes</p>
-          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#0F1D27;">${relevantOrders}</p>
-        </td>
-        ${!hasSpecificRayons || p.assignedRayons.includes("immo") ? `
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:33%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Nouveaux Baux</p>
-          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#3182ce;">${p.tenantsCount}</p>
-        </td>` : ""}
-        <td style="background:#f7fafc;border:1px solid #edf2f7;border-radius:12px;padding:16px;width:33%;text-align:center;">
-          <p style="margin:0;color:#718096;font-size:11px;text-transform:uppercase;font-weight:600;">Inscriptions</p>
-          <p style="margin:6px 0 0;font-size:24px;font-weight:800;color:#38a169;">+${p.newUsersCount}</p>
-        </td>
-      </tr>
-    </table>
     <h3 style="color:#0F1D27;font-size:15px;font-weight:700;margin:0 0 12px;">Activité par Rayon ${hasSpecificRayons ? "(Assignés)" : ""}</h3>
     <table style="width:100%;border-collapse:collapse;margin-bottom:24px;font-size:14px;">
       <tr style="background:#f1f5f9;text-align:left;color:#475569;font-size:11px;text-transform:uppercase;">
         <th style="padding:10px 14px;border-radius:8px 0 0 8px;">Rayon</th>
-        <th style="padding:10px 14px;text-align:center;">Opérations</th>
-        <th style="padding:10px 14px;text-align:right;border-radius:0 8px 8px 0;">Volume d'Affaires</th>
+        <th style="padding:10px 14px;text-align:center;">Commandes payées</th>
+        <th style="padding:10px 14px;text-align:right;border-radius:0 8px 8px 0;">Volume GMV</th>
       </tr>
       ${displayedRayons.map(r => `<tr style="border-bottom:1px solid #edf2f7;">
         <td style="padding:11px 14px;font-weight:600;color:#0F1D27;">${r.label}</td>
         <td style="padding:11px 14px;text-align:center;color:#4a5568;">${p.rayonBreakdown[r.key]?.count || 0}</td>
-        <td style="padding:11px 14px;text-align:right;font-weight:700;color:#38a169;">+${(p.rayonBreakdown[r.key]?.revenue || 0).toFixed(2)} $</td>
+        <td style="padding:11px 14px;text-align:right;font-weight:700;color:#0F1D27;">${fmtUsd(p.rayonBreakdown[r.key]?.revenue || 0)}</td>
       </tr>`).join("")}
     </table>
-    ${(!hasSpecificRayons || p.assignedRayons.includes("immo")) && p.overdueTenantsCount > 0 ? `
-    <div style="background:#fffaf0;border-left:4px solid #dd6b20;padding:14px 18px;border-radius:8px;margin-bottom:24px;">
-      <p style="color:#9c4221;font-size:13px;font-weight:700;margin:0;">⚠️ Suivi Échéances Immo</p>
-      <p style="color:#7b341e;font-size:13px;margin:4px 0 0;">${p.overdueTenantsCount} locataire(s) avec échéance dépassée à relancer.</p>
-    </div>` : ""}
     <div style="text-align:center;margin-bottom:24px;">
-      <a href="${p.baseUrl}/admin/dashboard" style="background:#0F1D27;color:#fff;padding:14px 32px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;display:inline-block;">Ouvrir la console d'administration</a>
+      <a href="${p.baseUrl}/admin/dashboard" style="background:#0F1D27;color:#C7D300;padding:13px 30px;font-size:14px;font-weight:800;text-decoration:none;border-radius:10px;display:inline-block;">Ouvrir la console d'administration</a>
     </div>
     <p style="color:#a0aec0;font-size:11px;text-align:center;margin:0;border-top:1px solid #edf2f7;padding-top:16px;">Rapport automatique quotidien 07h00 • Rayons.net Kinshasa, RDC</p>
   </div>`;
