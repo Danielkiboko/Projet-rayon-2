@@ -260,12 +260,24 @@ h3, h4, h5, h6 {
 
   /* Micro-interactions SaaS automatiques dans tous les Backends (.dashboard-shell) */
   .dashboard-shell table tbody tr {
-    transition: background-color 150ms ease, box-shadow 150ms ease;
+    transition: background-color 160ms ease, box-shadow 160ms ease;
   }
 
   .dashboard-shell table tbody tr:hover {
-    background-color: rgba(199, 211, 0, 0.09);
-    box-shadow: inset 3px 0 0 0 #C7D300;
+    background-color: rgba(199, 211, 0, 0.1);
+    box-shadow: inset 4px 0 0 0 #C7D300;
+  }
+
+  .dashboard-shell aside a[href] > div {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 180ms ease,
+                color 180ms ease;
+  }
+
+  .dashboard-shell aside a[href]:hover > div {
+    transform: translateX(5px);
+    background-color: rgba(199, 211, 0, 0.12);
+    color: #ffffff;
   }
 
   .dashboard-shell button:not(:disabled),
@@ -277,36 +289,29 @@ h3, h4, h5, h6 {
                 box-shadow 170ms ease;
   }
 
-  .dashboard-shell main button:not(:disabled):hover,
-  .dashboard-shell .grid button:not(:disabled):hover {
-    transform: translateY(-1.5px);
+  .dashboard-shell main button:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
   }
 
-  .dashboard-shell main button:not(:disabled):active,
-  .dashboard-shell .grid button:not(:disabled):active {
-    transform: translateY(0) scale(0.97);
+  .dashboard-shell main button:not(:disabled):active {
+    transform: translateY(0) scale(0.96);
   }
 
-  .dashboard-shell .grid > div[class*="rounded-xl"][class*="border"],
-  .dashboard-shell .grid > div[class*="rounded-2xl"][class*="border"],
-  .dashboard-shell .grid > div[class*="rounded-3xl"][class*="border"],
-  .dashboard-shell .grid > a[class*="rounded-xl"][class*="border"],
-  .dashboard-shell .grid > a[class*="rounded-2xl"][class*="border"],
-  .dashboard-shell .grid > a[class*="rounded-3xl"][class*="border"] {
+  .dashboard-shell main .grid > div[class*="rounded-"][class*="border"],
+  .dashboard-shell main .grid > a[class*="rounded-"][class*="border"],
+  .dashboard-shell main .grid > button[class*="rounded-"][class*="border"] {
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 200ms ease,
                 box-shadow 200ms ease;
   }
 
-  .dashboard-shell .grid > div[class*="rounded-xl"][class*="border"]:hover,
-  .dashboard-shell .grid > div[class*="rounded-2xl"][class*="border"]:hover,
-  .dashboard-shell .grid > div[class*="rounded-3xl"][class*="border"]:hover,
-  .dashboard-shell .grid > a[class*="rounded-xl"][class*="border"]:hover,
-  .dashboard-shell .grid > a[class*="rounded-2xl"][class*="border"]:hover,
-  .dashboard-shell .grid > a[class*="rounded-3xl"][class*="border"]:hover {
+  .dashboard-shell main .grid > div[class*="rounded-"][class*="border"]:hover,
+  .dashboard-shell main .grid > a[class*="rounded-"][class*="border"]:hover,
+  .dashboard-shell main .grid > button[class*="rounded-"][class*="border"]:hover {
     transform: translateY(-4px);
-    border-color: rgba(199, 211, 0, 0.55);
-    box-shadow: 0 16px 32px -12px rgba(15, 29, 39, 0.28);
+    border-color: rgba(199, 211, 0, 0.6);
+    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.45);
   }
 }
 
