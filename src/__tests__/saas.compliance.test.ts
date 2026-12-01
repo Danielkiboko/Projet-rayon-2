@@ -60,4 +60,28 @@ describe("SaaS Architecture & RBAC Guard Compliance", () => {
       );
     }
   });
+
+  it("forbids hardcoded tenant names or personal emails anywhere in src/", () => {
+    const walkTs = (dir: string): string[] => {
+      if (!fs.existsSync(dir)) return [];
+      const out: string[] = [];
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === "__tests__") continue;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) out.push(...walkTs(full));
+        else if (entry.isFile() && /\.(ts|tsx)$/.test(entry.name)) out.push(full);
+      }
+      return out;
+    };
+
+    const forbidden = /(mutamulis|sumaililaurent4@gmail\.com|daniel\.k@telkosh\.com)/i;
+    const offenders: string[] = [];
+    for (const file of walkTs(path.join(root, "src"))) {
+      const content = fs.readFileSync(file, "utf8");
+      if (forbidden.test(content)) {
+        offenders.push(path.relative(root, file));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
 });

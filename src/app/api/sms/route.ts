@@ -59,10 +59,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ─── Résolution du Sender ID ─────────────────────────────────────────────
-    // Règle métier :
-    //   • MUTAMULIS → réservé UNIQUEMENT à M. Laurent (sumaililaurent4@gmail.com)
-    //   • "Rayon"   → sender ID par défaut pour toutes les autres actions
+    // ─── Résolution du Sender ID (100 % pilotée par Firestore, défaut "Rayon") ───
     let resolvedSenderId = customSenderId || senderId;
 
     const targetUid = supplierId || userId;
@@ -71,22 +68,16 @@ export async function POST(request: NextRequest) {
         const uDoc = await adminDb.collection("users").doc(targetUid).get();
         if (uDoc.exists) {
           const uData = uDoc.data();
-          // Priorité 1 : sender ID enregistré en base pour cet utilisateur
           const storedId = uData?.senderId || uData?.customSenderId || uData?.smsSenderId;
           if (storedId) {
-            resolvedSenderId = storedId;
-          } else if (uData?.email === "sumaililaurent4@gmail.com") {
-            // Priorité 2 : M. Laurent → MUTAMULIS
-            resolvedSenderId = "MUTAMULIS";
+            resolvedSenderId = String(storedId).replace(/[^a-zA-Z0-9]/g, "").slice(0, 11);
           }
-          // Tous les autres → pas de surcharge, le défaut "Rayon" s'applique ci-dessous
         }
       } catch (err) {
         console.warn("Could not lookup senderId for target:", err);
       }
     }
 
-    // Sender ID final : "Rayon" si aucun sender spécifique n'a été résolu
     if (!resolvedSenderId) {
       resolvedSenderId = "Rayon";
     }

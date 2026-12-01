@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, doc, updateDoc, setDoc, limitToLast } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Send, Loader2, FileText, Smile, Image as ImageIcon, Paperclip, Phone, Globe, CheckCheck, Sparkles, ClipboardList } from "lucide-react";
+import toast from "react-hot-toast";
 import { useAuth } from "@/context/AuthContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -438,7 +439,7 @@ export function ChatBox({
           </button>
           <button 
             type="button" 
-            onClick={() => alert("Pour partager une photo ou spécification technique, vous pouvez glisser-déposer votre fichier ou l'envoyer via le chat.")}
+            onClick={() => toast("Glissez-déposez une photo ou envoyez vos spécifications directement dans le chat.", { icon: "📷" })}
             className="rayons-icon-btn p-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F1D27] cursor-pointer" 
             title="Image"
           >
@@ -446,7 +447,7 @@ export function ChatBox({
           </button>
           <button 
             type="button" 
-            onClick={() => alert("Partage de documents de conformité / bons de commande disponible.")}
+            onClick={() => toast("Partage de documents de conformité et bons de commande disponible.", { icon: "📎" })}
             className="rayons-icon-btn p-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F1D27] cursor-pointer" 
             title="Fichier"
           >

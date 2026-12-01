@@ -490,18 +490,8 @@ export async function POST(req: Request) {
       notificationTasks.push(
         (async () => {
           try {
-            let customSenderId = undefined;
-            const callerData = callerDocData;
-            if (
-              callerData?.senderId ||
-              callerData?.customSenderId ||
-              callerData?.smsSenderId ||
-              (callerData?.displayName && (callerData.displayName.toLowerCase().includes('laurent') || callerData.displayName.toLowerCase().includes('mutamulis'))) ||
-              (callerData?.lastName && callerData.lastName.toLowerCase().includes('sumaili')) ||
-              callerData?.email === 'sumaililaurent4@gmail.com'
-            ) {
-              customSenderId = callerData?.senderId || callerData?.customSenderId || callerData?.smsSenderId || 'MUTAMULIS';
-            }
+            const rawSender = callerDocData?.senderId || callerDocData?.customSenderId || callerDocData?.smsSenderId || '';
+            const customSenderId = String(rawSender).replace(/[^a-zA-Z0-9]/g, '').slice(0, 11) || undefined;
 
             const driverApkUrl = getPermanentDriverApkUrl();
             const appLinkSms = roleToCreate === 'driver' ? `\nApp mobile Livreur: ${driverApkUrl}` : '';

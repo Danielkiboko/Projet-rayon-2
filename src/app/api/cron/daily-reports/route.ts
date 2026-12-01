@@ -160,7 +160,6 @@ async function handleDailyReports(req: Request) {
     suppliersList.forEach((s) => { if (s.email) adminEmails.delete(s.email.trim().toLowerCase()); });
     subAdminsList.forEach((sa) => { if (sa.email) adminEmails.delete(sa.email.trim().toLowerCase()); });
     SUPER_ADMIN_EMAILS.forEach((e) => adminEmails.add(e));
-    adminEmails.add("daniel.k@telkosh.com");
 
     // 2. Fetch collections once (+ finance_entries pour la Trésorerie Plateforme SaaS)
     const [ordersSnap, paymentsSnap, tenantsSnap, propertiesSnap, productsSnap, visitsSnap, financeSnap] =
@@ -336,9 +335,10 @@ async function handleDailyReports(req: Request) {
       if (supPhone) {
         try {
           const cleanPhone = supPhone.replace(/[^0-9]/g, "");
-          const senderIdToUse = supplier.senderId ||
-            (supplier.company?.toLowerCase().includes("mutamulis") || supplier.email === "sumaililaurent4@gmail.com"
-              ? "MUTAMULIS" : "Rayon");
+          const senderIdToUse =
+            String(supplier.senderId || supplier.smsSenderId || supplier.customSenderId || "")
+              .replace(/[^a-zA-Z0-9]/g, "")
+              .slice(0, 11) || "Rayon";
           await sendMobiShastraSMS({ mobileNo: cleanPhone, message: smsContent, customSenderId: senderIdToUse });
         } catch (err) {
           console.warn(`[DailyReport] SMS error (${supPhone}):`, err);

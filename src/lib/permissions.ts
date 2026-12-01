@@ -1,4 +1,5 @@
 import { hasStaffPermission } from "@/domain/permissions";
+import { isStaff, isSuperAdmin as domainIsSuperAdmin } from "@/domain/roles";
 
 const superAdminEmailsEnv = (
   typeof process !== "undefined"
@@ -13,45 +14,29 @@ export const SUPER_ADMIN_EMAILS: string[] = superAdminEmailsEnv;
 
 /**
  * Checks if the user is the Super Admin.
- * Super Admin has full control over the platform.
+ * Delegates to @/domain/roles (single source of truth).
  */
 export const isSuperAdmin = (user: any, userData: any): boolean => {
   const email = (user?.email || userData?.email || "").toLowerCase().trim();
-  const role = (userData?.role || "").toUpperCase();
-  return SUPER_ADMIN_EMAILS.includes(email) || role === "SUPER_ADMIN" || role === "SUPERADMIN";
+  return SUPER_ADMIN_EMAILS.includes(email) || domainIsSuperAdmin({ ...(userData || {}), email });
 };
 
 /**
  * Checks if user is an internal team collaborator / fonctionnaire.
+ * Delegates to @/domain/roles (single source of truth).
  */
 export const isTeamMember = (userData: any): boolean => {
+  if (!userData) return false;
   const role = (userData?.role || "").toUpperCase();
   if (role === "CLIENT" && userData?.isInternalStaff === false) return false;
-  return (
-    [
-      "SUB_ADMIN", "ADMIN_FINANCE", "ADMIN_DB", "ADMIN_TECH", "ADMIN_OPS",
-      "SUPER_ADMIN", "ADMIN", "STAFF", "GESTIONNAIRE_ADMIN",
-      "RESPONSABLE_LOGISTIQUE", "RESPONSABLE_FINANCIER",
-      "RESPONSABLE_CATALOGUE", "SUPPORT_CLIENT"
-    ].includes(role) ||
-    userData?.accountType === "STAFF" ||
-    userData?.isInternalStaff === true
-  );
+  return isStaff(userData);
 };
 
 export const isSubAdmin = (userData: any): boolean => {
+  if (!userData) return false;
   const role = (userData?.role || "").toUpperCase();
-  if (role === "CLIENT" && userData?.isInternalStaff === false) return false;
-  return (
-    [
-      "SUB_ADMIN", "ADMIN_FINANCE", "ADMIN_DB", "ADMIN_TECH", "ADMIN_OPS",
-      "ADMIN", "STAFF", "GESTIONNAIRE_ADMIN",
-      "RESPONSABLE_LOGISTIQUE", "RESPONSABLE_FINANCIER",
-      "RESPONSABLE_CATALOGUE", "SUPPORT_CLIENT"
-    ].includes(role) ||
-    userData?.accountType === "STAFF" ||
-    userData?.isInternalStaff === true
-  );
+  if (role === "SUPER_ADMIN" || role === "SUPERADMIN") return false;
+  return isTeamMember(userData);
 };
 
 export const isGeneralSubAdmin = (userData: any): boolean => {

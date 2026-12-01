@@ -109,6 +109,7 @@ import { CurrencyProvider } from "@/context/CurrencyContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ChatProvider } from "@/context/ChatContext";
 import { CartProvider } from "@/context/CartContext";
+import { ConfirmProvider } from "@/context/ConfirmContext";
 import { ThemeProvider } from "@/modules/shared/components/ThemeProvider";
 import { StructuredData } from "@/modules/shared/components/StructuredData";
 import { DeferredGlobalWidgets } from "@/modules/shared/components/DeferredGlobalWidgets";
@@ -129,8 +130,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <CurrencyProvider>
                 <ChatProvider>
                   <CartProvider>
-                    {children}
-                    <DeferredGlobalWidgets />
+                    <ConfirmProvider>
+                      {children}
+                      <DeferredGlobalWidgets />
+                    </ConfirmProvider>
                   </CartProvider>
                 </ChatProvider>
               </CurrencyProvider>

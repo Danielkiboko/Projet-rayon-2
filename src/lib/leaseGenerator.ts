@@ -70,7 +70,7 @@ export async function generateFormalLeasePDF(data: LeaseData, options?: { autoDo
   doc.setFillColor(accentColor[0], accentColor[1], accentColor[2]);
   doc.rect(0, 36, 210, 2.5, "F");
 
-  // Primary Agency Brand (ex: MUTAMULIS)
+  // Primary Agency Brand (configured in supplier profile)
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(18);
   doc.setFont("helvetica", "bold");

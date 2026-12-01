@@ -204,35 +204,22 @@ export default function SupplierTenantsPage() {
     loadTreasury();
   }, [activeSupplierId]);
 
-  // ── HELPER AGENCE ÉMETTRICE & SMS SENDER ID ─────────
+  // ── HELPER AGENCE ÉMETTRICE & SMS SENDER ID (100% piloté par Firestore) ─────────
   const getAgencyName = () => {
-    if (
-      userData?.email === "sumaililaurent4@gmail.com" ||
-      userData?.displayName?.toLowerCase().includes("mutamulis") ||
-      userData?.displayName?.toLowerCase().includes("laurent") ||
-      userData?.company?.toLowerCase().includes("mutamulis")
-    ) {
-      return userData?.company || userData?.agencyName || "MUTAMULIS";
-    }
-    return userData?.company || userData?.companyName || userData?.agencyName || userData?.displayName || userData?.name || "Rayon Immo";
+    return (
+      userData?.company ||
+      userData?.companyName ||
+      userData?.agencyName ||
+      userData?.displayName ||
+      userData?.name ||
+      "Rayon Immo"
+    );
   };
 
   const getSmsSenderId = () => {
-    // 1. Sender ID explicitement configuré et validé par l'administrateur
-    if (userData?.senderId || userData?.smsSenderId || userData?.customSenderId) {
-      return (userData.senderId || userData.smsSenderId || userData.customSenderId).replace(/[^a-zA-Z0-9]/g, "").slice(0, 11);
-    }
-    // 2. Laurent Sumaili (Sender ID officiel agréé : MUTAMULIS)
-    if (
-      userData?.email === "sumaililaurent4@gmail.com" ||
-      userData?.displayName?.toLowerCase().includes("mutamulis") ||
-      userData?.displayName?.toLowerCase().includes("laurent") ||
-      userData?.company?.toLowerCase().includes("mutamulis")
-    ) {
-      return "MUTAMULIS";
-    }
-    // 3. Pour tout autre nouveau fournisseur : défaut officiel Rayon
-    return "Rayon";
+    const raw = userData?.senderId || userData?.smsSenderId || userData?.customSenderId || "";
+    const cleaned = String(raw).replace(/[^a-zA-Z0-9]/g, "").slice(0, 11);
+    return cleaned || "Rayon";
   };
 
   const getAgencyDetails = () => {
@@ -561,7 +548,7 @@ export default function SupplierTenantsPage() {
         }
       }
 
-      // --- GÉNÉRATION AUTOMATIQUE DU CONTRAT DE BAIL OFFICIEL AU NOM DE L'AGENCE (MUTAMULIS) ---
+      // --- GÉNÉRATION AUTOMATIQUE DU CONTRAT DE BAIL OFFICIEL AU NOM DE L'AGENCE ---
       const agency = getAgencyDetails();
       let leaseResult: { base64: string; fileName: string } | null = null;
       try {
@@ -632,7 +619,7 @@ export default function SupplierTenantsPage() {
         }
       }
 
-      // --- NOTIFICATION SMS AU LOCATAIRE (SENDER ID DE L'AGENCE : MUTAMULIS) ---
+      // --- NOTIFICATION SMS AU LOCATAIRE (SENDER ID CONFIGURÉ DE L'AGENCE) ---
       if (phone) {
         try {
           const cleanPhone = phone.replace(/[^0-9]/g, "");
