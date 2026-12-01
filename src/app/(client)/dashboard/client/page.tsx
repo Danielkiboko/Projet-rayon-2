@@ -280,7 +280,7 @@ export default function ClientDashboard() {
   const clientEmail = userData?.email || user?.email || "";
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24 sm:pb-8">
+    <div className="dashboard-shell min-h-screen bg-[#F8FAFC] pb-24 sm:pb-8">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
         
         {/* Top Utility Bar (Alibaba Style - Desktop & Mobile compact) */}

@@ -15,7 +15,7 @@ export default function DriverLayout({ children }: { children: React.ReactNode }
   const isMission = pathname.startsWith("/driver/mission");
 
   return (
-    <div className="bg-[#0F1D27] min-h-screen text-white flex flex-col max-w-md mx-auto border-x border-white/5 shadow-2xl relative">
+    <div className="dashboard-shell bg-[#0F1D27] min-h-screen text-white flex flex-col max-w-md mx-auto border-x border-white/5 shadow-2xl relative">
       {/* Contenu principal */}
       <div className={`flex-1 overflow-y-auto ${isMission ? "" : "pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))]"}`}>
         {children}
