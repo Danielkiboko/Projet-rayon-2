@@ -13,6 +13,8 @@ import { getSupplierType } from "@/lib/permissions";
 import { evaluateSupplierSubscription } from "@/lib/supplierSubscription";
 import { ADJUSTMENT_REASONS, recordCashAdjustment, recordSubscriptionDeposit, recordRentPayment } from "@/lib/accountingLedger";
 import MobileMoneyPaymentModal from "@/modules/supplier/components/MobileMoneyPaymentModal";
+import toast from "react-hot-toast";
+import { useConfirm } from "@/context/ConfirmContext";
 
 interface Transaction {
   id: string;
@@ -41,6 +43,7 @@ export default function SupplierFinancePage() {
   const { user, userData, loading } = useAuth();
   const activeSupplierId = userData?.parentSupplierId || user?.uid;
   const router = useRouter();
+  const confirmDialog = useConfirm();
   
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -325,7 +328,12 @@ export default function SupplierFinancePage() {
 
   const handleClearCash = async (orderId: string) => {
     if (!orderId || !activeSupplierId) return;
-    if (!confirm("Confirmez-vous avoir reçu la remise des espèces de cette livraison de la part du livreur ?\n\nCette somme sera immédiatement intégrée à votre livre de caisse magasin.")) {
+    const ok = await confirmDialog({
+      title: "Valider la remise d'espèces",
+      message: "Confirmez-vous avoir reçu la remise des espèces de cette livraison de la part du livreur ? Cette somme sera immédiatement intégrée à votre livre de caisse magasin.",
+      confirmLabel: "Confirmer la réception",
+    });
+    if (!ok) {
       return;
     }
 
@@ -353,7 +361,7 @@ export default function SupplierFinancePage() {
       setTimeout(() => setFinanceNotice(""), 6000);
     } catch (err: any) {
       console.error("Error clearing cash:", err);
-      alert(err.message || "Impossible de valider la réception en caisse.");
+      toast.error(err.message || "Impossible de valider la réception en caisse.");
     } finally {
       setClearingOrderId(null);
     }
@@ -387,13 +395,13 @@ export default function SupplierFinancePage() {
         });
       } else if (txType === "RENT_INCOME") {
         if (!selectedTenantId) {
-          alert("Veuillez sélectionner un locataire");
+          toast.error("Veuillez sélectionner un locataire");
           setIsSubmitting(false);
           return;
         }
         const tenant = tenants.find(t => t.id === selectedTenantId);
         if (!tenant) {
-          alert("Locataire introuvable");
+          toast.error("Locataire introuvable");
           setIsSubmitting(false);
           return;
         }
@@ -484,7 +492,7 @@ export default function SupplierFinancePage() {
       setExpenseCategory("Autre");
     } catch (error) {
       console.error("Error adding transaction:", error);
-      alert("Erreur lors de l'ajout de la transaction");
+      toast.error("Erreur lors de l'ajout de la transaction");
     } finally {
       setIsSubmitting(false);
     }
@@ -500,7 +508,7 @@ export default function SupplierFinancePage() {
     e.preventDefault();
     const val = parseFloat(adjAmount);
     if (isNaN(val) || val <= 0) {
-      alert("Veuillez saisir un montant valide.");
+      toast.error("Veuillez saisir un montant valide.");
       return;
     }
     const finalAmount = adjType === "ADD" ? val : -val;
@@ -524,7 +532,7 @@ export default function SupplierFinancePage() {
       setTimeout(() => setFinanceNotice(""), 6000);
     } catch (err: any) {
       console.error("Error saving cash adjustment:", err);
-      alert(err.message || "Erreur lors de l'enregistrement de l'ajustement.");
+      toast.error(err.message || "Erreur lors de l'enregistrement de l'ajustement.");
     } finally {
       setIsSubmittingAdj(false);
     }

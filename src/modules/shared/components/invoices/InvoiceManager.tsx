@@ -13,9 +13,12 @@ import { useAuth } from "@/context/AuthContext";
 import { useCurrency } from "@/context/CurrencyContext";
 import { generateFormalInvoicePDF, InvoiceData } from "@/lib/invoiceGenerator";
 import { getSupplierType } from "@/lib/permissions";
+import toast from "react-hot-toast";
+import { useConfirm } from "@/context/ConfirmContext";
 
 export default function InvoiceManager() {
   const { user, userData } = useAuth();
+  const confirmDialog = useConfirm();
   const activeSupplierId = userData?.parentSupplierId || user?.uid;
   const { formatPrice, currency } = useCurrency();
 
@@ -149,7 +152,7 @@ export default function InvoiceManager() {
   // Helper appliers
   const applyHotelStayToItems = () => {
     if (!hotelRoom || !hotelNightlyRate) {
-      alert("Veuillez indiquer la chambre et le tarif par nuit.");
+      toast.error("Veuillez indiquer la chambre et le tarif par nuit.");
       return;
     }
     const rate = parseFloat(hotelNightlyRate) || 0;
@@ -159,7 +162,7 @@ export default function InvoiceManager() {
 
   const applyHabitationRentToItems = () => {
     if (!habitationProperty || !habitationMonthlyRent) {
-      alert("Veuillez indiquer le bien et le montant du loyer.");
+      toast.error("Veuillez indiquer le bien et le montant du loyer.");
       return;
     }
     const rent = parseFloat(habitationMonthlyRent) || 0;
@@ -169,7 +172,7 @@ export default function InvoiceManager() {
 
   const applyModeItem = () => {
     if (!modeItemName || !modePrice) {
-      alert("Veuillez indiquer l'article et son prix.");
+      toast.error("Veuillez indiquer l'article et son prix.");
       return;
     }
     const p = parseFloat(modePrice) || 0;
@@ -179,7 +182,7 @@ export default function InvoiceManager() {
 
   const applyConnectItem = () => {
     if (!connectEquipment || !connectPrice) {
-      alert("Veuillez indiquer l'équipement et son prix.");
+      toast.error("Veuillez indiquer l'équipement et son prix.");
       return;
     }
     const p = parseFloat(connectPrice) || 0;
@@ -189,7 +192,7 @@ export default function InvoiceManager() {
 
   const applySaveursItem = () => {
     if (!saveursDishOrTool || !saveursUnitPrice) {
-      alert("Veuillez indiquer la prestation ou l'ustensile.");
+      toast.error("Veuillez indiquer la prestation ou l'ustensile.");
       return;
     }
     const p = parseFloat(saveursUnitPrice) || 0;
@@ -259,7 +262,7 @@ export default function InvoiceManager() {
     if (!user) return;
 
     if (items.some(item => !item.description.trim() || item.quantity <= 0 || item.unitPrice <= 0)) {
-      alert("Veuillez renseigner au moins une ligne valide (désignation, quantité > 0, prix unitaire > 0).");
+      toast.error("Veuillez renseigner au moins une ligne valide (désignation, quantité > 0, prix unitaire > 0).");
       return;
     }
 
@@ -313,19 +316,26 @@ export default function InvoiceManager() {
       resetForm();
     } catch (error) {
       console.error("Error saving invoice:", error);
-      alert("Erreur lors de l'enregistrement de la facture.");
+      toast.error("Erreur lors de l'enregistrement de la facture.");
     } finally {
       setIsProcessing(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (confirm("Voulez-vous vraiment supprimer ce document ?")) {
+    const ok = await confirmDialog({
+      title: "Supprimer ce document",
+      message: "Voulez-vous vraiment supprimer ce document ? Cette action est irréversible.",
+      confirmLabel: "Supprimer",
+      tone: "danger",
+    });
+    if (ok) {
       try {
         await deleteDoc(doc(db, "invoices", id));
+        toast.success("Document supprimé.");
       } catch (error) {
         console.error("Error deleting invoice", error);
-        alert("Erreur lors de la suppression.");
+        toast.error("Erreur lors de la suppression.");
       }
     }
   };

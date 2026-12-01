@@ -9,6 +9,7 @@ import { TenantModals } from "@/modules/supplier/components/tenants/TenantModals
 import { useAuth } from "@/context/AuthContext";
 import { generateFormalLeasePDF, generateInspectionChecklistPDF, generateRentReceiptPDF } from "@/lib/leaseGenerator";
 import { recordRentPayment } from "@/lib/accountingLedger";
+import toast from "react-hot-toast";
 
 interface Tenant {
   id: string;
@@ -238,7 +239,7 @@ export default function SupplierTenantsPage() {
   // ── ENVOI BAIL PAR EMAIL ─────────────────────────────
   const handleSendLeaseByEmail = async (tenant: Tenant) => {
     if (!tenant.email) {
-      alert(`Le locataire ${tenant.name} n'a pas d'adresse email enregistrée.`);
+      toast.error(`Le locataire ${tenant.name} n'a pas d'adresse email enregistrée.`);
       return;
     }
 
@@ -305,13 +306,13 @@ export default function SupplierTenantsPage() {
 
       const data = await res.json();
       if (data.success) {
-        alert(`✅ Contrat de bail officiel PDF envoyé avec succès à ${tenant.email} au nom de ${agency.name} !`);
+        toast.success(`✅ Contrat de bail officiel PDF envoyé avec succès à ${tenant.email} au nom de ${agency.name} !`);
       } else {
-        alert(`❌ Erreur lors de l'envoi de l'email : ${data.error || "Une erreur est survenue"}`);
+        toast.error(`❌ Erreur lors de l'envoi de l'email : ${data.error || "Une erreur est survenue"}`);
       }
     } catch (err: any) {
       console.error("Erreur envoi email bail:", err);
-      alert(`Erreur: ${err.message || "Impossible d'envoyer l'email"}`);
+      toast.error(`Erreur: ${err.message || "Impossible d'envoyer l'email"}`);
     } finally {
       setSendingEmailTenantId(null);
     }
@@ -438,8 +439,8 @@ export default function SupplierTenantsPage() {
 
   const handleCreateTenant = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedPropertyId) return alert("Veuillez sélectionner une propriété");
-    if (!rentAmount) return alert("Veuillez définir un loyer");
+    if (!selectedPropertyId) return toast.error("Veuillez sélectionner une propriété");
+    if (!rentAmount) return toast.error("Veuillez définir un loyer");
 
     // ── OCCUPANCY GUARD ──────────────────────────────────────────────────────────────────
     // For simple properties (no sub-units), block if FULL
@@ -447,7 +448,7 @@ export default function SupplierTenantsPage() {
       const maxOcc  = Number(selectedProperty.maxOccupancy  ?? 1);
       const currOcc = Number(selectedProperty.currentOccupancy ?? 0);
       if (currOcc >= maxOcc) {
-        alert(
+        toast.error(
           `❌ Ce bien est complet (état : PLEIN).\n\n` +
           `• Capacité max : ${maxOcc} locataire(s)\n` +
           `• Occupants actuels : ${currOcc}/${maxOcc}\n\n` +
@@ -653,7 +654,7 @@ export default function SupplierTenantsPage() {
         phone ? `• 📱 Notification SMS envoyée au ${phone}` : null
       ].filter(Boolean).join("\n");
 
-      alert(alertMessage);
+      toast.success(alertMessage);
       setIsModalOpen(false);
       setName("");
       setPhone("");
@@ -669,7 +670,7 @@ export default function SupplierTenantsPage() {
       fetchData();
     } catch (err) {
       console.error(err);
-      alert("Erreur lors de l'ajout du locataire");
+      toast.error("Erreur lors de l'ajout du locataire");
     } finally {
       setIsSubmitting(false);
     }
@@ -710,7 +711,7 @@ export default function SupplierTenantsPage() {
       });
     } catch (error) {
       console.error("Erreur génération bail:", error);
-      alert("Erreur lors de la génération du contrat de bail.");
+      toast.error("Erreur lors de la génération du contrat de bail.");
     }
   };
 
@@ -727,7 +728,7 @@ export default function SupplierTenantsPage() {
       });
     } catch (error) {
       console.error("Erreur génération état des lieux:", error);
-      alert("Erreur lors de la génération de la fiche d'état des lieux.");
+      toast.error("Erreur lors de la génération de la fiche d'état des lieux.");
     }
   };
 
@@ -750,13 +751,13 @@ export default function SupplierTenantsPage() {
         status: "EN COURS",
         createdAt: serverTimestamp()
       });
-      alert("Incident de maintenance enregistré avec succès !");
+      toast.success("Incident de maintenance enregistré avec succès !");
       setIsMaintenanceModalOpen(false);
       setMaintenanceTitle("");
       setMaintenanceCost("");
     } catch (err) {
       console.error(err);
-      alert("Erreur lors de l'enregistrement de l'incident.");
+      toast.error("Erreur lors de l'enregistrement de l'incident.");
     } finally {
       setIsSubmitting(false);
     }
@@ -821,7 +822,7 @@ export default function SupplierTenantsPage() {
         }
       }
       
-      alert("Départ du locataire enregistré. La propriété a été libérée.");
+      toast.success("Départ du locataire enregistré. La propriété a été libérée.");
       setIsDepartureModalOpen(false);
       setTenantToDepart(null);
       setDepartureDate("");
@@ -830,7 +831,7 @@ export default function SupplierTenantsPage() {
       
     } catch (err) {
       console.error(err);
-      alert("Erreur lors de la déclaration du départ.");
+      toast.error("Erreur lors de la déclaration du départ.");
     } finally {
       setIsSubmitting(false);
     }
@@ -923,7 +924,7 @@ export default function SupplierTenantsPage() {
         });
       }
 
-      alert("Paiement enregistré avec succès !");
+      toast.success("Paiement enregistré avec succès !");
       setIsPaymentModalOpen(false);
       setTenantToPay(null);
       setPaymentAmount("");
@@ -932,7 +933,7 @@ export default function SupplierTenantsPage() {
       
     } catch (err) {
       console.error(err);
-      alert("Erreur lors de l'enregistrement du paiement.");
+      toast.error("Erreur lors de l'enregistrement du paiement.");
     } finally {
       setIsSubmitting(false);
     }

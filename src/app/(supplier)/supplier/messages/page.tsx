@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import { evaluateSupplierSubscription } from "@/lib/supplierSubscription";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useLanguage } from "@/context/LanguageContext";
+import toast from "react-hot-toast";
 
 type Chat = {
   id: string;
@@ -347,7 +348,7 @@ export default function SupplierMessagesPage() {
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (subscriptionInfo.isBlocked) {
-      alert("Envoi impossible : Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Veuillez régulariser votre compte dans l'espace Finance.");
+      toast.error("Envoi impossible : Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Veuillez régulariser votre compte dans l'espace Finance.");
       return;
     }
     if (!newChatMessage.trim() || !user || !activeChatId) return;
@@ -388,7 +389,7 @@ export default function SupplierMessagesPage() {
       }).catch(() => {});
     } catch (err: any) {
       console.error("Error sending message", err);
-      alert("Erreur lors de l'envoi du message : " + (err?.message || "Veuillez vérifier votre connexion."));
+      toast.error("Erreur lors de l'envoi du message : " + (err?.message || "Veuillez vérifier votre connexion."));
     }
   };
 
@@ -399,7 +400,7 @@ export default function SupplierMessagesPage() {
     if (!user || !activeChatId) return;
 
     if (subscriptionInfo.isBlocked) {
-      alert("Envoi impossible : Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Veuillez régulariser votre compte dans l'espace Finance.");
+      toast.error("Envoi impossible : Votre compte est actuellement suspendu pour impayé de dépôt mensuel. Veuillez régulariser votre compte dans l'espace Finance.");
       return;
     }
 
@@ -408,17 +409,17 @@ export default function SupplierMessagesPage() {
     // 1. VÉRIFICATION DU STOCK STRICTEMENT OBLIGATOIRE
     if (!isHotel && currentProductStock !== null) {
       if (currentProductStock <= 0) {
-        alert("Impossible de générer la facture proforma : ce produit est actuellement en rupture totale de stock (0 pièce disponible). Veuillez sélectionner un autre produit ou réapprovisionner.");
+        toast.error("Impossible de générer la facture proforma : ce produit est actuellement en rupture totale de stock (0 pièce disponible). Veuillez sélectionner un autre produit ou réapprovisionner.");
         return;
       }
       if (proformaQuantity > currentProductStock) {
-        alert(`Stock insuffisant ! Vous demandez ${proformaQuantity} pièces alors qu'il n'y a que ${currentProductStock} pièce(s) disponible(s) en stock.`);
+        toast.error(`Stock insuffisant ! Vous demandez ${proformaQuantity} pièces alors qu'il n'y a que ${currentProductStock} pièce(s) disponible(s) en stock.`);
         return;
       }
     }
 
     if (calculatedTotalProducts <= 0 && !isHotel) {
-      alert("Veuillez saisir un prix unitaire valide supérieur à 0.");
+      toast.error("Veuillez saisir un prix unitaire valide supérieur à 0.");
       return;
     }
 
@@ -507,7 +508,7 @@ export default function SupplierMessagesPage() {
       setProformaQuantity(1);
     } catch (err: any) {
       console.error("Error sending proforma", err);
-      alert("Erreur lors de l'envoi du proforma : " + (err?.message || "Veuillez vérifier les informations saisies."));
+      toast.error("Erreur lors de l'envoi du proforma : " + (err?.message || "Veuillez vérifier les informations saisies."));
     } finally {
       setIsSubmittingProforma(false);
     }
