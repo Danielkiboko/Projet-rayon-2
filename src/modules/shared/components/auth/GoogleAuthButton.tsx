@@ -85,7 +85,7 @@ export default function GoogleAuthButton({
         router.replace(redirectUrl);
       }
     } catch (err: any) {
-      console.log("Erreur Google Auth :", err.code, err.message);
+      console.warn("Erreur Google Auth :", err.code, err.message);
       if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") {
         return;
       }

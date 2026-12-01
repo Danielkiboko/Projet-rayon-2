@@ -119,7 +119,7 @@ async function processPayment(
     case "ORANGE_MONEY":
       return callOrangeMoney(amount, phone);
     case "AIRTEL_MONEY":
-      // TODO: implémenter quand credentials reçus
+      // Passerelle en attente d'activation des identifiants opérateur en production
       return { success: false, error: "Airtel Money non encore configuré" };
     case "MANUAL":
       // Paiement manuel : l'admin valide dans son dashboard

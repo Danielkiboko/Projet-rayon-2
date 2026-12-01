@@ -642,7 +642,7 @@ export default function SuppliersPage() {
       }
 
       if (notificationMethod === 'email') {
-        console.log("Email d'onboarding géré par le backend.");
+        // Email d'onboarding géré par le backend.
       }
 
       // Reset form and close modal

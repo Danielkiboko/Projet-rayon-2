@@ -7,152 +7,20 @@ import { requireAdminCaller, requireFullAdminCaller, isProtectedSuperAdminEmail 
 import { recordAuditLog } from "@/server/auditLog";
 import { hasStaffPermission } from "@/domain/permissions";
 import { isSuperAdmin } from "@/domain/roles";
-import { SUPER_ADMIN_EMAILS, ADMIN_ROLES } from "@/lib/serverAuth";
+import { SUPER_ADMIN_EMAILS } from "@/lib/serverAuth";
+import {
+  type RangeDays,
+  type TeamGoals,
+  DEFAULT_TEAM_GOALS,
+  isStaffOrAdminDoc,
+  toDateObj,
+  buildTimeBuckets,
+  addToBucket,
+  computeTrend,
+  classifyRayon,
+} from "@/server/admin/staffDashboardHelpers";
 
-type RangeDays = 7 | 30 | 90;
-
-export interface TeamGoals {
-  monthlyRevenueTargetUSD: number;
-  deliveryRateTargetPct: number;
-  supportResolutionTargetPct: number;
-  catalogueApprovalTargetPct: number;
-  monthlyNewSignupsTarget: number;
-}
-
-const DEFAULT_TEAM_GOALS: TeamGoals = {
-  monthlyRevenueTargetUSD: 1500,
-  deliveryRateTargetPct: 95,
-  supportResolutionTargetPct: 90,
-  catalogueApprovalTargetPct: 90,
-  monthlyNewSignupsTarget: 50,
-};
-
-function isStaffOrAdminDoc(data: any): boolean {
-  if (!data) return false;
-  if (data.isInternalStaff === true || data.accountType === "STAFF") return true;
-  const email = String(data.email || "").toLowerCase().trim();
-  if (isProtectedSuperAdminEmail(email)) return true;
-  const role = String(data.role || "").toUpperCase().trim();
-  return (
-    ADMIN_ROLES.includes(role) ||
-    role.includes("ADMIN") ||
-    role.includes("FONCTIONNAIRE") ||
-    role.includes("RESPONSABLE_") ||
-    role.includes("GESTIONNAIRE_") ||
-    role === "SUPPORT_CLIENT"
-  );
-}
-
-function toDateObj(raw: any): Date | null {
-  if (!raw) return null;
-  if (typeof raw?.toDate === "function") return raw.toDate();
-  if (typeof raw?.seconds === "number") return new Date(raw.seconds * 1000);
-  if (typeof raw?._seconds === "number") return new Date(raw._seconds * 1000);
-  if (typeof raw === "number") return new Date(raw);
-  const d = new Date(raw);
-  return Number.isNaN(d.getTime()) ? null : d;
-}
-
-interface TimeBucket {
-  startMs: number;
-  endMs: number;
-  name: string;
-  total: number;
-}
-
-function buildTimeBuckets(rangeDays: RangeDays): TimeBucket[] {
-  const now = new Date();
-  const endOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
-  const buckets: TimeBucket[] = [];
-
-  if (rangeDays === 90) {
-    // 13 tranches hebdomadaires (7 jours chacune) pour une lecture fluide sur 90j
-    const weeks = 13;
-    for (let i = weeks - 1; i >= 0; i--) {
-      const end = new Date(endOfToday.getTime() - i * 7 * 86400000);
-      const start = new Date(end.getTime() - 7 * 86400000 + 1);
-      const label = start.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
-      buckets.push({
-        startMs: start.getTime(),
-        endMs: end.getTime(),
-        name: label,
-        total: 0,
-      });
-    }
-    return buckets;
-  }
-
-  for (let i = rangeDays - 1; i >= 0; i--) {
-    const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 0, 0, 0, 0);
-    const dayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i, 23, 59, 59, 999);
-    const label = dayStart.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
-    buckets.push({
-      startMs: dayStart.getTime(),
-      endMs: dayEnd.getTime(),
-      name: label,
-      total: 0,
-    });
-  }
-  return buckets;
-}
-
-function addToBucket(buckets: TimeBucket[], timestampMs: number, value: number) {
-  for (let i = buckets.length - 1; i >= 0; i--) {
-    if (timestampMs >= buckets[i].startMs && timestampMs <= buckets[i].endMs) {
-      buckets[i].total += value;
-      return;
-    }
-  }
-}
-
-function computeTrend(current: number, previous: number) {
-  if (previous <= 0 && current <= 0) {
-    return { current, previous, deltaPct: 0, direction: "flat" as const };
-  }
-  if (previous <= 0 && current > 0) {
-    return { current, previous, deltaPct: 100, direction: "up" as const };
-  }
-  const raw = Math.round(((current - previous) / previous) * 100);
-  return {
-    current,
-    previous,
-    deltaPct: raw,
-    direction: raw > 0 ? ("up" as const) : raw < 0 ? ("down" as const) : ("flat" as const),
-  };
-}
-
-function classifyRayon(item: any): "saveurs" | "mode" | "connect" | "immo" {
-  const cat = String(item.category || "").toLowerCase();
-  const ray = String(item.rayon || "").toLowerCase();
-  const combined = `${cat} ${ray}`;
-  if (
-    combined.includes("saveur") ||
-    combined.includes("resto") ||
-    combined.includes("plat") ||
-    combined.includes("food") ||
-    combined.includes("cuisine")
-  ) {
-    return "saveurs";
-  }
-  if (
-    combined.includes("mode") ||
-    combined.includes("vetement") ||
-    combined.includes("vêtement") ||
-    combined.includes("chaussure") ||
-    combined.includes("habit")
-  ) {
-    return "mode";
-  }
-  if (
-    combined.includes("immo") ||
-    combined.includes("hotel") ||
-    combined.includes("maison") ||
-    combined.includes("appart")
-  ) {
-    return "immo";
-  }
-  return "connect";
-}
+export type { TeamGoals };
 
 /**
  * GET /api/admin/staff-dashboard?range=7|30|90

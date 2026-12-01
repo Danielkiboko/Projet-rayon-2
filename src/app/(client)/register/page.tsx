@@ -53,7 +53,7 @@ function RegisterContent() {
       // 4. Redirect
       router.replace(redirectUrl);
     } catch (err: any) {
-      console.log("Erreur d'inscription :", err.code, err.message);
+      console.warn("Erreur d'inscription :", err.code, err.message);
       if (err.code === "auth/email-already-in-use") {
         setError("Cette adresse email est déjà utilisée.");
       } else if (err.code === "auth/weak-password") {

@@ -78,7 +78,7 @@ function LoginContent() {
       }
       // Otherwise useEffect handles the precise role routing as soon as userData resolves
     } catch (err: any) {
-      console.log("Erreur de connexion :", err.message);
+      console.warn("Erreur de connexion :", err.message);
       if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
         setError("Adresse email ou mot de passe incorrect.");
       } else {

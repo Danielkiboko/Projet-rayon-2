@@ -65,7 +65,7 @@ export async function sendMobiShastraSMS({ mobileNo, message, isUnicode = false,
     } else if (data.includes("010") || data.includes("Invalid Profile Id")) {
       throw new Error("Invalid Profile ID");
     } else if (data.includes("000") || data.includes("Send Successful")) {
-      console.log(`SMS successfully sent to ${mobileNo}`);
+      // SMS envoyé avec succès via MobiShastra
       return { success: true, data };
     }
 

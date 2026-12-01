@@ -64,7 +64,7 @@ export function initFirebaseAdmin() {
           }),
         });
       }
-      console.log('Firebase Admin initialized successfully.');
+      // Firebase Admin SDK initialisé
       adminInitError = null;
     } catch (error) {
       console.error('Firebase Admin initialization error', error);
