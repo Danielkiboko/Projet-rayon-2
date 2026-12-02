@@ -234,44 +234,29 @@ function ImmoContent() {
         t={t}
       />
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-24 sm:pb-12">
-        
-        {/* Immo Hero with Slideshow */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden mb-6 sm:mb-8 shadow-lg h-[220px] sm:h-[280px]">
-          {IMMO_HERO_SLIDES.map((src, idx) => (
-            <img
-              key={src}
-              src={src}
-              alt={`Rayons Immo ${idx + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
-                idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
-              }`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#4C6EF5]/85 via-[#0F1D27]/65 to-transparent"></div>
-          <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-            {IMMO_HERO_SLIDES.map((src, idx) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setActiveSlide(idx)}
-                aria-label={`Image ${idx + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
-                }`}
-              />
-            ))}
-          </div>
-          <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 md:px-14 w-full md:w-2/3">
-            <span className="inline-block px-2.5 py-0.5 bg-white/20 text-white text-[11px] font-bold tracking-wider rounded-full mb-2.5 border border-white/30 uppercase w-max">
+      {/* Full-Width Immo Hero Banner with Slideshow */}
+      <section className="relative w-full overflow-hidden bg-[#0F1D27] pt-7 sm:pt-10 pb-16 sm:pb-22">
+        {IMMO_HERO_SLIDES.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt={`Rayons Immo ${idx + 1}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+              idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            }`}
+          />
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/78 via-[#4C6EF5]/45 to-transparent"></div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <span className="inline-block px-2.5 py-0.5 bg-white/20 text-white text-[11px] font-bold tracking-wider rounded-full mb-2 border border-white/30 uppercase w-max">
               {t.tag}
             </span>
             <motion.h1 
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-xl sm:text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-tight mb-2"
+              className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2"
             >
               {t.title}
             </motion.h1>
@@ -279,54 +264,71 @@ function ImmoContent() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-xs sm:text-sm text-white/80 max-w-lg hidden sm:block"
+              className="text-xs sm:text-sm md:text-base text-white/90 max-w-lg hidden sm:block"
             >
               {t.subtitle}
             </motion.p>
+            <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+              {IMMO_HERO_SLIDES.map((src, idx) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Image ${idx + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Category Tabs */}
-        <div className="flex space-x-2 sm:space-x-3 mb-6 overflow-x-auto pb-2 scrollbar-none">
-          <button 
-            onClick={() => setSelectedCategory("all")}
-            className={`px-4 sm:px-5 py-2 font-bold rounded-full text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
-              selectedCategory === "all" ? "bg-[#0F1D27] text-white shadow-md" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            {t.all}
-          </button>
-          <button 
-            onClick={() => setSelectedCategory("hotel")}
-            className={`px-4 sm:px-5 py-2 font-bold rounded-full text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
-              selectedCategory === "hotel" 
-                ? "bg-[#4C6EF5] text-white shadow-md shadow-[#4C6EF5]/20" 
-                : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 hover:border-gray-300"
-            }`}
-          >
-            <Hotel size={15} className={selectedCategory === "hotel" ? "text-white" : "text-amber-500"} />
-            <span>{t.hotels}</span>
-          </button>
-          <button 
-            onClick={() => setSelectedCategory("sale")}
-            className={`px-4 sm:px-5 py-2 font-bold rounded-full text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
-              selectedCategory === "sale" ? "bg-[#4C6EF5] text-white shadow-md shadow-[#4C6EF5]/20" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            {t.sale}
-          </button>
-          <button 
-            onClick={() => setSelectedCategory("rent")}
-            className={`px-4 sm:px-5 py-2 font-bold rounded-full text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
-              selectedCategory === "rent" ? "bg-[#4C6EF5] text-white shadow-md shadow-[#4C6EF5]/20" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"
-            }`}
-          >
-            {t.rent}
-          </button>
-        </div>
+      {/* Main Content with Floating Overlapping Search & Filter Card */}
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 sm:pb-12">
+        <div className="-mt-10 sm:-mt-14 relative z-20 bg-white border border-gray-200/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 mb-6 shadow-xl shadow-[#0F1D27]/10 space-y-3.5">
+          {/* Category Tabs */}
+          <div className="flex space-x-2 sm:space-x-2.5 overflow-x-auto pb-2 border-b border-gray-100 scrollbar-none">
+            <button 
+              onClick={() => setSelectedCategory("all")}
+              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
+                selectedCategory === "all" ? "bg-[#0F1D27] text-[#C7D300] shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200/70"
+              }`}
+            >
+              {t.all}
+            </button>
+            <button 
+              onClick={() => setSelectedCategory("hotel")}
+              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+                selectedCategory === "hotel" 
+                  ? "bg-[#4C6EF5] text-white shadow-sm" 
+                  : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
+              }`}
+            >
+              <Hotel size={14} className={selectedCategory === "hotel" ? "text-white" : "text-amber-500"} />
+              <span>{t.hotels}</span>
+            </button>
+            <button 
+              onClick={() => setSelectedCategory("sale")}
+              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
+                selectedCategory === "sale" ? "bg-[#4C6EF5] text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200/70"
+              }`}
+            >
+              {t.sale}
+            </button>
+            <button 
+              onClick={() => setSelectedCategory("rent")}
+              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
+                selectedCategory === "rent" ? "bg-[#4C6EF5] text-white shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200/70"
+              }`}
+            >
+              {t.rent}
+            </button>
+          </div>
 
-        {/* Multi-Criteria Advanced Search Toolbar */}
-        <div className="bg-white border border-gray-200/80 rounded-2xl p-3.5 sm:p-4 mb-6 shadow-xs space-y-3">
+          {/* Multi-Criteria Advanced Search Toolbar */}
+          <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             {/* Search Input */}
             <div className="md:col-span-5 relative">
@@ -442,6 +444,7 @@ function ImmoContent() {
                 </button>
               )}
             </div>
+          </div>
           </div>
         </div>
 

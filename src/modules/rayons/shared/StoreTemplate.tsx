@@ -199,46 +199,29 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
         t={t}
       />
 
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-24 sm:pb-12">
-        
-        {/* Hero Section with Slideshow */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden mb-5 sm:mb-8 shadow-lg sm:shadow-xl h-[190px] sm:h-[280px] md:h-[320px]">
-          {slides.map((src, idx) => (
-            <img
-              key={src}
-              src={src}
-              alt={`${t[category] || category} ${idx + 1}`}
-              className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
-                idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
-              }`}
-            />
-          ))}
-          <div className={`absolute inset-0 bg-gradient-to-r ${bgGradient} to-transparent`}></div>
-          {slides.length > 1 && (
-            <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-              {slides.map((src, idx) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={`Image ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-          <div className="absolute inset-0 flex flex-col justify-center px-4 sm:px-8 md:px-16 w-full md:w-2/3">
-            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-4 border border-white/30 uppercase w-max backdrop-blur-xs">
+      {/* Full-Width Hero Banner with Slideshow */}
+      <section className="relative w-full overflow-hidden bg-[#0F1D27] pt-7 sm:pt-10 pb-16 sm:pb-20">
+        {slides.map((src, idx) => (
+          <img
+            key={src}
+            src={src}
+            alt={`${t[category] || category} ${idx + 1}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+              idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            }`}
+          />
+        ))}
+        <div className={`absolute inset-0 bg-gradient-to-r ${bgGradient} to-transparent`}></div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+          <div className="max-w-2xl">
+            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-3 border border-white/30 uppercase w-max backdrop-blur-xs">
               {t[category] || category}
             </span>
             <motion.h1 
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1 sm:mb-2.5"
+              className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1.5 sm:mb-2"
             >
               {t.title}
             </motion.h1>
@@ -247,16 +230,34 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
-                className={`text-xs sm:text-base md:text-lg ${heroTextColor} max-w-lg hidden sm:block`}
+                className={`text-xs sm:text-sm md:text-base ${heroTextColor} max-w-lg hidden sm:block`}
               >
                 {t.subtitle}
               </motion.p>
             )}
+            {slides.length > 1 && (
+              <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                {slides.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Image ${idx + 1}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/50 hover:bg-white/80"
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
+      </section>
 
-        {/* Search & Filter Bar */}
-        <div className="bg-white p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-gray-200/80 shadow-xs mb-5 sm:mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
+      {/* Main Content with Floating Overlapping Search Card */}
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 sm:pb-12">
+        {/* Search & Filter Card overlapping Hero */}
+        <div className="-mt-9 sm:-mt-11 relative z-20 bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-200/80 shadow-xl shadow-[#0F1D27]/10 mb-6 sm:mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
           <div className="relative w-full sm:max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
             <input

@@ -36,8 +36,8 @@ export function RayonNavbar({ category = "home", t }: RayonNavbarProps) {
   const saveursLabel = cleanLabel(t?.saveurs, gt("nav.saveurs"));
 
   return (
-    <header className="sticky top-2 z-50 px-2 sm:px-6">
-      <div className="max-w-7xl mx-auto rayons-glass-nav rounded-2xl px-2 sm:px-4 h-13 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 text-white min-w-0">
+    <header className="sticky top-0 z-50 w-full bg-[#0F1D27]/95 backdrop-blur-xl border-b border-white/10 shadow-md">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 text-white min-w-0">
         
         {/* Logo & Mobile Menu Trigger */}
         <div className="flex items-center gap-1 sm:gap-3 shrink-0 min-w-0">

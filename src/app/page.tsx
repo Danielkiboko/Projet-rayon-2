@@ -343,83 +343,140 @@ export default function Home() {
       <RayonNavbar category="home" />
 
       {/* ═══════════════════════════════════════════════════════
-          HERO SECTION — Compact, Clair, Vraies Photos + Diaporama
+          HERO SECTION — Pleine largeur, photos lumineuses + Carte Recherche chevauchante
       ═══════════════════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6">
-        <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg sm:shadow-xl min-h-[230px] sm:min-h-[290px] md:min-h-[330px] flex items-center px-4 sm:px-8 md:px-14 py-6 sm:py-8">
-          {/* Diaporama plein cadre de 4 vraies photos lumineuses */}
-          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-            {heroSlides.map((slide, idx) => {
-              const isActive = idx === activeHeroSlide;
-              return (
-                <div
-                  key={slide.src}
-                  aria-hidden={!isActive}
-                  className={`absolute inset-0 transition-all duration-1000 ease-out ${
-                    isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
-                  }`}
-                >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              );
-            })}
-
-            {/* Dégradé léger identique aux Rayons : image claire et texte lisible */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/80 via-[#0F1D27]/48 to-transparent" />
-          </div>
-
-          {/* Indicateurs discrets du diaporama (bas droite) */}
-          <div className="absolute bottom-3.5 right-4 sm:right-6 z-20 flex items-center gap-2 bg-[#0F1D27]/55 backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1">
-            <Link
-              href={heroSlides[activeHeroSlide].href}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-white pr-1 border-r border-white/20"
-            >
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{ backgroundColor: heroSlides[activeHeroSlide].accent }}
-              />
-              <span>{heroSlides[activeHeroSlide].label}</span>
-            </Link>
-            <div className="flex items-center gap-1.5">
-              {heroSlides.map((slide, idx) => (
-                <button
-                  key={slide.src}
-                  type="button"
-                  onClick={() => setActiveHeroSlide(idx)}
-                  aria-label={`Afficher ${slide.label}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeHeroSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/55 hover:bg-white/85"
-                  }`}
+      <section className="relative w-full overflow-hidden bg-[#0F1D27] pt-8 sm:pt-12 md:pt-14 pb-20 sm:pb-24 md:pb-28">
+        {/* Diaporama plein cadre de 4 vraies photos lumineuses */}
+        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+          {heroSlides.map((slide, idx) => {
+            const isActive = idx === activeHeroSlide;
+            return (
+              <div
+                key={slide.src}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-all duration-1000 ease-out ${
+                  isActive ? "opacity-100 scale-105" : "opacity-0 scale-100"
+                }`}
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  className="w-full h-full object-cover object-center"
                 />
-              ))}
-            </div>
-          </div>
+              </div>
+            );
+          })}
 
-          {/* Contenu Hero — Compact & Typographie identique aux Rayons */}
-          <div className="relative z-10 w-full max-w-xl">
-            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-3 border border-white/30 uppercase backdrop-blur-xs">
-              Rayons.net · Marketplace RDC
-            </span>
+          {/* Voile léger pour garder la photo claire & lumineuse tout en gardant le texte parfaitement lisible */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/78 via-[#0F1D27]/42 to-[#0F1D27]/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/45 via-transparent to-transparent" />
+        </div>
 
-            <h1 className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1.5 sm:mb-2.5 drop-shadow-sm">
+        {/* Contenu d'accroche aligné à gauche */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-[11px] sm:text-xs font-semibold text-white/90 tracking-wide mb-2 drop-shadow-xs">
+              Marketplace Officielle en RDC — Kinshasa, Lubumbashi, Goma, Bukavu
+            </p>
+
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
               {t("home.heroTitle1")}{" "}
               <span className="text-[#C7D300]">{t("home.heroTitle2")}</span>
             </h1>
 
-            <p className="text-white/90 text-xs sm:text-sm md:text-base mb-4 max-w-lg leading-relaxed hidden sm:block">
+            <p className="text-white/95 text-xs sm:text-sm md:text-base mb-4 max-w-xl leading-relaxed drop-shadow-xs">
               {t("home.heroSubtitle")}
             </p>
 
-            {/* Barre de recherche universelle compacte */}
-            <div className="max-w-lg p-1 bg-white/15 backdrop-blur-md border border-white/25 rounded-xl sm:rounded-2xl shadow-lg">
-              <UniversalSearchBar products={dbProducts} properties={dbProperties} />
+            {/* Pastille active + indicateurs de diaporama */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0F1D27]/75 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold text-white shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-[#C7D300] animate-pulse" />
+                <span>4 800+ produits &amp; biens vérifiés</span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0F1D27]/60 backdrop-blur-md border border-white/15">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveHeroSlide(idx)}
+                    aria-label={`Afficher ${slide.label}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeHeroSlide ? "w-5 bg-[#C7D300]" : "w-1.5 bg-white/55 hover:bg-white/85"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════
+          CARTE DE RECHERCHE FLOTTANTE CHEVAUCHANT L'ACCROCHE
+      ═══════════════════════════════════════════════════════ */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 -mt-12 sm:-mt-16 relative z-20">
+        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-[#0F1D27]/10 border border-slate-200/80 p-4 sm:p-6">
+          {/* Onglets Rayons façon pilules */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-3.5 border-b border-slate-100 scrollbar-none">
+            {[
+              { id: "all", label: "Tous les Rayons", href: "#rayons", color: "#0F1D27" },
+              { id: "connect", label: "Connect & Tech", href: "/rayon/connect", color: "#00B5A5" },
+              { id: "immo", label: "Immo & Hôtels", href: "/rayon/immo", color: "#4C6EF5" },
+              { id: "mode", label: "Mode & Luxe", href: "/rayon/mode", color: "#D4B08C" },
+              { id: "saveurs", label: "Saveurs & Restos", href: "/rayon/saveurs", color: "#FF6B35" },
+            ].map((tab) =>
+              tab.id === "all" ? (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setSelectedQuickRayon("all")}
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0F1D27] text-[#C7D300] shadow-xs whitespace-nowrap cursor-pointer"
+                >
+                  {tab.label}
+                </button>
+              ) : (
+                <Link
+                  key={tab.id}
+                  href={tab.href}
+                  className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F1D27] bg-slate-100/80 hover:bg-slate-200/70 transition-all whitespace-nowrap flex items-center gap-1.5"
+                >
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tab.color }} />
+                  <span>{tab.label}</span>
+                </Link>
+              )
+            )}
+          </div>
+
+          {/* Barre de recherche universelle (Nom ou N° Produit RY-...) */}
+          <div className="w-full">
+            <UniversalSearchBar products={dbProducts} properties={dbProperties} />
+          </div>
+
+          {/* Raccourcis populaires en bas de carte */}
+          <div className="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+              Recherches populaires :
+            </span>
+            {[
+              { label: "Starlink", href: "/rayon/connect?search=Starlink" },
+              { label: "Smartphones", href: "/rayon/connect?search=Phone" },
+              { label: "Villas Gombe", href: "/rayon/immo?search=Gombe" },
+              { label: "Hôtels", href: "/rayon/immo?category=hotel" },
+              { label: "Montres", href: "/rayon/mode?search=Montre" },
+              { label: "Restaurants", href: "/rayon/saveurs" },
+            ].map((chip) => (
+              <Link
+                key={chip.label}
+                href={chip.href}
+                className="px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-600 hover:text-[#0F1D27] bg-slate-50 hover:bg-[#C7D300]/25 border border-slate-200/80 hover:border-[#C7D300] transition-all"
+              >
+                {chip.label}
+              </Link>
+            ))}
+          </div>
+        </div>
 
         {/* Barre de statistiques claire & compacte */}
         <section
