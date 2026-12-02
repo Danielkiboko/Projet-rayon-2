@@ -16,6 +16,8 @@ export interface FinanceModalsProps {
   targetSubInfo: any;
   subChannel: string;
   setSubChannel: (v: string) => void;
+  subMonths: number;
+  setSubMonths: (v: number) => void;
   subAmount: string;
   setSubAmount: (v: string) => void;
   subRef: string;
@@ -123,6 +125,42 @@ export function FinanceModals(p: FinanceModalsProps) {
                     </span>
                   </div>
                 )}
+                {/* Sélecteur de palier mensuel obligatoire (1, 2, 3, 6 ou 12 mois) */}
+                <div>
+                  <label className="text-[11px] text-gray-400 font-semibold block mb-2 uppercase tracking-wider">
+                    Palier de régularisation *
+                  </label>
+                  <div className="grid grid-cols-5 gap-1.5">
+                    {[1, 2, 3, 6, 12].map((m) => {
+                      const unitFee = Number(
+                        p.paymentTargetSupplier.depositAmount ||
+                          (p.paymentTargetSupplier.referredByPartnerId ? 40 : 50)
+                      );
+                      const isSelected = p.subMonths === m;
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => {
+                            p.setSubMonths(m);
+                            p.setSubAmount(String(unitFee * m));
+                          }}
+                          className={`py-2 px-1 rounded-xl border text-center transition-all cursor-pointer ${
+                            isSelected
+                              ? "bg-[#C7D300] text-[#0F1D27] border-[#C7D300] font-extrabold shadow-sm"
+                              : "bg-white/[0.04] text-gray-300 border-white/10 hover:bg-white/10 hover:text-white font-semibold"
+                          }`}
+                        >
+                          <div className="text-[11px] leading-tight">{m} mois</div>
+                          <div className={`text-[10px] tabular-nums mt-0.5 ${isSelected ? "text-[#0F1D27]/80" : "text-gray-400"}`}>
+                            ${unitFee * m}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="text-[11px] text-gray-400 font-semibold block mb-1.5 uppercase tracking-wider">Canal de paiement *</label>
@@ -131,17 +169,16 @@ export function FinanceModals(p: FinanceModalsProps) {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-gray-400 font-semibold block mb-1.5 uppercase tracking-wider">Montant fixe requis ($ USD) *</label>
+                    <label className="text-[11px] text-gray-400 font-semibold block mb-1.5 uppercase tracking-wider">Montant fixe du palier ($ USD) *</label>
                     <input
                       type="number"
                       step="0.01"
-                      min={Number(p.paymentTargetSupplier.depositAmount || (p.paymentTargetSupplier.referredByPartnerId ? 40 : 50))}
                       readOnly
                       required
                       value={p.subAmount}
                       className="w-full px-3 py-2.5 bg-white/[0.06] border border-[#C7D300]/35 rounded-lg text-[#C7D300] font-bold text-xs tabular-nums cursor-not-allowed focus:outline-none"
                     />
-                    <p className="text-[10px] text-gray-500 mt-1">Paiement complet obligatoire (acompte partiel bloqué).</p>
+                    <p className="text-[10px] text-gray-500 mt-1">Palier verrouillé ({p.subMonths * 30} jours · paiement partiel bloqué).</p>
                   </div>
                 </div>
                 <div>
@@ -156,7 +193,7 @@ export function FinanceModals(p: FinanceModalsProps) {
                 <div className="pt-2 flex justify-end gap-2.5">
                   <button type="button" onClick={() => p.setPaymentTargetSupplier(null)} className="px-4 py-2 text-xs text-gray-400 hover:text-white cursor-pointer">Annuler</button>
                   <button type="submit" disabled={p.isSubmittingSub} className="px-4 py-2 bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] text-xs font-bold rounded-lg transition-colors disabled:opacity-50 cursor-pointer">
-                    {p.isSubmittingSub ? "Validation atomique..." : `Confirmer $${p.subAmount || 0} (+30j)`}
+                    {p.isSubmittingSub ? "Validation atomique..." : `Confirmer $${p.subAmount || 0} (+${p.subMonths} mois)`}
                   </button>
                 </div>
               </form>

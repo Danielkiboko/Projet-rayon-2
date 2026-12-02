@@ -128,7 +128,8 @@ export default function AdminFinancePage() {
   const [isAdjustmentModalOpen, setIsAdjustmentModalOpen] = useState(false);
   const [paymentTargetSupplier, setPaymentTargetSupplier] = useState<UserSupplier | null>(null);
 
-  // Form : Encaissement Abonnement Sécurisé (anti-doublon + référence obligatoire)
+  // Form : Encaissement Abonnement Sécurisé (paliers 1/2/3/6/12 mois + anti-doublon + référence obligatoire)
+  const [subMonths, setSubMonths] = useState<number>(1);
   const [subAmount, setSubAmount] = useState("50");
   const [subChannel, setSubChannel] = useState<string>(PAYMENT_CHANNELS[0]);
   const [subRef, setSubRef] = useState("");
@@ -519,6 +520,7 @@ export default function AdminFinancePage() {
   const openPaymentModal = (supplier: UserSupplier) => {
     const expectedFee = Number(supplier.depositAmount || (supplier.referredByPartnerId ? 40 : 50));
     setPaymentTargetSupplier(supplier);
+    setSubMonths(1);
     setSubAmount(String(expectedFee));
     setSubChannel(PAYMENT_CHANNELS[0]);
     setSubRef("");
@@ -528,13 +530,14 @@ export default function AdminFinancePage() {
   const handleConfirmSubscriptionPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!paymentTargetSupplier) return;
-    const expectedFee = Number(
+    const unitFee = Number(
       paymentTargetSupplier.depositAmount || (paymentTargetSupplier.referredByPartnerId ? 40 : 50)
     );
+    const expectedTierTotal = unitFee * subMonths;
     const parsedAmt = parseFloat(subAmount);
-    if (!Number.isFinite(parsedAmt) || parsedAmt < expectedFee) {
+    if (!Number.isFinite(parsedAmt) || parsedAmt < expectedTierTotal) {
       toast.error(
-        `Paiement partiel interdit : le montant complet de ${expectedFee} $ USD est obligatoire pour activer l'abonnement.`
+        `Paiement partiel interdit : le palier ${subMonths} mois exige le montant complet de ${expectedTierTotal} $ USD.`
       );
       return;
     }
@@ -555,7 +558,8 @@ export default function AdminFinancePage() {
         body: JSON.stringify({
           action: "RECORD_SUBSCRIPTION_PAYMENT",
           supplierId: paymentTargetSupplier.id,
-          amountPaid: parsedAmt,
+          monthsCount: subMonths,
+          amountPaid: expectedTierTotal,
           paymentMethod: subChannel,
           referencePiece: subRef.trim(),
           note: subNote.trim(),
@@ -1660,6 +1664,8 @@ export default function AdminFinancePage() {
         targetSubInfo={targetSubInfo}
         subChannel={subChannel}
         setSubChannel={setSubChannel}
+        subMonths={subMonths}
+        setSubMonths={setSubMonths}
         subAmount={subAmount}
         setSubAmount={setSubAmount}
         subRef={subRef}

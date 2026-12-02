@@ -445,10 +445,24 @@ export async function POST(req: NextRequest) {
       const lockId = `sub_${cleanRef.toUpperCase().replace(/[^A-Z0-9_-]/g, "_")}`;
       const lockRef = adminDb.collection("subscription_payments").doc(lockId);
 
+      const ALLOWED_MONTH_TIERS = [1, 2, 3, 6, 12];
+      const rawMonths = body.monthsCount !== undefined ? Number(body.monthsCount) : 1;
+      if (!Number.isInteger(rawMonths) || !ALLOWED_MONTH_TIERS.includes(rawMonths)) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Palier d'abonnement invalide. Paliers autorisés : 1, 2, 3, 6 ou 12 mois.",
+          },
+          { status: 400 }
+        );
+      }
+      const monthsCount = rawMonths;
+      const daysToAdd = monthsCount * 30;
+
       const requestedAmount = Number(amountPaid ?? amount);
       if (
         (amountPaid !== undefined || amount !== undefined) &&
-        (!Number.isFinite(requestedAmount) || requestedAmount <= 0 || requestedAmount > 10000)
+        (!Number.isFinite(requestedAmount) || requestedAmount <= 0 || requestedAmount > 20000)
       ) {
         return NextResponse.json(
           { success: false, error: "Montant d'abonnement invalide." },
@@ -485,18 +499,16 @@ export async function POST(req: NextRequest) {
             : hasPartner
             ? 40
             : 50;
+        const expectedTierTotal = expectedMonthlyFee * monthsCount;
 
-        // Sécurité anti-paiement partiel : seul le paiement complet (>= tarif mensuel) est autorisé
-        if (Number.isFinite(requestedAmount) && requestedAmount > 0 && requestedAmount < expectedMonthlyFee) {
-          throw new Error(`PARTIAL_PAYMENT_FORBIDDEN:${expectedMonthlyFee}`);
+        // Sécurité anti-paiement partiel : le montant doit couvrir intégralement le palier choisi (1, 2, 3, 6 ou 12 mois)
+        if (Number.isFinite(requestedAmount) && requestedAmount > 0 && requestedAmount < expectedTierTotal) {
+          throw new Error(`PARTIAL_PAYMENT_FORBIDDEN:${expectedTierTotal}`);
         }
 
-        finalAmount =
-          Number.isFinite(requestedAmount) && requestedAmount >= expectedMonthlyFee
-            ? requestedAmount
-            : expectedMonthlyFee;
+        finalAmount = expectedTierTotal;
 
-        // Calculer la nouvelle échéance (+30 jours à partir de la date la plus lointaine)
+        // Calculer la nouvelle échéance (+30j * monthsCount à partir de la date la plus lointaine)
         let baseDate = new Date();
         if (sData.subscriptionEndDate) {
           const existingEnd = sData.subscriptionEndDate.toDate
@@ -507,7 +519,7 @@ export async function POST(req: NextRequest) {
           }
         }
         newEndDate = new Date(baseDate);
-        newEndDate.setDate(newEndDate.getDate() + 30);
+        newEndDate.setDate(newEndDate.getDate() + daysToAdd);
 
         const now = FieldValue.serverTimestamp();
         const noteSuffix = cleanNote ? ` · ${cleanNote}` : "";
@@ -559,7 +571,7 @@ export async function POST(req: NextRequest) {
           category: "Abonnement Mensuel Boutique",
           amount: finalAmount,
           currency: "USD",
-          description: `Abonnement mensuel (30j) — ${supplierName} (${cleanMethod})${noteSuffix}`,
+          description: `Abonnement ${monthsCount} mois (${daysToAdd}j) — ${supplierName} (${cleanMethod})${noteSuffix}`,
           referenceId: cleanRef,
           supplierId,
           supplierName,
@@ -644,8 +656,8 @@ export async function POST(req: NextRequest) {
         userId: supplierId,
         supplierId,
         type: "system",
-        title: "✅ Abonnement Mensuel Validé (+30 jours)",
-        message: `Votre règlement de $${finalAmount.toFixed(2)} USD (Réf: ${cleanRef}) est confirmé. Votre boutique est active jusqu'au ${newEndDate.toLocaleDateString("fr-FR")}.`,
+        title: `✅ Abonnement Validé (+${monthsCount} mois / ${daysToAdd}j)`,
+        message: `Votre règlement de $${finalAmount.toFixed(2)} USD pour ${monthsCount} mois (Réf: ${cleanRef}) est confirmé. Votre boutique est active jusqu'au ${newEndDate.toLocaleDateString("fr-FR")}.`,
         link: "/supplier/finance",
       });
 
@@ -653,9 +665,11 @@ export async function POST(req: NextRequest) {
         success: true,
         entryNumber,
         referencePiece: cleanRef,
+        monthsCount,
+        daysAdded: daysToAdd,
         newEndDate: newEndDate.toISOString(),
         commissionCredited,
-        message: `Abonnement de "${supplierName}" validé (+30j, $${finalAmount.toFixed(2)} USD · Réf ${cleanRef})${
+        message: `Abonnement de "${supplierName}" validé (+${monthsCount} mois / ${daysToAdd}j, $${finalAmount.toFixed(2)} USD · Réf ${cleanRef})${
           commissionCredited ? " et commission partenaire créditée !" : "."
         }`,
       });
