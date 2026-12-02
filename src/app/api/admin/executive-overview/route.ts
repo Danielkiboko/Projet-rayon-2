@@ -479,7 +479,22 @@ export async function POST(req: NextRequest) {
         const sData = userSnap.data() || {};
         supplierName = sData.companyName || sData.company || sData.displayName || sData.name || "Fournisseur";
         const hasPartner = Boolean(sData.referredByPartnerId || sData.referredBy || sData.partnerReferral);
-        finalAmount = Number.isFinite(requestedAmount) && requestedAmount > 0 ? requestedAmount : hasPartner ? 40 : 50;
+        const expectedMonthlyFee =
+          Number.isFinite(Number(sData.depositAmount)) && Number(sData.depositAmount) > 0
+            ? Number(sData.depositAmount)
+            : hasPartner
+            ? 40
+            : 50;
+
+        // Sécurité anti-paiement partiel : seul le paiement complet (>= tarif mensuel) est autorisé
+        if (Number.isFinite(requestedAmount) && requestedAmount > 0 && requestedAmount < expectedMonthlyFee) {
+          throw new Error(`PARTIAL_PAYMENT_FORBIDDEN:${expectedMonthlyFee}`);
+        }
+
+        finalAmount =
+          Number.isFinite(requestedAmount) && requestedAmount >= expectedMonthlyFee
+            ? requestedAmount
+            : expectedMonthlyFee;
 
         // Calculer la nouvelle échéance (+30 jours à partir de la date la plus lointaine)
         let baseDate = new Date();
@@ -650,6 +665,16 @@ export async function POST(req: NextRequest) {
   } catch (error: any) {
     if (error?.message === "SUPPLIER_NOT_FOUND") {
       return NextResponse.json({ success: false, error: "Fournisseur introuvable." }, { status: 404 });
+    }
+    if (error?.message?.startsWith("PARTIAL_PAYMENT_FORBIDDEN:")) {
+      const requiredFee = error.message.split(":")[1] || "50";
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Paiement partiel interdit : le montant complet de ${requiredFee} $ USD est obligatoire pour activer l'abonnement mensuel.`,
+        },
+        { status: 400 }
+      );
     }
     if (error?.message === "DUPLICATE_PAYMENT_REF") {
       return NextResponse.json(

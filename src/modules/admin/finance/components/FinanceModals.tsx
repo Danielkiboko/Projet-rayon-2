@@ -131,8 +131,17 @@ export function FinanceModals(p: FinanceModalsProps) {
                     </select>
                   </div>
                   <div>
-                    <label className="text-[11px] text-gray-400 font-semibold block mb-1.5 uppercase tracking-wider">Montant reçu ($ USD) *</label>
-                    <input type="number" step="0.01" min="1" required value={p.subAmount} onChange={(e) => p.setSubAmount(e.target.value)} className="w-full px-3 py-2.5 bg-white/[0.04] border border-white/10 rounded-lg text-white text-xs tabular-nums focus:outline-none focus:border-white/25" />
+                    <label className="text-[11px] text-gray-400 font-semibold block mb-1.5 uppercase tracking-wider">Montant fixe requis ($ USD) *</label>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min={Number(p.paymentTargetSupplier.depositAmount || (p.paymentTargetSupplier.referredByPartnerId ? 40 : 50))}
+                      readOnly
+                      required
+                      value={p.subAmount}
+                      className="w-full px-3 py-2.5 bg-white/[0.06] border border-[#C7D300]/35 rounded-lg text-[#C7D300] font-bold text-xs tabular-nums cursor-not-allowed focus:outline-none"
+                    />
+                    <p className="text-[10px] text-gray-500 mt-1">Paiement complet obligatoire (acompte partiel bloqué).</p>
                   </div>
                 </div>
                 <div>

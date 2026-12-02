@@ -517,8 +517,9 @@ export default function AdminFinancePage() {
   // ── Handlers sécurisés (100 % serveur) ──
 
   const openPaymentModal = (supplier: UserSupplier) => {
+    const expectedFee = Number(supplier.depositAmount || (supplier.referredByPartnerId ? 40 : 50));
     setPaymentTargetSupplier(supplier);
-    setSubAmount(String(supplier.depositAmount || 50));
+    setSubAmount(String(expectedFee));
     setSubChannel(PAYMENT_CHANNELS[0]);
     setSubRef("");
     setSubNote("");
@@ -527,9 +528,14 @@ export default function AdminFinancePage() {
   const handleConfirmSubscriptionPayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!paymentTargetSupplier) return;
+    const expectedFee = Number(
+      paymentTargetSupplier.depositAmount || (paymentTargetSupplier.referredByPartnerId ? 40 : 50)
+    );
     const parsedAmt = parseFloat(subAmount);
-    if (!Number.isFinite(parsedAmt) || parsedAmt <= 0) {
-      toast.error("Veuillez saisir un montant valide.");
+    if (!Number.isFinite(parsedAmt) || parsedAmt < expectedFee) {
+      toast.error(
+        `Paiement partiel interdit : le montant complet de ${expectedFee} $ USD est obligatoire pour activer l'abonnement.`
+      );
       return;
     }
     if (subRef.trim().length < 3) {
