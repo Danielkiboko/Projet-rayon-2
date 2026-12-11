@@ -368,34 +368,33 @@ export default function Home() {
           })}
 
           {/* Voile léger pour garder la photo claire & lumineuse tout en gardant le texte parfaitement lisible */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/78 via-[#0F1D27]/42 to-[#0F1D27]/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1D27]/45 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-[#0F1D27]/50" />
         </div>
 
         {/* Contenu d'accroche aligné à gauche */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-[11px] sm:text-xs font-semibold text-white/90 tracking-wide mb-2 drop-shadow-xs">
+            <p className="text-[11px] sm:text-xs font-semibold text-white/90 tracking-wide mb-2">
               Marketplace Officielle en RDC — Kinshasa, Lubumbashi, Goma, Bukavu
             </p>
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2.5">
               {t("home.heroTitle1")}{" "}
               <span className="text-[#C7D300]">{t("home.heroTitle2")}</span>
             </h1>
 
-            <p className="text-white/95 text-xs sm:text-sm md:text-base mb-4 max-w-xl leading-relaxed drop-shadow-xs">
+            <p className="text-white/95 text-xs sm:text-sm md:text-base mb-4 max-w-xl leading-relaxed">
               {t("home.heroSubtitle")}
             </p>
 
             {/* Pastille active + indicateurs de diaporama */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0F1D27]/75 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-semibold text-white shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#C7D300] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0F1D27]/80 border border-white/20 text-[11px] sm:text-xs font-semibold text-white">
+                <span className="w-2 h-2 rounded-full bg-[#C7D300]" />
                 <span>4 800+ produits &amp; biens vérifiés</span>
               </div>
 
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0F1D27]/60 backdrop-blur-md border border-white/15">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#0F1D27]/70 border border-white/15">
                 {heroSlides.map((slide, idx) => (
                   <button
                     key={slide.src}
@@ -417,8 +416,8 @@ export default function Home() {
           CARTE DE RECHERCHE FLOTTANTE CHEVAUCHANT L'ACCROCHE
       ═══════════════════════════════════════════════════════ */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 -mt-12 sm:-mt-16 relative z-20">
-        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-[#0F1D27]/10 border border-slate-200/80 p-4 sm:p-6">
-          {/* Onglets Rayons façon pilules */}
+        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-6">
+          {/* Onglets Rayons */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-3 mb-3.5 border-b border-slate-100 scrollbar-none">
             {[
               { id: "all", label: "Tous les Rayons", href: "#rayons", color: "#0F1D27" },
@@ -432,7 +431,7 @@ export default function Home() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedQuickRayon("all")}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0F1D27] text-[#C7D300] shadow-xs whitespace-nowrap cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#0F1D27] text-[#C7D300] whitespace-nowrap cursor-pointer"
                 >
                   {tab.label}
                 </button>
@@ -440,7 +439,7 @@ export default function Home() {
                 <Link
                   key={tab.id}
                   href={tab.href}
-                  className="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-[#0F1D27] bg-slate-100/80 hover:bg-slate-200/70 transition-all whitespace-nowrap flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0F1D27] bg-slate-100/80 hover:bg-slate-200/70 transition-colors whitespace-nowrap flex items-center gap-1.5"
                 >
                   <span className="w-2 h-2 rounded-full" style={{ backgroundColor: tab.color }} />
                   <span>{tab.label}</span>
@@ -470,7 +469,7 @@ export default function Home() {
               <Link
                 key={chip.label}
                 href={chip.href}
-                className="px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-600 hover:text-[#0F1D27] bg-slate-50 hover:bg-[#C7D300]/25 border border-slate-200/80 hover:border-[#C7D300] transition-all"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:text-[#0F1D27] bg-slate-50 hover:bg-[#C7D300]/25 border border-slate-200 hover:border-[#C7D300] transition-colors"
               >
                 {chip.label}
               </Link>
@@ -481,7 +480,7 @@ export default function Home() {
         {/* Barre de statistiques claire & compacte */}
         <section
           ref={statsRef}
-          className="mt-4 sm:mt-5 rounded-2xl bg-white border border-slate-200/80 px-4 py-3.5 sm:py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center shadow-xs"
+          className="mt-4 sm:mt-5 rounded-xl bg-white border border-slate-200 px-4 py-3.5 sm:py-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
         >
           {stats.map((stat, i) => (
             <div key={i} className="rayons-kpi-hover flex flex-col items-center rounded-xl py-1.5 px-2 border border-transparent hover:bg-slate-50/80">
@@ -499,15 +498,9 @@ export default function Home() {
           MAIN CONTENT — BENTO SHOWCASE & PRODUCT GRIDS
       ═══════════════════════════════════════════════════════ */}
       <main className="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-24 sm:pb-16 space-y-12 sm:space-y-16">
-        {/* Soft atmospheric gradient behind the Bento Showcase */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(900px,100%)] h-[300px] bg-gradient-to-b from-[#0F1D27]/4 via-transparent to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-
         {/* ── SECTION : LES 4 RAYONS EN BENTO GRID ── */}
         <section id="rayons" className="scroll-mt-24">
           <div className="text-center mb-5 sm:mb-8">
-            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#00B5A5] bg-[#00B5A5]/10 border border-[#00B5A5]/30 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full mb-2">
-              Quatre univers d&apos;excellence
-            </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#0F1D27] tracking-tight">
               {t("home.rayonsTitle")}
             </h2>
@@ -521,24 +514,18 @@ export default function Home() {
               <Link
                 key={r.id}
                 href={r.href}
-                className="group relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group relative bg-white rounded-xl p-3.5 sm:p-6 border border-slate-200 hover:border-[#0F1D27]/35 transition-colors duration-200 flex flex-col justify-between overflow-hidden"
               >
-                {/* Glow ring on hover */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{ background: `radial-gradient(circle at top right, ${r.glowColor}, transparent 65%)` }}
-                />
-
                 <div className="relative z-10">
                   <div className="flex items-center justify-between mb-3 sm:mb-5">
                     <div
-                      className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-xs"
+                      className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center"
                       style={{ backgroundColor: `${r.color}18`, color: r.color }}
                     >
                       <r.icon className="w-4 h-4 sm:w-6 sm:h-6" />
                     </div>
                     <span
-                      className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg border"
+                      className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg border"
                       style={{ color: r.color, backgroundColor: `${r.color}10`, borderColor: `${r.color}30` }}
                     >
                       {t(`rayon.${r.id}.badge`, r.badge)}
@@ -549,7 +536,7 @@ export default function Home() {
                     <span>{t(`rayon.${r.id}.title`, r.title)}</span>
                     <ChevronRight
                       size={16}
-                      className="text-gray-400 group-hover:translate-x-1 transition-transform hidden sm:block"
+                      className="text-gray-400 group-hover:translate-x-0.5 transition-transform hidden sm:block"
                       style={{ color: r.color }}
                     />
                   </h3>
@@ -558,7 +545,7 @@ export default function Home() {
 
                 <div className="relative z-10 pt-3 sm:pt-5 mt-2.5 sm:mt-4 border-t border-gray-100 flex items-center justify-between text-[11px] sm:text-xs font-bold" style={{ color: r.color }}>
                   <span>{t("home.discoverRayon")}</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             ))}
@@ -566,14 +553,8 @@ export default function Home() {
         </section>
 
         {/* ── SECTION : TRADE ASSURANCE & SÉQUESTRE ── */}
-        <section className="rounded-2xl sm:rounded-3xl bg-[#0F1D27] px-5 sm:px-10 py-8 sm:py-11 relative overflow-hidden text-white shadow-xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#C7D30015,transparent_55%)] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,#00B5A510,transparent_55%)] pointer-events-none" />
-
+        <section className="rounded-xl bg-[#0F1D27] px-5 sm:px-10 py-8 sm:py-11 relative overflow-hidden text-white border border-white/10">
           <div className="relative z-10 text-center mb-7 sm:mb-9">
-            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3 py-0.5 sm:py-1 rounded-full mb-2">
-              {t("home.badge")}
-            </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white">
               {t("home.whyTitle")}
             </h2>
@@ -586,11 +567,11 @@ export default function Home() {
             {whyFeatures.map((f, i) => (
               <div
                 key={i}
-                className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 hover:bg-white/10 hover:border-[#C7D300]/40 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-[#142430] border border-white/10 rounded-xl p-4 sm:p-5 hover:border-[#C7D300]/40 transition-colors duration-200 flex flex-col justify-between group"
               >
                 <div>
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform shadow-md"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center mb-3"
                     style={{ backgroundColor: `${f.color}20`, color: f.color }}
                   >
                     <f.icon size={20} />
@@ -634,25 +615,19 @@ export default function Home() {
             return (
               <section key={categoryFilter} className="mt-4">
                 <div className="flex flex-col mb-5 px-1 gap-1">
-                  <div>
-                    <span
-                      className="text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border inline-block"
-                      style={{
-                        color: accentColor,
-                        backgroundColor: `${accentColor}12`,
-                        borderColor: `${accentColor}30`,
-                      }}
-                    >
-                      {subtitle}
-                    </span>
-                  </div>
+                  <span
+                    className="text-[11px] font-bold uppercase tracking-wider"
+                    style={{ color: accentColor }}
+                  >
+                    {subtitle}
+                  </span>
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <h2 className="text-lg sm:text-2xl font-extrabold text-[#0F1D27] tracking-tight">
                       {title}
                     </h2>
                     <Link
                       href={link}
-                      className="text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-all hover:translate-x-1"
+                      className="text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors hover:underline"
                       style={{ color: accentColor }}
                     >
                       <span>Consulter tout le rayon</span>
@@ -664,11 +639,11 @@ export default function Home() {
                 {loading ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3">
                     {[1, 2, 3, 4, 5, 6].map((i) => (
-                      <div key={i} className="animate-pulse bg-white rounded-xl sm:rounded-2xl h-48 border border-gray-100 p-2.5" />
+                      <div key={i} className="bg-white rounded-xl h-48 border border-gray-200 p-2.5" />
                     ))}
                   </div>
                 ) : items.length === 0 ? (
-                  <div className="text-center py-10 bg-white rounded-2xl border border-dashed border-gray-200">
+                  <div className="text-center py-10 bg-white rounded-xl border border-dashed border-gray-200">
                     <p className="text-gray-400 text-xs font-medium">Bientôt de nouvelles offres dans ce rayon.</p>
                   </div>
                 ) : (
@@ -719,11 +694,10 @@ export default function Home() {
                       return (
                         <div
                           key={item.id}
-                          className="group bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-[0_18px_36px_-10px_rgba(15,29,39,0.2)] hover:-translate-y-1.5 hover:scale-[1.02] hover:border-[#4C6EF5]/50 transition-all duration-300 border border-gray-100 flex flex-col justify-between h-full will-change-transform"
+                          className="group bg-white rounded-xl overflow-hidden hover:border-[#4C6EF5] transition-colors duration-200 border border-gray-200 flex flex-col justify-between h-full"
                         >
                           <div
-                            className="relative h-24 sm:h-28 w-full max-h-28 overflow-hidden bg-slate-100 flex items-center justify-center shrink-0"
-                            style={{ height: "104px", maxHeight: "112px" }}
+                            className="relative h-40 sm:h-44 w-full overflow-hidden bg-slate-100 shrink-0"
                           >
                             <Link href={detailHref} className="block w-full h-full relative">
                               <OptimizedImage
@@ -735,12 +709,12 @@ export default function Home() {
                               />
                             </Link>
                             <div className="absolute top-2 left-2 pointer-events-none flex items-center gap-1 flex-wrap max-w-[75%]">
-                              <span className="flex items-center gap-1 bg-white/95 backdrop-blur-md px-1.5 sm:px-2 py-0.5 rounded border border-gray-200/80 shadow-xs text-[8px] sm:text-[9px] font-bold text-[#4C6EF5] uppercase tracking-wider">
+                              <span className="flex items-center gap-1 bg-white/95 px-1.5 sm:px-2 py-0.5 rounded-lg border border-gray-200 text-[8px] sm:text-[9px] font-bold text-[#4C6EF5] uppercase tracking-wider">
                                 {itemCategory}
                               </span>
                               {isNewProperty(item.createdAt, 15) && (
-                                <span className="px-1.5 py-0.5 rounded bg-[#C7D300] text-[#0F1D27] text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs flex items-center gap-0.5">
-                                  <span className="w-1 h-1 rounded-full bg-[#0F1D27] animate-pulse" />
+                                <span className="px-1.5 py-0.5 rounded-lg bg-[#C7D300] text-[#0F1D27] text-[8px] sm:text-[9px] font-black uppercase tracking-wider flex items-center gap-0.5">
+                                  <span className="w-1 h-1 rounded-full bg-[#0F1D27]" />
                                   NEW
                                 </span>
                               )}
@@ -756,7 +730,7 @@ export default function Home() {
                                   image: item.images?.[0] || item.imageUrl || "",
                                 })
                               }
-                              className="absolute top-2 right-2 w-7 h-7 bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] rounded-full flex items-center justify-center shadow-sm hover:shadow-md hover:shadow-[#C7D300]/30 hover:scale-115 hover:-translate-y-0.5 hover:rotate-6 transition-all duration-200 active:scale-90 cursor-pointer"
+                              className="absolute top-2 right-2 w-7 h-7 bg-white/95 hover:bg-[#0F1D27] text-gray-700 hover:text-[#C7D300] border border-gray-200 rounded-full flex items-center justify-center transition-colors duration-200 cursor-pointer"
                               title="Discuter / Négocier le devis"
                             >
                               <MessageCircle size={13} />
@@ -792,7 +766,7 @@ export default function Home() {
                             <div className="mt-auto flex items-center gap-1 sm:gap-1.5 pt-1.5 border-t border-gray-50">
                               <Link
                                 href={detailHref}
-                                className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-all flex items-center justify-center gap-1 active:scale-95 cursor-pointer shadow-2xs"
+                                className="flex-1 min-w-0 py-1.5 sm:py-2 bg-[#0F1D27] hover:bg-[#1a2e3b] text-[#C7D300] text-[10px] sm:text-[11px] font-bold rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer"
                               >
                                 <span className="truncate">Voir le bien</span>
                               </Link>
@@ -807,10 +781,10 @@ export default function Home() {
                                     image: item.images?.[0] || item.imageUrl || "",
                                   })
                                 }
-                                className="group/chat w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 flex items-center justify-center transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-500/30 active:scale-95 cursor-pointer shrink-0"
+                                className="group/chat w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 flex items-center justify-center transition-colors duration-200 cursor-pointer shrink-0"
                                 title="Discuter / Négocier le devis"
                               >
-                                <MessageCircle size={12} className="text-emerald-600 group-hover/chat:text-white group-hover/chat:scale-110 group-hover/chat:-rotate-6 transition-transform duration-200" />
+                                <MessageCircle size={12} className="text-emerald-600 group-hover/chat:text-white transition-colors" />
                               </button>
                             </div>
                           </div>
@@ -848,10 +822,10 @@ export default function Home() {
             {testimonials.map((t, i) => (
               <div
                 key={i}
-                className={`bg-white rounded-3xl p-6 border transition-all duration-300 shadow-sm hover:-translate-y-1.5 hover:shadow-xl hover:border-[#C7D300]/60 ${
+                className={`bg-white rounded-xl p-6 border transition-colors duration-200 hover:border-[#C7D300] ${
                   i === activeTestimonial
-                    ? "border-[#C7D300] ring-2 ring-[#C7D300]/20 shadow-xl"
-                    : "border-slate-200/80"
+                    ? "border-[#C7D300]"
+                    : "border-slate-200"
                 }`}
               >
                 <div className="flex gap-1 mb-4">
@@ -866,7 +840,7 @@ export default function Home() {
 
                 <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-[#0F1D27] text-xs font-black shadow-xs"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[#0F1D27] text-xs font-black"
                     style={{ backgroundColor: `${t.rayonColor}20`, color: t.rayonColor }}
                   >
                     {t.avatar}
@@ -876,7 +850,7 @@ export default function Home() {
                     <p className="text-[11px] text-gray-400">{t.role}</p>
                   </div>
                   <span
-                    className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full"
+                    className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-lg"
                     style={{ backgroundColor: `${t.rayonColor}15`, color: t.rayonColor }}
                   >
                     {t.rayon}
@@ -888,13 +862,8 @@ export default function Home() {
         </section>
 
         {/* ── SECTION : CTA FOURNISSEUR PREMIUM ── */}
-        <section className="rounded-2xl sm:rounded-3xl overflow-hidden relative bg-gradient-to-br from-[#0F1D27] to-[#152a38] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-white shadow-xl border border-white/10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,#C7D30015,transparent_60%)] pointer-events-none" />
-
+        <section className="rounded-xl overflow-hidden relative bg-[#0F1D27] p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-white border border-white/10">
           <div className="relative z-10 flex-1 text-center md:text-left">
-            <span className="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#C7D300] bg-[#C7D300]/10 border border-[#C7D300]/30 px-3 py-0.5 rounded-full mb-2.5">
-              Fournisseurs & Professionnels
-            </span>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold mb-2 leading-tight tracking-tight">
               Rejoignez les <span className="text-[#C7D300]">240+ vendeurs</span> certifiés sur Rayons.
             </h2>
@@ -906,7 +875,7 @@ export default function Home() {
           <div className="relative z-10 flex flex-col sm:flex-row gap-2.5 shrink-0 w-full sm:w-auto">
             <Link
               href="/supplier/register"
-              className="inline-flex items-center justify-center gap-2 bg-[#C7D300] text-[#0F1D27] font-bold px-5 py-3 rounded-xl hover:bg-[#b5c000] active:scale-95 transition-all shadow-lg shadow-[#C7D300]/20 text-xs sm:text-sm whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 bg-[#C7D300] text-[#0F1D27] font-bold px-5 py-3 rounded-lg hover:bg-[#b5c000] transition-colors text-xs sm:text-sm whitespace-nowrap"
             >
               <span>Créer mon espace vendeur</span>
               <ArrowRight size={15} />

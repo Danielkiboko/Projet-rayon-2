@@ -62,18 +62,18 @@ export default function AnnouncementReaderModal({
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="bg-[#0D151D] border border-white/10 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden my-6"
+          className="bg-[#0D151D] border border-white/10 rounded-xl w-full max-w-2xl overflow-hidden my-6"
         >
           {/* Header Officiel Rayons.net */}
-          <div className="relative p-6 border-b border-white/10 bg-gradient-to-r from-[#0F1D27] via-[#152a38] to-[#0F1D27]">
+          <div className="relative p-6 border-b border-white/10 bg-[#142430]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300] shrink-0">
+                <div className="w-11 h-11 rounded-lg bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300] shrink-0">
                   <Megaphone size={22} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#C7D300]/20 text-[#C7D300] border border-[#C7D300]/30">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-[#C7D300]/20 text-[#C7D300] border border-[#C7D300]/30">
                       Message Officiel
                     </span>
                     <span className="text-[11px] text-gray-400">Direction Rayons.net</span>
@@ -95,7 +95,7 @@ export default function AnnouncementReaderModal({
           {/* Corps du communiqué */}
           <div className="p-6 space-y-4 max-h-[70vh] overflow-y-auto">
             {/* Boîte Objet & Métadonnées */}
-            <div className="bg-black/40 border border-white/10 rounded-2xl p-4 space-y-2">
+            <div className="bg-black/40 border border-white/10 rounded-xl p-4 space-y-2">
               <div className="flex items-center justify-between text-xs text-gray-400 flex-wrap gap-2">
                 <div className="flex items-center gap-1.5">
                   <Calendar size={13} className="text-[#C7D300]" />
@@ -112,7 +112,7 @@ export default function AnnouncementReaderModal({
             </div>
 
             {/* Contenu du message */}
-            <div className="p-4 bg-white/5 border border-white/5 rounded-2xl text-sm text-gray-200 leading-relaxed whitespace-pre-line space-y-3">
+            <div className="p-4 bg-white/5 border border-white/5 rounded-xl text-sm text-gray-200 leading-relaxed whitespace-pre-line space-y-3">
               {announcement.message}
             </div>
 
@@ -129,7 +129,7 @@ export default function AnnouncementReaderModal({
           <div className="p-5 border-t border-white/10 bg-[#0F1D27]/80 flex items-center justify-end gap-3">
             <button
               onClick={handleAcknowledge}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#C7D300] to-[#b5c000] text-[#0F1D27] font-bold text-sm shadow-lg shadow-[#C7D300]/20 hover:brightness-110 active:scale-95 transition-all cursor-pointer"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-bold text-sm transition-colors cursor-pointer"
             >
               <CheckCircle2 size={16} />
               <span>J'ai pris connaissance</span>

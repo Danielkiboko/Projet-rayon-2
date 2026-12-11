@@ -25,6 +25,7 @@ import {
   Eye,
   ShoppingBag,
   Star,
+  Handshake,
 } from "lucide-react";
 import { db, auth } from "@/lib/firebase";
 import { collection, query, limit, onSnapshot, addDoc, serverTimestamp } from "firebase/firestore";
@@ -627,7 +628,7 @@ export default function ClientsPage() {
                     <tr key={client.id} className="hover:bg-white/[0.02] transition-colors">
                       <td className="px-4 py-3.5">
                         <div className="flex items-center space-x-3">
-                          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600/30 to-indigo-600/30 border border-blue-500/30 flex items-center justify-center text-blue-200 font-bold text-xs shrink-0 shadow-sm">
+                          <div className="w-9 h-9 rounded-lg bg-[#142430] border border-blue-500/30 flex items-center justify-center text-blue-200 font-bold text-xs shrink-0">
                             {initial}
                           </div>
                           <div>
@@ -688,8 +689,8 @@ export default function ClientsPage() {
                       </td>
                       <td className="px-4 py-3.5">
                         {client.isOnline ? (
-                          <span className="inline-flex items-center space-x-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full text-[11px] font-semibold">
-                            <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                          <span className="inline-flex items-center space-x-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-lg text-[11px] font-semibold">
+                            <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                             <span>En Ligne</span>
                           </span>
                         ) : (
@@ -750,10 +751,10 @@ export default function ClientsPage() {
               const initial = (client.name || "C").charAt(0).toUpperCase();
               const isNew = isRecentClient(client.createdAt);
               return (
-                <div key={client.id} className="bg-black/30 border border-white/[0.08] rounded-2xl p-4 space-y-3">
+                <div key={client.id} className="bg-black/30 border border-white/[0.08] rounded-xl p-4 space-y-3">
                   {/* Top row: avatar + name + status */}
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600/30 to-indigo-600/30 border border-blue-500/30 flex items-center justify-center text-blue-200 font-bold text-sm shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-[#142430] border border-blue-500/30 flex items-center justify-center text-blue-200 font-bold text-sm shrink-0">
                       {initial}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -764,8 +765,8 @@ export default function ClientsPage() {
                       <div className="text-[11px] text-gray-500 font-mono">ID: {client.id.substring(0, 8)}...</div>
                     </div>
                     {client.isOnline ? (
-                      <span className="inline-flex items-center gap-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-full text-[10px] font-semibold shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-lg text-[10px] font-semibold shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         En ligne
                       </span>
                     ) : (
@@ -816,7 +817,7 @@ export default function ClientsPage() {
                         <span>{formatDate(client.createdAt)}</span>
                       </div>
                       <button
-                        onClick={() => { const d = `Client : ${client.name}\nTél : ${client.phone || "—"}\nEmail : ${client.email || "—"}\nInscrit le : ${formatDate(client.createdAt)}`; navigator.clipboard.writeText(d); toast.success("📋 Fiche copiée !"); }}
+                        onClick={() => { const d = `Client : ${client.name}\nTél : ${client.phone || "—"}\nEmail : ${client.email || "—"}\nInscrit le : ${formatDate(client.createdAt)}`; navigator.clipboard.writeText(d); toast.success("Fiche copiée !"); }}
                         className="text-gray-400 hover:text-white underline text-[11px] cursor-pointer"
                       >
                         Copier fiche
@@ -1089,7 +1090,7 @@ export default function ClientsPage() {
             {targetRole === "PARTNER" && (
               <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/25 space-y-1 text-xs">
                 <span className="font-bold text-purple-300 flex items-center gap-1.5">
-                  <span>🤝</span>
+                  <Handshake size={14} />
                   <span>Partenaire Apporteur d&apos;Affaires</span>
                 </span>
                 <p className="text-gray-300 text-[11px] leading-relaxed">

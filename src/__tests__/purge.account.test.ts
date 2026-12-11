@@ -69,4 +69,15 @@ describe("purgeUserAccountCompletely", () => {
     expect(deleteUserMock).toHaveBeenCalledWith("orphan_auth_uid_2");
     expect(batchCommitMock).toHaveBeenCalled();
   });
+
+  it("queries both lowercase and original-case email variants to purge leftover documents", async () => {
+    getUserByEmailMock.mockClear();
+    const result = await purgeUserAccountCompletely("doc_uid_2", {
+      email: "Agent.Admin@Rayons.net",
+    });
+
+    expect(result.authDeleted).toBe(true);
+    expect(getUserByEmailMock).toHaveBeenCalledWith("agent.admin@rayons.net");
+    expect(getUserByEmailMock).toHaveBeenCalledWith("Agent.Admin@Rayons.net");
+  });
 });

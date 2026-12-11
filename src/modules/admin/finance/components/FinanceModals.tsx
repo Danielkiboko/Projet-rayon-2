@@ -99,7 +99,7 @@ export function FinanceModals(p: FinanceModalsProps) {
               initial={{ opacity: 0, scale: 0.97, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97 }}
-              className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
                 <div>
@@ -205,7 +205,7 @@ export function FinanceModals(p: FinanceModalsProps) {
       <AnimatePresence>
         {p.isTxModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
                 <div>
                   <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -246,7 +246,7 @@ export function FinanceModals(p: FinanceModalsProps) {
       <AnimatePresence>
         {p.isAdjustmentModalOpen && p.isSuperAdmin && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
                 <div>
                   <h2 className="text-sm font-bold text-white flex items-center gap-2">
@@ -293,7 +293,7 @@ export function FinanceModals(p: FinanceModalsProps) {
       <AnimatePresence>
         {p.isCommissionModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
                 <h2 className="text-sm font-bold text-white flex items-center gap-2">
                   <Award className="text-[#C7D300]" size={16} />
@@ -330,7 +330,7 @@ export function FinanceModals(p: FinanceModalsProps) {
       <AnimatePresence>
         {p.isProposalModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08]">
                 <h2 className="text-sm font-bold text-white">{p.isSuperAdmin ? "Modifier les Paramètres Financiers" : "Proposer une Modification Financière"}</h2>
                 <button onClick={() => p.setIsProposalModalOpen(false)} className="text-gray-400 hover:text-white cursor-pointer"><X size={18} /></button>
@@ -371,7 +371,7 @@ export function FinanceModals(p: FinanceModalsProps) {
       <AnimatePresence>
         {p.isRejectModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl p-6 space-y-4">
+            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} className="w-full max-w-md bg-[#0F1D27] border border-white/15 rounded-xl p-6 space-y-4">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
                 <AlertTriangle size={16} className="text-rose-400" />
                 <span>Rejeter la proposition</span>

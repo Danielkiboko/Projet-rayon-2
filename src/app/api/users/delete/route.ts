@@ -70,6 +70,9 @@ export async function POST(req: Request) {
 
     // Règle stricte : seuls l'Admin Principal (Super Admin) ou un membre Team ayant explicitement le statut d'Admin (SUB_ADMIN / ADMIN) peuvent supprimer un fournisseur.
     const STRICT_ADMIN_STATUS_ROLES = ['SUB_ADMIN', 'SUBADMIN', 'SOUS_ADMIN', 'SOUS_ADMIN_GENERAL', 'ADMIN'];
+    const callerPermissions: string[] = Array.isArray(callerData?.staffProfile?.permissions)
+      ? callerData.staffProfile.permissions
+      : [];
     const isSuperAdminCaller =
       isSuperAdminEmail ||
       rawRole === 'SUPER_ADMIN' ||
@@ -79,7 +82,12 @@ export async function POST(req: Request) {
       STRICT_ADMIN_STATUS_ROLES.includes(rawRole) ||
       callerPositions.some((p) => STRICT_ADMIN_STATUS_ROLES.includes(p)) ||
       callerData?.isAdmin === true;
-    const isAuthorizedAdmin = isSuperAdminCaller || isSubAdminCaller;
+    const isGestionnaireCaller =
+      rawRole === 'GESTIONNAIRE_ADMIN' ||
+      callerPositions.includes('GESTIONNAIRE_ADMIN') ||
+      callerPermissions.includes('clients.manage') ||
+      callerPermissions.includes('suppliers.manage');
+    const isAuthorizedAdmin = isSuperAdminCaller || isSubAdminCaller || isGestionnaireCaller;
     const isSupplierCaller = [
       'SUPPLIER', 'SUPPLIER_IMMO', 'SUPPLIER_MODE', 'SUPPLIER_CONNECT', 'SUPPLIER_SAVEURS', 'SUB_SUPPLIER', 'FOURNISSEUR'
     ].includes(rawRole) || callerData?.isSupplier === true;
@@ -95,8 +103,8 @@ export async function POST(req: Request) {
         }, { status: 403 });
       }
 
-      // Sub-Admins cannot delete other internal staff members
-      if (isSubAdminCaller && !isSuperAdminCaller) {
+      // Non-SuperAdmin staff (Sub-Admins, Gestionnaires) cannot delete other internal staff members
+      if ((isSubAdminCaller || isGestionnaireCaller) && !isSuperAdminCaller) {
         const staffRoles = [
           'SUB_ADMIN', 'SUBADMIN', 'ADMIN', 'ADMIN_FINANCE', 'ADMIN_DB', 'ADMIN_TECH', 'ADMIN_OPS',
           'GESTIONNAIRE_ADMIN', 'RESPONSABLE_LOGISTIQUE', 'RESPONSABLE_FINANCIER', 'RESPONSABLE_CATALOGUE', 'SUPPORT_CLIENT', 'STAFF'
@@ -113,8 +121,8 @@ export async function POST(req: Request) {
       // Si ce n'est pas un admin, vérifier si le demandeur est le parentSupplier du compte à supprimer
       if (isSupplierCaller) {
         const targetData = targetDocSnap?.data();
-        if (!targetData || (targetData.parentSupplierId !== callerUid && targetData.createdBy !== callerUid)) {
-          return NextResponse.json({ error: 'Forbidden: You can only delete your own sub-agents' }, { status: 403 });
+        if (!targetData || (targetData.parentSupplierId !== callerUid && targetData.supplierId !== callerUid && targetData.createdBy !== callerUid)) {
+          return NextResponse.json({ error: 'Forbidden: You can only delete your own sub-agents or drivers' }, { status: 403 });
         }
       } else {
         return NextResponse.json(
@@ -125,7 +133,7 @@ export async function POST(req: Request) {
     }
 
     // Suppression hermétique et définitive (Auth par UID + par Email + tokens + users/suppliers/drivers/referrals + produits/biens/abonnements/push/sous-agents)
-    const targetEmailToPurge = (targetDocSnap?.data()?.email || bodyEmail || '').toString().trim().toLowerCase() || null;
+    const targetEmailToPurge = (targetDocSnap?.data()?.email || bodyEmail || '').toString().trim() || null;
     let purgeResult;
     try {
       purgeResult = await purgeUserAccountCompletely(uid, { collectionName, email: targetEmailToPurge });

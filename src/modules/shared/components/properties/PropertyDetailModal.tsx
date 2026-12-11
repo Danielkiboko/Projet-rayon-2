@@ -5,7 +5,7 @@ import {
   X, MapPin, Maximize, BedDouble, Bath, Hotel,
   CalendarCheck, MessageSquare, Zap, Wifi, Waves,
   Shield, Sparkles, ChevronLeft, ChevronRight, CheckCircle2,
-  Star
+  Star, Home, Snowflake
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ReviewsSection from "@/modules/shared/components/reviews/ReviewsSection";
@@ -62,18 +62,18 @@ export default function PropertyDetailModal({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="w-full max-w-4xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden my-2 sm:my-8 max-h-[92dvh] flex flex-col text-gray-900 border border-gray-100"
+          className="w-full max-w-4xl bg-white rounded-xl overflow-hidden my-2 sm:my-8 max-h-[92dvh] flex flex-col text-gray-900 border border-gray-200"
         >
           {/* Top Bar with Title & Close */}
           <div className="flex items-center justify-between p-3.5 sm:p-5 border-b border-gray-100 bg-gray-50/80 sticky top-0 z-20 gap-2">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-              <span className={`px-3 py-1 text-xs font-bold uppercase rounded-full tracking-wider ${isHotel
+              <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase rounded-lg tracking-wider ${isHotel
                   ? "bg-amber-100 text-amber-900 border border-amber-300"
                   : isSale
                     ? "bg-emerald-100 text-emerald-900 border border-emerald-300"
                     : "bg-blue-100 text-blue-900 border border-blue-300"
                 }`}>
-                {isHotel ? "🏨 Établissement Hôtelier" : isSale ? "🏠 Habitation À Vendre" : "🏠 Habitation À Louer"}
+                {isHotel ? <><Hotel size={13} /><span>Établissement Hôtelier</span></> : isSale ? <><Home size={13} /><span>Habitation À Vendre</span></> : <><Home size={13} /><span>Habitation À Louer</span></>}
               </span>
               {property.status === "Disponible" && (
                 <span className="px-2.5 py-0.5 bg-green-50 text-green-700 text-xs font-semibold rounded-full flex items-center gap-1 border border-green-200">
@@ -96,7 +96,7 @@ export default function PropertyDetailModal({
             {/* Photo Gallery & Carousel */}
             <div className="space-y-3">
               <div
-                className="relative h-52 sm:h-64 max-h-64 rounded-2xl overflow-hidden bg-gray-900 shadow-inner group"
+                className="relative h-52 sm:h-64 max-h-64 rounded-xl overflow-hidden bg-gray-900 group"
                 style={{ height: "220px", maxHeight: "256px" }}
               >
                 <img
@@ -127,7 +127,7 @@ export default function PropertyDetailModal({
                 )}
 
                 {/* Price Badge Overlay */}
-                <div className="absolute bottom-4 left-4 p-3 bg-black/80 backdrop-blur-md rounded-2xl text-white shadow-xl">
+                <div className="absolute bottom-4 left-4 p-3 bg-black/80 backdrop-blur-md rounded-xl text-white">
                   <div className="text-2xl sm:text-3xl font-extrabold text-amber-400 flex items-baseline gap-1">
                     {formatPrice(property.price)}
                     {isHotel ? (
@@ -171,7 +171,7 @@ export default function PropertyDetailModal({
               </div>
 
               {/* Rating pill */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200/80 rounded-2xl shrink-0 self-start">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 border border-amber-200/80 rounded-lg shrink-0 self-start">
                 <Star size={16} className="text-amber-500 fill-amber-400" />
                 <span className="text-sm font-extrabold text-amber-900">
                   {property.averageRating ? property.averageRating.toFixed(1) : "5.0"}
@@ -269,13 +269,13 @@ export default function PropertyDetailModal({
                   <span>Sécurité & Gardiennage 24/7</span>
                 </span>
                 {property.hotelDetails?.amenities?.includes("pool") && (
-                  <span className="px-3 py-1.5 bg-teal-50 text-teal-900 border border-teal-200/80 rounded-xl text-xs font-semibold flex items-center gap-1.5">
-                    🏊 <span>Piscine</span>
+                  <span className="px-3 py-1.5 bg-teal-50 text-teal-900 border border-teal-200/80 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                    <Waves size={14} className="text-teal-600" /> <span>Piscine</span>
                   </span>
                 )}
                 {property.hotelDetails?.amenities?.includes("ac") && (
-                  <span className="px-3 py-1.5 bg-sky-50 text-sky-900 border border-sky-200/80 rounded-xl text-xs font-semibold flex items-center gap-1.5">
-                    ❄️ <span>Climatisation</span>
+                  <span className="px-3 py-1.5 bg-sky-50 text-sky-900 border border-sky-200/80 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                    <Snowflake size={14} className="text-sky-600" /> <span>Climatisation</span>
                   </span>
                 )}
               </div>
@@ -284,7 +284,7 @@ export default function PropertyDetailModal({
             {/* Description */}
             <div className="space-y-2">
               <h3 className="text-base font-bold text-gray-900">Description Complète</h3>
-              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line bg-gray-50 p-4 rounded-2xl border border-gray-100">
+              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line bg-gray-50 p-4 rounded-xl border border-gray-100">
                 {description}
               </p>
             </div>
@@ -310,8 +310,8 @@ export default function PropertyDetailModal({
                 onClose();
                 onBook(property);
               }}
-              className={`flex-1 py-3 sm:py-3.5 px-3 text-white font-bold text-xs sm:text-sm rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg ${isHotel
-                  ? "bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600"
+              className={`flex-1 py-3 sm:py-3.5 px-3 text-white font-bold text-xs sm:text-sm rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer ${isHotel
+                  ? "bg-amber-600 hover:bg-amber-700"
                   : "bg-gray-900 hover:bg-black"
                 }`}
             >
@@ -324,7 +324,7 @@ export default function PropertyDetailModal({
                 onClose();
                 onChat(property);
               }}
-              className="px-4 sm:px-5 py-3 sm:py-3.5 bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm rounded-2xl transition-all flex items-center gap-2 shadow-xs shrink-0"
+              className="px-4 sm:px-5 py-3 sm:py-3.5 bg-white border border-gray-300 hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm rounded-lg transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <MessageSquare size={18} className="text-primary" />
               <span className="hidden sm:inline">Discuter avec l'Agent</span>

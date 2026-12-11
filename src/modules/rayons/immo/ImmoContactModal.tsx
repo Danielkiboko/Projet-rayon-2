@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Calendar, CheckCircle2, MapPin } from "lucide-react";
+import { X, Calendar, CheckCircle2, MapPin, Check } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp, setDoc, doc } from "firebase/firestore";
 import { useAuth } from "@/context/AuthContext";
@@ -85,7 +85,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
             userId: user.uid,
             clientId: user.uid,
             type: "booking",
-            title: "Demande de séjour envoyée 🏨",
+            title: "Demande de séjour envoyée",
             message: `Votre demande pour "${propertyTitle}" (du ${checkIn} au ${checkOut}) a été transmise à l'établissement.`,
             link: "/dashboard/client",
           });
@@ -94,7 +94,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
           await sendClientInAppNotification({
             supplierId: property.supplierId,
             type: "booking",
-            title: "Nouvelle réservation d'hôtel 🏨",
+            title: "Nouvelle réservation d'hôtel",
             message: `${name} (${phone}) a réservé "${propertyTitle}" (du ${checkIn} au ${checkOut}).`,
             link: "/supplier/hotels",
           });
@@ -119,7 +119,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
             userId: user.uid,
             clientId: user.uid,
             type: "booking",
-            title: "Demande de visite enregistrée 🏠",
+            title: "Demande de visite enregistrée",
             message: `Votre demande pour visiter "${propertyTitle}" le ${date} a bien été transmise à l'agent.`,
             link: "/dashboard/client",
           });
@@ -128,7 +128,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
           await sendClientInAppNotification({
             supplierId: property.supplierId,
             type: "booking",
-            title: "Nouvelle demande de visite 🏠",
+            title: "Nouvelle demande de visite",
             message: `${name} (${phone}) souhaite visiter "${propertyTitle}" le ${date}.`,
             link: "/supplier/properties",
           });
@@ -138,7 +138,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
       if (user?.uid && property.supplierId) {
         const chatId = `${user.uid}_${property.supplierId}_${property.id}`;
         const msgText = isHotel
-          ? `🏨 Demande de réservation hôtelière : ${propertyTitle}\n📅 Séjour : du ${checkIn} au ${checkOut}\n🛏️ Chambre : ${roomType || "Standard"}\n👥 Voyageurs : ${guests || 1}\n👤 Contact : ${name} (${phone})`
+          ? `Demande de réservation hôtelière : ${propertyTitle}\nSéjour : du ${checkIn} au ${checkOut}\nChambre : ${roomType || "Standard"}\nVoyageurs : ${guests || 1}\nContact : ${name} (${phone})`
           : `Demande de visite pour le bien : ${propertyTitle}. Nom : ${name}. Téléphone : ${phone}. Date souhaitée : ${date || "Non spécifiée"}. GPS : ${visitorCoords ? 'Oui' : 'Non'}`;
 
         await setDoc(doc(db, "chats", chatId), {
@@ -202,7 +202,7 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl z-[101] overflow-hidden"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[#0F1D27] border border-white/10 rounded-xl z-[101] overflow-hidden"
           >
             {isSubmitted ? (
               <div className="p-8 flex flex-col items-center justify-center text-center">
@@ -336,11 +336,11 @@ export function ImmoContactModal({ isOpen, onClose, property }: ImmoContactModal
                             className="px-4 py-3 bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 border border-blue-500/30 rounded-xl text-sm font-medium transition-colors flex items-center gap-2 disabled:opacity-50 w-full sm:w-auto"
                           >
                             <MapPin size={16} />
-                            {isFetchingGps ? "Recherche..." : "📍 Partager ma position"}
+                            {isFetchingGps ? "Recherche..." : "Partager ma position"}
                           </button>
                           {visitorCoords && (
-                            <span className="text-xs text-green-400 font-medium mt-2 sm:mt-0">
-                              ✓ Position partagée
+                            <span className="text-xs text-green-400 font-medium mt-2 sm:mt-0 inline-flex items-center gap-1">
+                              <Check size={13} /> Position partagée
                             </span>
                           )}
                         </div>

@@ -90,6 +90,13 @@ service cloud.firestore {
         data.staffProfile.positions.hasAny(allowedPositions);
     }
 
+    function hasStaffCustomPermission(data, allowedPermissions) {
+      return data != null &&
+        data.get('staffProfile', null) is map &&
+        data.staffProfile.get('permissions', null) is list &&
+        data.staffProfile.permissions.hasAny(allowedPermissions);
+    }
+
     function isSuperAdminData(data) {
       return data != null && (
         data.get('role', '') in ['SUPER_ADMIN', 'superAdmin', 'SUPERADMIN'] ||
@@ -162,7 +169,8 @@ service cloud.firestore {
             getUserData().get('role', '') in [
               'ADMIN_DB', 'ADMIN_TECH', 'RESPONSABLE_CATALOGUE', 'GESTIONNAIRE_ADMIN'
             ] ||
-            hasStaffPositionInData(getUserData(), ['RESPONSABLE_CATALOGUE', 'GESTIONNAIRE_ADMIN'])
+            hasStaffPositionInData(getUserData(), ['RESPONSABLE_CATALOGUE', 'GESTIONNAIRE_ADMIN']) ||
+            hasStaffCustomPermission(getUserData(), ['products.moderate', 'properties.moderate'])
           ))
         )
       );
@@ -291,6 +299,18 @@ service cloud.firestore {
         (data[field] is string && data[field].size() <= maxLen);
     }
 
+    function validOptionalI18nText(data, field, maxLen) {
+      return !(field in data) || data[field] == null ||
+        (data[field] is string && data[field].size() <= maxLen) ||
+        (data[field] is map &&
+          data[field].keys().size() >= 1 &&
+          data[field].keys().size() <= 10 &&
+          (!('fr' in data[field]) || data[field].fr == null || (data[field].fr is string && data[field].fr.size() <= maxLen)) &&
+          (!('en' in data[field]) || data[field].en == null || (data[field].en is string && data[field].en.size() <= maxLen)) &&
+          (!('zh' in data[field]) || data[field].zh == null || (data[field].zh is string && data[field].zh.size() <= maxLen))
+        );
+    }
+
     function validOptionalList(data, field, maxLen) {
       return !(field in data) || data[field] == null ||
         (data[field] is list && data[field].size() <= maxLen);
@@ -361,8 +381,8 @@ service cloud.firestore {
     function isValidCatalogItem(data) {
       return data.keys().size() <= 100 &&
         validOptionalText(data, 'supplierId', 128) &&
-        validOptionalText(data, 'name', 250) &&
-        validOptionalText(data, 'title', 250) &&
+        validOptionalI18nText(data, 'name', 250) &&
+        validOptionalI18nText(data, 'title', 250) &&
         validOptionalText(data, 'description', 10000) &&
         validOptionalText(data, 'category', 120) &&
         validOptionalText(data, 'status', 60) &&
@@ -624,7 +644,8 @@ service cloud.firestore {
       allow read: if isAuthenticated() && (
         request.auth.uid == userId ||
         isAnyStaff() ||
-        isParentOfUser(resource.data)
+        isParentOfUser(resource.data) ||
+        (isSubSupplier() && getParentSupplierId() == userId)
       );
 
       // Create:

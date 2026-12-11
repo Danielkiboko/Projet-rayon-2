@@ -159,7 +159,7 @@ export default function SupplierReferralsPage() {
         </div>
 
         {stats.pendingDiscount > 0 && (
-          <div className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] sm:text-xs flex items-center gap-2 shrink-0">
+          <div className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[11px] sm:text-xs flex items-center gap-2 shrink-0">
             <Sparkles size={14} className="text-emerald-400 shrink-0" />
             <span>
               Réduction active : <strong>-${stats.pendingDiscount} USD</strong>
@@ -169,23 +169,18 @@ export default function SupplierReferralsPage() {
       </div>
 
       {/* BANNIÈRE CODE & LIEN DE PARRAINAGE */}
-      <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#13222e] via-[#0F1D27] to-[#162734] border border-white/10 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#C7D300]/5 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="p-4 sm:p-6 rounded-xl bg-[#142430] border border-white/10 relative overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 relative z-10 items-center">
           <div className="lg:col-span-7 space-y-2.5 sm:space-y-3">
-            <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#C7D300] bg-[#C7D300]/10 px-2.5 py-0.5 rounded-full">
-              <Sparkles size={11} /> Votre Code Promo Exclusif
-            </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white tracking-wider font-mono">{code}</h2>
             <p className="text-[11px] sm:text-xs text-gray-300 leading-relaxed">
-              Partagez ce code ou votre lien direct. Dès qu'un commerçant s'inscrit avec ce code et active son compte, vous
+              Partagez ce code ou votre lien direct. Dès qu&apos;un commerçant s&apos;inscrit avec ce code et active son compte, vous
               êtes automatiquement rattaché comme son parrain.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 pt-1">
               <button
                 onClick={handleCopyCode}
-                className="px-3.5 py-2.5 bg-white/10 hover:bg-white/15 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 border border-white/10 cursor-pointer active:scale-95"
+                className="px-3.5 py-2.5 bg-white/10 hover:bg-white/15 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 border border-white/10 cursor-pointer"
               >
                 {copiedCode ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
                 <span>{copiedCode ? "Copié !" : "Copier le code"}</span>
@@ -193,7 +188,7 @@ export default function SupplierReferralsPage() {
 
               <button
                 onClick={handleCopyLink}
-                className="px-3.5 py-2.5 bg-[#C7D300] hover:bg-[#b8c200] text-[#0F1D27] rounded-xl text-xs font-black transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#C7D300]/20 cursor-pointer active:scale-95"
+                className="px-3.5 py-2.5 bg-[#C7D300] hover:bg-[#b8c200] text-[#0F1D27] rounded-lg text-xs font-black transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
                 <span>{copiedLink ? "Lien copié !" : "Copier mon lien d'invitation"}</span>
@@ -201,7 +196,7 @@ export default function SupplierReferralsPage() {
 
               <button
                 onClick={handleShareWhatsApp}
-                className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md cursor-pointer active:scale-95"
+                className="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ExternalLink size={14} />
                 <span>Partager sur WhatsApp</span>
@@ -210,7 +205,7 @@ export default function SupplierReferralsPage() {
           </div>
 
           {/* RÉSUMÉ RÈGLE */}
-          <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 text-xs space-y-2">
+          <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-xl p-3.5 sm:p-4 text-xs space-y-2">
             <div className="font-bold text-white flex items-center gap-1.5 text-[11px] sm:text-xs">
               <HelpCircle size={14} className="text-[#C7D300]" />
               <span>Comment fonctionne la commission ?</span>
@@ -248,10 +243,10 @@ export default function SupplierReferralsPage() {
       {/* KPI STATS CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {/* Solde en attente */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0F1D27] border border-white/10 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0F1D27] border border-white/10 relative overflow-hidden flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
           <div className="flex items-center justify-between text-gray-400 text-[10px] sm:text-xs mb-1">
             <span>Solde à recevoir</span>
-            <span className="p-1 rounded-md sm:rounded-lg bg-amber-500/10 text-amber-400">
+            <span className="p-1 rounded-lg bg-amber-500/10 text-amber-400">
               <DollarSign size={14} />
             </span>
           </div>
@@ -260,10 +255,10 @@ export default function SupplierReferralsPage() {
         </div>
 
         {/* Total gagné à vie */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0F1D27] border border-white/10 shadow-sm flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0F1D27] border border-white/10 flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
           <div className="flex items-center justify-between text-gray-400 text-[10px] sm:text-xs mb-1">
             <span>Total gagné à vie</span>
-            <span className="p-1 rounded-md sm:rounded-lg bg-[#C7D300]/10 text-[#C7D300]">
+            <span className="p-1 rounded-lg bg-[#C7D300]/10 text-[#C7D300]">
               <TrendingUp size={14} />
             </span>
           </div>
@@ -272,10 +267,10 @@ export default function SupplierReferralsPage() {
         </div>
 
         {/* Déjà versé */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0F1D27] border border-white/10 shadow-sm flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0F1D27] border border-white/10 flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
           <div className="flex items-center justify-between text-gray-400 text-[10px] sm:text-xs mb-1">
             <span>Total déjà perçu</span>
-            <span className="p-1 rounded-md sm:rounded-lg bg-emerald-500/10 text-emerald-400">
+            <span className="p-1 rounded-lg bg-emerald-500/10 text-emerald-400">
               <CheckCircle2 size={14} />
             </span>
           </div>
@@ -284,10 +279,10 @@ export default function SupplierReferralsPage() {
         </div>
 
         {/* Nombre de filleuls */}
-        <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-[#0F1D27] border border-white/10 shadow-sm flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
+        <div className="p-3 sm:p-4 rounded-xl bg-[#0F1D27] border border-white/10 flex flex-col justify-between min-h-[85px] sm:min-h-[105px]">
           <div className="flex items-center justify-between text-gray-400 text-[10px] sm:text-xs mb-1">
             <span>Filleuls rattachés</span>
-            <span className="p-1 rounded-md sm:rounded-lg bg-blue-500/10 text-blue-400">
+            <span className="p-1 rounded-lg bg-blue-500/10 text-blue-400">
               <Users size={14} />
             </span>
           </div>
@@ -297,7 +292,7 @@ export default function SupplierReferralsPage() {
       </div>
 
       {/* FORMULAIRE D'INVITATION PAR EMAIL */}
-      <div className="p-6 rounded-3xl bg-[#0F1D27] border border-white/10 space-y-4">
+      <div className="p-6 rounded-xl bg-[#0F1D27] border border-white/10 space-y-4">
         <div className="flex items-center gap-2">
           <Mail size={18} className="text-[#C7D300]" />
           <h3 className="text-base font-bold text-white">Inviter des confrères commerçants par Email</h3>
@@ -390,7 +385,7 @@ export default function SupplierReferralsPage() {
 
         {/* TAB 1 : MES FILLEULS */}
         {activeTab === "filleuls" && (
-          <div className="bg-[#0F1D27] border border-white/10 rounded-2xl overflow-hidden shadow-sm">
+          <div className="bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
             {filleuls.length === 0 ? (
               <div className="p-8 text-center text-gray-400 text-xs space-y-2">
                 <Users size={32} className="mx-auto text-gray-600 mb-2" />
@@ -475,7 +470,7 @@ export default function SupplierReferralsPage() {
 
         {/* TAB 2 : HISTORIQUE DES COMMISSIONS */}
         {activeTab === "commissions" && (
-          <div className="bg-[#0F1D27] border border-white/10 rounded-2xl overflow-hidden shadow-sm">
+          <div className="bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
             {commissions.length === 0 ? (
               <div className="p-8 text-center text-gray-400 text-xs space-y-2">
                 <DollarSign size={32} className="mx-auto text-gray-600 mb-2" />
@@ -568,7 +563,7 @@ export default function SupplierReferralsPage() {
 
         {/* TAB 3 : INVITATIONS ENVOYÉES */}
         {activeTab === "invites" && (
-          <div className="bg-[#0F1D27] border border-white/10 rounded-2xl overflow-hidden shadow-sm">
+          <div className="bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
             {invites.length === 0 ? (
               <div className="p-8 text-center text-gray-400 text-xs space-y-2">
                 <Send size={32} className="mx-auto text-gray-600 mb-2" />

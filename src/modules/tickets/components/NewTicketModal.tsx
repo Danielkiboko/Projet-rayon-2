@@ -260,7 +260,7 @@ export function NewTicketModal({
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
-        className="bg-slate-900 text-white border border-slate-700/80 rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-slate-900 text-white border border-slate-700/80 rounded-xl w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]"
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-slate-950/70">
@@ -303,7 +303,7 @@ export function NewTicketModal({
                   <span>Associer à un achat ou une activité</span>
                 </label>
                 {loadingOrders && (
-                  <span className="text-[10px] text-slate-500 animate-pulse">Chargement de vos achats...</span>
+                  <span className="text-[10px] text-slate-500">Chargement de vos achats...</span>
                 )}
               </div>
 
@@ -322,7 +322,7 @@ export function NewTicketModal({
                   const firstItem = ord.items?.[0]?.name || ord.items?.[0]?.title || "Commande";
                   return (
                     <option key={ord.id} value={ord.id}>
-                      📦 Cmd #{ord.id.slice(-6).toUpperCase()} • {firstItem} {itemCount > 1 ? `(+${itemCount - 1})` : ""} • {total.toLocaleString()} CDF {dateStr ? `(${dateStr})` : ""}
+                      Cmd #{ord.id.slice(-6).toUpperCase()} • {firstItem} {itemCount > 1 ? `(+${itemCount - 1})` : ""} • {total.toLocaleString()} CDF {dateStr ? `(${dateStr})` : ""}
                     </option>
                   );
                 })}
@@ -381,14 +381,14 @@ export function NewTicketModal({
                 onChange={(e) => setCategory(e.target.value as TicketCategory)}
                 className="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
               >
-                <option value="order">📦 Commande</option>
-                <option value="delivery">🚚 Livraison</option>
-                <option value="payment">💳 Paiement & Facturation</option>
-                <option value="product">🛍️ Produit / Article</option>
-                <option value="property">🏢 Immobilier / Visite</option>
-                <option value="account">👤 Compte & Profil</option>
-                <option value="technical">⚙️ Technique / Bug</option>
-                <option value="general">❓ Autre demande</option>
+                <option value="order">Commande</option>
+                <option value="delivery">Livraison</option>
+                <option value="payment">Paiement &amp; Facturation</option>
+                <option value="product">Produit / Article</option>
+                <option value="property">Immobilier / Visite</option>
+                <option value="account">Compte &amp; Profil</option>
+                <option value="technical">Technique / Bug</option>
+                <option value="general">Autre demande</option>
               </select>
             </div>
 
@@ -400,12 +400,12 @@ export function NewTicketModal({
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                className="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full bg-slate-900/80 border border-slate-700/80 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500"
               >
-                <option value="low">🟢 Basse (simple question)</option>
-                <option value="medium">🟡 Moyenne (besoin normal)</option>
-                <option value="high">🟠 Haute (bloquant)</option>
-                <option value="urgent">🔴 Urgente (critique)</option>
+                <option value="low">Basse (simple question)</option>
+                <option value="medium">Moyenne (besoin normal)</option>
+                <option value="high">Haute (bloquant)</option>
+                <option value="urgent">Urgente (critique)</option>
               </select>
             </div>
           </div>
@@ -495,7 +495,7 @@ export function NewTicketModal({
             <button
               type="submit"
               disabled={isSubmitting || !subject.trim() || !message.trim()}
-              className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-50 text-white px-5 py-2.5 rounded-xl font-medium text-sm shadow-lg shadow-purple-500/25 transition-all"
+              className="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer"
             >
               {isSubmitting ? (
                 <>

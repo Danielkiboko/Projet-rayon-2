@@ -52,99 +52,53 @@ export default function ValidationSuccessView({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.94, y: 12 }}
+      initial={{ opacity: 0, scale: 0.96, y: 8 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96, y: -8 }}
-      transition={{ duration: 0.28, ease: "easeOut" }}
-      className="w-full py-12 px-6 bg-[#0F1D27] border border-emerald-500/25 rounded-3xl shadow-2xl flex flex-col items-center justify-center text-center relative overflow-hidden my-4"
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className="w-full py-12 px-6 bg-[#0F1D27] border border-emerald-500/25 rounded-xl flex flex-col items-center justify-center text-center relative overflow-hidden my-4"
     >
-      {/* Lueurs d'arrière-plan */}
-      <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-60 h-60 bg-[#C7D300]/10 rounded-full blur-3xl pointer-events-none" />
-
-      {/* Icône centrale animée : Signe "Très Bien" + Check de validation */}
+      {/* Icône centrale */}
       <div className="relative mb-6 flex items-center justify-center">
-        {/* Onde pulsante externe */}
-        <motion.div
-          initial={{ scale: 0.6, opacity: 0.8 }}
-          animate={{ scale: 1.55, opacity: 0 }}
-          transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
-          className="absolute w-24 h-24 rounded-full bg-emerald-500/25 pointer-events-none"
-        />
+        <div className="w-20 h-20 rounded-full bg-emerald-500/15 border-2 border-emerald-400/40 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-full bg-emerald-500 text-[#08131A] flex items-center justify-center">
+            <Check size={30} strokeWidth={3.5} className="text-[#08131A]" />
+          </div>
+        </div>
 
-        {/* Second anneau lumineux */}
-        <motion.div
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 18 }}
-          className="w-24 h-24 rounded-full bg-gradient-to-br from-emerald-500/20 to-[#C7D300]/20 border-2 border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-500/20"
+        <div
+          className="absolute -bottom-1 -right-2 w-8 h-8 rounded-lg bg-[#C7D300] text-[#0F1D27] border-2 border-[#0F1D27] flex items-center justify-center"
+          title="Validé"
         >
-          {/* Cercle central */}
-          <motion.div
-            initial={{ scale: 0, rotate: -25 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.08 }}
-            className="w-16 h-16 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-[#08131A] flex items-center justify-center shadow-md"
-          >
-            <Check size={36} strokeWidth={3.5} className="text-[#08131A]" />
-          </motion.div>
-        </motion.div>
-
-        {/* Pastille "Très bien" (Pouce levé) en coin */}
-        <motion.div
-          initial={{ scale: 0, y: 8 }}
-          animate={{ scale: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 340, damping: 15, delay: 0.2 }}
-          className="absolute -bottom-1 -right-2 w-10 h-10 rounded-2xl bg-[#C7D300] text-[#0F1D27] border-2 border-[#0F1D27] flex items-center justify-center shadow-lg"
-          title="Très bien !"
-        >
-          <ThumbsUp size={18} strokeWidth={2.6} />
-        </motion.div>
+          <ThumbsUp size={15} strokeWidth={2.6} />
+        </div>
       </div>
 
       {/* Badge supérieur */}
-      <motion.span
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.12 }}
-        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3"
-      >
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
         <Sparkles size={12} className="text-[#C7D300]" />
         <span>{resolvedBadge}</span>
-      </motion.span>
+      </span>
 
-      {/* Titre percutant */}
-      <motion.h3
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.16 }}
-        className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2"
-      >
+      {/* Titre */}
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
         {resolvedTitle}
-      </motion.h3>
+      </h3>
 
-      {/* Description de ce qui a été validé ou modifié */}
-      <motion.p
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.22 }}
-        className="text-sm text-gray-300 max-w-md leading-relaxed mb-7"
-      >
+      {/* Description */}
+      <p className="text-sm text-gray-300 max-w-md leading-relaxed mb-7">
         {message}
-      </motion.p>
+      </p>
 
       {/* Bouton pour revenir immédiatement au tableau */}
-      <motion.button
+      <button
         type="button"
         onClick={onDone}
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.26 }}
-        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-extrabold text-xs sm:text-sm shadow-lg shadow-[#C7D300]/20 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer"
+        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-extrabold text-xs sm:text-sm transition-colors cursor-pointer"
       >
         <span>{resolvedAction}</span>
         <ArrowRight size={15} />
-      </motion.button>
+      </button>
 
       {/* Barre de progression avant retour automatique */}
       {autoHideMs > 0 && (
@@ -153,7 +107,7 @@ export default function ValidationSuccessView({
             initial={{ width: "100%" }}
             animate={{ width: "0%" }}
             transition={{ duration: autoHideMs / 1000, ease: "linear" }}
-            className="h-full bg-gradient-to-r from-emerald-400 to-[#C7D300]"
+            className="h-full bg-[#C7D300]"
           />
         </div>
       )}

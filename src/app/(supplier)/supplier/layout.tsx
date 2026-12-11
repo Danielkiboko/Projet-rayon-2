@@ -45,10 +45,12 @@ export default function SupplierLayout({
   useEffect(() => {
     if (!loading && user && userData && isSupplier(userData)) {
       // Permission check for SUB_SUPPLIER
-      if (userData.role === 'SUB_SUPPLIER') {
+      if (String(userData.role || "").toUpperCase() === 'SUB_SUPPLIER') {
+        const hasExplicitPerms = Array.isArray(userData.permissions) && userData.permissions.length > 0;
         const allowed = pathname === '/supplier' || 
                         pathname === '/supplier/settings' || 
-                        (Array.isArray(userData.permissions) && userData.permissions.some((p: string) => pathname.startsWith(p)));
+                        !hasExplicitPerms ||
+                        userData.permissions.some((p: string) => pathname.startsWith(p));
         if (!allowed) {
           router.push('/supplier');
           return;
@@ -204,17 +206,17 @@ export default function SupplierLayout({
   }
 
   // Le fournisseur principal peut voir le menu Équipe
-  if (userData?.role !== 'SUB_SUPPLIER') {
-    navItems.push({ title: "Équipe", href: "/supplier/team", icon: Users as any });
+  if (String(userData?.role || "").toUpperCase() !== 'SUB_SUPPLIER') {
+    navItems.push({ group: "Finances & Gestion", title: "Équipe", href: "/supplier/team", icon: Users as any });
   }
 
   // Programme de Parrainage ($5 par paiement de chaque filleul à vie)
-  navItems.push({ title: "Parrainage", href: "/supplier/referrals", icon: Gift as any });
+  navItems.push({ group: "Finances & Gestion", title: "Parrainage", href: "/supplier/referrals", icon: Gift as any });
 
-  // Le sous-fournisseur ne voit que ce qui est dans ses permissions (et le dashboard)
-  if (userData?.role === 'SUB_SUPPLIER' && Array.isArray(userData?.permissions)) {
+  // Le sous-fournisseur ne voit que ce qui est dans ses permissions (ou accès opérationnel standard si aucune case n'a été cochée)
+  if (String(userData?.role || "").toUpperCase() === 'SUB_SUPPLIER' && Array.isArray(userData?.permissions) && userData.permissions.length > 0) {
     navItems = navItems.filter(item => 
-      item.href === '/supplier' || userData.permissions.includes(item.href)
+      item.href === '/supplier' || item.href === '/supplier/settings' || userData.permissions.includes(item.href)
     );
   }
 
@@ -237,10 +239,10 @@ export default function SupplierLayout({
 
   const getRayonLabel = (r: string) => {
     switch (r) {
-      case 'immo': return '🏢 Immobilier';
-      case 'mode': return '👗 Rayon Mode';
-      case 'connect': return '📡 Rayon Connect';
-      case 'saveurs': return '🍽️ Rayon Saveurs';
+      case 'immo': return 'Immobilier';
+      case 'mode': return 'Rayon Mode';
+      case 'connect': return 'Rayon Connect';
+      case 'saveurs': return 'Rayon Saveurs';
       default: return r;
     }
   };
@@ -264,24 +266,21 @@ export default function SupplierLayout({
     >
       {/* ── Rayon Switcher ── */}
       {availableRayons.length > 1 && (
-        <div className="flex items-center space-x-2 bg-white/5 border border-white/10 p-2 rounded-xl overflow-x-auto scrollbar-none mb-4 sm:mb-6 w-full sm:w-fit max-w-full shadow-lg backdrop-blur-md">
-          <div className="flex items-center space-x-2 px-2.5 sm:px-3 text-gray-400 shrink-0">
-            <Layers size={17} className="text-primary" />
-            <span className="text-xs sm:text-sm font-semibold text-gray-200">Rayon actif :</span>
+        <div className="flex items-center space-x-2 bg-[#142430] border border-white/10 p-1.5 rounded-xl overflow-x-auto scrollbar-none mb-4 sm:mb-6 w-full sm:w-fit max-w-full">
+          <div className="flex items-center space-x-2 px-2.5 text-gray-400 shrink-0">
+            <Layers size={16} className="text-[#C7D300]" />
+            <span className="text-xs font-semibold text-gray-300">Rayon actif :</span>
           </div>
           {availableRayons.map((r: string) => (
             <button
               key={r}
               onClick={() => handleSwitchRayon(r)}
-              className={`px-3.5 sm:px-4 py-2 min-h-[38px] rounded-lg text-xs sm:text-sm font-semibold transition-all shrink-0 flex items-center gap-2 cursor-pointer active:scale-95 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer ${
                 activeRayon === r
-                  ? "bg-white text-gray-950 shadow-md shadow-black/30 font-bold"
+                  ? "bg-[#C7D300] text-[#0F1D27] font-bold"
                   : "text-gray-400 hover:text-white hover:bg-white/10"
               }`}
             >
-              {activeRayon === r && (
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              )}
               {getRayonLabel(r)}
             </button>
           ))}
@@ -290,18 +289,13 @@ export default function SupplierLayout({
 
       {/* ── Subscription / Deposit State Banners (Couleurs officielles Rayons.net) ── */}
       {subscriptionInfo.isBlocked ? (
-        <div className="bg-[#0F1D27] border border-red-500/40 p-4 md:p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6 shadow-xl shadow-black/40 backdrop-blur-md">
-          <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
-              <ShieldAlert size={22} />
+        <div className="bg-[#142430] border border-red-500/40 p-4 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0 mt-0.5">
+              <ShieldAlert size={19} />
             </div>
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <p className="text-red-400 font-bold text-sm">Compte Suspendu : Dépôt Mensuel Attendu ($50)</p>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
-                  Mode Consultation Seul
-                </span>
-              </div>
+              <p className="text-red-400 font-bold text-sm">Compte Suspendu : Dépôt Mensuel Attendu ($50)</p>
               <p className="text-red-200/80 text-xs mt-1 leading-relaxed max-w-2xl">
                 {subscriptionInfo.reason || "Votre délai d'essai de 15 jours est dépassé. Régularisez votre dépôt pour débloquer la publication de vos articles et la messagerie client."}
               </p>
@@ -309,22 +303,22 @@ export default function SupplierLayout({
           </div>
           <button
             onClick={handlePayDeposit}
-            className="shrink-0 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl transition-all shadow-lg shadow-red-950/40 whitespace-nowrap flex items-center gap-2 cursor-pointer animate-pulse"
+            className="shrink-0 px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-lg transition-colors whitespace-nowrap flex items-center gap-2 cursor-pointer"
           >
             <span>Régulariser Maintenant ($50)</span>
             <ArrowRight size={14} />
           </button>
         </div>
       ) : subscriptionInfo.isTrial && (
-        <div className="bg-[#0F1D27] border border-[#C7D300]/35 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 shadow-xl shadow-black/40">
-          <div className="flex items-center gap-3.5">
-            <div className="p-2.5 rounded-xl bg-[#C7D300]/15 text-[#C7D300] border border-[#C7D300]/30 shrink-0">
-              <Clock size={20} />
+        <div className="bg-[#142430] border border-[#C7D300]/35 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-[#C7D300]/15 text-[#C7D300] border border-[#C7D300]/30 shrink-0">
+              <Clock size={18} />
             </div>
             <div>
               <p className="text-white font-bold text-sm flex items-center gap-2 flex-wrap">
                 <span>Période d'essai active :</span>
-                <span className="text-[#C7D300] font-extrabold">{subscriptionInfo.daysLeft} jour{subscriptionInfo.daysLeft > 1 ? "s" : ""} restant{subscriptionInfo.daysLeft > 1 ? "s" : ""}</span>
+                <span className="text-[#C7D300] font-bold">{subscriptionInfo.daysLeft} jour{subscriptionInfo.daysLeft > 1 ? "s" : ""} restant{subscriptionInfo.daysLeft > 1 ? "s" : ""}</span>
               </p>
               <p className="text-gray-300 text-xs mt-0.5">
                 Échéance du premier dépôt le <strong className="text-white font-semibold">{subscriptionInfo.formattedDueDate}</strong>. Période d'essai de 15 jours gérée par l'administration.
@@ -335,14 +329,14 @@ export default function SupplierLayout({
             {pathname === '/supplier/finance' ? (
               <button
                 onClick={handlePayDeposit}
-                className="px-4 py-2 bg-[#C7D300] hover:bg-[#b0ba00] text-[#0F1D27] text-xs font-extrabold rounded-xl shadow-md transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#C7D300] hover:bg-[#b0ba00] text-[#0F1D27] text-xs font-bold rounded-lg transition-colors cursor-pointer"
               >
                 Régler d'avance ($50)
               </button>
             ) : (
               <button
                 onClick={() => router.push('/supplier/finance')}
-                className="px-4 py-2 bg-[#C7D300]/15 hover:bg-[#C7D300]/25 text-[#C7D300] border border-[#C7D300]/30 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                className="px-4 py-2 bg-[#C7D300]/15 hover:bg-[#C7D300]/25 text-[#C7D300] border border-[#C7D300]/30 text-xs font-bold rounded-lg transition-colors cursor-pointer"
               >
                 Voir échéancier
               </button>

@@ -1043,7 +1043,7 @@ export default function SupplierTenantsPage() {
       </div>
 
       {/* ── TABLEAU DE TRÉSORERIE IMMO ───────────────────────── */}
-      <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
         <button
           onClick={() => setIsTreasuryOpen(v => !v)}
           className="w-full flex items-center justify-between p-4 hover:bg-white/5 transition-colors"
@@ -1154,7 +1154,7 @@ export default function SupplierTenantsPage() {
         )}
       </div>
 
-      <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/10 flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
           <div className="relative max-w-sm w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
@@ -1326,7 +1326,7 @@ export default function SupplierTenantsPage() {
                           <button
                             onClick={() => handleSendReminder(tenant)}
                             title="Envoyer une relance de loyer par WhatsApp"
-                            className="px-2 py-1 bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded text-xs flex items-center gap-1 transition-all animate-pulse hover:animate-none"
+                            className="px-2 py-1 bg-orange-500/10 hover:bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-lg text-xs flex items-center gap-1 transition-colors"
                           >
                             <MessageSquare size={13} />
                             <span>Relancer</span>

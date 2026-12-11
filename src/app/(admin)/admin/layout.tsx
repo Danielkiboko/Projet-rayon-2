@@ -10,21 +10,24 @@ import { hasAdminAccess, isSuperAdmin } from "@/lib/permissions";
 import { hasStaffPermission } from "@/domain/permissions";
 
 const ADMIN_MENU = [
-  { title: "Tableau de bord", href: "/admin/dashboard", icon: LayoutDashboard },
-  { title: "Push & App Mobile", href: "/admin/push", icon: Bell, colorClass: { bg: "bg-[#C7D300]/10", text: "text-[#C7D300]" } },
-  { title: "Clients", href: "/admin/clients", icon: UserCheck, colorClass: { bg: "bg-blue-600/10", text: "text-blue-500" } },
-  { title: "Partenaires", href: "/admin/partners", icon: Briefcase, colorClass: { bg: "bg-[#C7D300]/10", text: "text-[#C7D300]" } },
-  { title: "Fournisseurs", href: "/admin/suppliers", icon: Store, colorClass: { bg: "bg-blue-600/10", text: "text-blue-500" } },
-  { title: "Mes Ventes", href: "/admin/orders", icon: ShoppingCart, colorClass: { bg: "bg-purple-600/10", text: "text-purple-500" } },
-  { title: "Produits", href: "/admin/products", icon: Package, colorClass: { bg: "bg-purple-600/10", text: "text-purple-500" } },
-  { title: "Immobilier", href: "/admin/properties", icon: Building, colorClass: { bg: "bg-green-600/10", text: "text-green-500" } },
-  { title: "Livreurs", href: "/admin/drivers", icon: Truck, colorClass: { bg: "bg-blue-600/10", text: "text-blue-500" } },
-  { title: "Finances", href: "/admin/finance", icon: Wallet },
-  { title: "Parrainages", href: "/admin/referrals", icon: Gift, colorClass: { bg: "bg-amber-600/10", text: "text-amber-500" } },
-  { title: "Tickets & Support", href: "/admin/tickets", icon: LifeBuoy, colorClass: { bg: "bg-amber-600/10", text: "text-amber-500" } },
-  { title: "Santé & Bugs", href: "/admin/health", icon: ShieldAlert },
-  { title: "Team", href: "/admin/team", icon: Users, colorClass: { bg: "bg-indigo-600/10", text: "text-indigo-400" } },
-  { title: "Paramètres", href: "/admin/settings", icon: Settings },
+  { group: "Pilotage", title: "Tableau de bord", href: "/admin/dashboard", icon: LayoutDashboard },
+  { group: "Pilotage", title: "Finances", href: "/admin/finance", icon: Wallet },
+  { group: "Pilotage", title: "Santé & Bugs", href: "/admin/health", icon: ShieldAlert },
+
+  { group: "Catalogue & Opérations", title: "Mes Ventes", href: "/admin/orders", icon: ShoppingCart, colorClass: { bg: "bg-purple-600/10", text: "text-purple-400" } },
+  { group: "Catalogue & Opérations", title: "Produits", href: "/admin/products", icon: Package, colorClass: { bg: "bg-purple-600/10", text: "text-purple-400" } },
+  { group: "Catalogue & Opérations", title: "Immobilier", href: "/admin/properties", icon: Building, colorClass: { bg: "bg-emerald-600/10", text: "text-emerald-400" } },
+  { group: "Catalogue & Opérations", title: "Livreurs", href: "/admin/drivers", icon: Truck, colorClass: { bg: "bg-blue-600/10", text: "text-blue-400" } },
+
+  { group: "Communauté", title: "Clients", href: "/admin/clients", icon: UserCheck, colorClass: { bg: "bg-blue-600/10", text: "text-blue-400" } },
+  { group: "Communauté", title: "Fournisseurs", href: "/admin/suppliers", icon: Store, colorClass: { bg: "bg-blue-600/10", text: "text-blue-400" } },
+  { group: "Communauté", title: "Partenaires", href: "/admin/partners", icon: Briefcase, colorClass: { bg: "bg-[#C7D300]/10", text: "text-[#C7D300]" } },
+  { group: "Communauté", title: "Parrainages", href: "/admin/referrals", icon: Gift, colorClass: { bg: "bg-amber-600/10", text: "text-amber-400" } },
+
+  { group: "Support & Système", title: "Tickets & Support", href: "/admin/tickets", icon: LifeBuoy, colorClass: { bg: "bg-amber-600/10", text: "text-amber-400" } },
+  { group: "Support & Système", title: "Push & App Mobile", href: "/admin/push", icon: Bell, colorClass: { bg: "bg-[#C7D300]/10", text: "text-[#C7D300]" } },
+  { group: "Support & Système", title: "Team", href: "/admin/team", icon: Users, colorClass: { bg: "bg-indigo-600/10", text: "text-indigo-400" } },
+  { group: "Support & Système", title: "Paramètres", href: "/admin/settings", icon: Settings },
 ];
 
 export default function AdminLayout({
@@ -110,7 +113,7 @@ export default function AdminLayout({
             items.push({
               id: `supplier-app-${doc.id}`,
               type: "supplier_application",
-              title: "🏪 Projet Fournisseur à évaluer",
+              title: "Projet Fournisseur à évaluer",
               message: `${shop} a soumis son projet après paiement — attribuez son rayon.`,
               time: extractTime(d),
               link: "/admin/suppliers"

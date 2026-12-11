@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { 
   Home as HomeIcon, Wifi, Building2, Globe, MapPin, Maximize, 
   BedDouble, Bath, ChevronRight, Shirt, User, MessageSquare,
-  Hotel, Star, Sparkles, Zap, Waves, CalendarCheck
+  Hotel, Star, Sparkles, Zap, Waves, CalendarCheck, Snowflake
 } from "lucide-react";
 import { RayonNavbar } from "@/modules/rayons/shared/RayonNavbar";
 import { collection, getDocs, query, where, limit } from "firebase/firestore";
@@ -36,9 +36,9 @@ const DICT = {
     subtitle: "Découvrez notre sélection exclusive : habitations de standing (villas, appartements) et établissements hôteliers de prestige.",
     tag: "Immobilier & Hôtellerie Premium",
     all: "Tous les biens",
-    sale: "🏠 Habitation : À Vendre",
-    rent: "🏠 Habitation : À Louer",
-    hotels: "🏨 Hôtels & Nuitées",
+    sale: "Habitation : À Vendre",
+    rent: "Habitation : À Louer",
+    hotels: "Hôtels & Nuitées",
     appointment: "Prendre RDV",
   },
   en: {
@@ -52,9 +52,9 @@ const DICT = {
     subtitle: "Discover our exclusive selection: residential homes (villas, apartments) and prestigious hotels.",
     tag: "Premium Real Estate & Hospitality",
     all: "All properties",
-    sale: "🏠 Homes: For Sale",
-    rent: "🏠 Homes: For Rent",
-    hotels: "🏨 Hotels & Stays",
+    sale: "Homes: For Sale",
+    rent: "Homes: For Rent",
+    hotels: "Hotels & Stays",
     appointment: "Book Appointment",
   },
   zh: {
@@ -68,9 +68,9 @@ const DICT = {
     subtitle: "探索我们的独家房源精选：高端住宅（别墅、公寓）与精品星级酒店。",
     tag: "高端房产与酒店预订",
     all: "全部房源",
-    sale: "🏠 住宅：出售",
-    rent: "🏠 住宅：出租",
-    hotels: "🏨 酒店与住宿",
+    sale: "住宅：出售",
+    rent: "住宅：出租",
+    hotels: "酒店与住宿",
     appointment: "预约看房",
   }
 };
@@ -219,14 +219,6 @@ function ImmoContent() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F1D27] relative selection:bg-[#C7D300]/30 selection:text-[#0F1D27] overflow-x-hidden">
-      {/* Ambient Chromatic Mesh Glow for Immo */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(800px,100vw)] h-[450px] rounded-full blur-[140px] pointer-events-none -z-0 opacity-30"
-        style={{
-          background: "radial-gradient(circle, rgba(76, 110, 245, 0.45) 0%, transparent 70%)"
-        }}
-      />
-
       <RayonNavbar 
         category="immo"
         lang={lang}
@@ -241,34 +233,29 @@ function ImmoContent() {
             key={src}
             src={src}
             alt={`Rayons Immo ${idx + 1}`}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
-              idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-out ${
+              idx === activeSlide ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F1D27]/78 via-[#4C6EF5]/45 to-transparent"></div>
+        <div className="absolute inset-0 bg-[#0F1D27]/55" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="inline-block px-2.5 py-0.5 bg-white/20 text-white text-[11px] font-bold tracking-wider rounded-full mb-2 border border-white/30 uppercase w-max">
+            <span className="inline-block px-2.5 py-0.5 bg-white/15 text-white text-[11px] font-bold tracking-wider rounded-lg mb-2 border border-white/25 uppercase w-max">
               {t.tag}
             </span>
             <motion.h1 
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.35 }}
               className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-2"
             >
               {t.title}
             </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="text-xs sm:text-sm md:text-base text-white/90 max-w-lg hidden sm:block"
-            >
+            <p className="text-xs sm:text-sm md:text-base text-white/90 max-w-lg hidden sm:block">
               {t.subtitle}
-            </motion.p>
-            <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+            </p>
+            <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/70 px-2.5 py-1 rounded-full border border-white/20">
               {IMMO_HERO_SLIDES.map((src, idx) => (
                 <button
                   key={src}
@@ -287,22 +274,22 @@ function ImmoContent() {
 
       {/* Main Content with Floating Overlapping Search & Filter Card */}
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 sm:pb-12">
-        <div className="-mt-10 sm:-mt-14 relative z-20 bg-white border border-gray-200/80 rounded-2xl sm:rounded-3xl p-4 sm:p-5 mb-6 shadow-xl shadow-[#0F1D27]/10 space-y-3.5">
+        <div className="-mt-10 sm:-mt-14 relative z-20 bg-white border border-gray-200 rounded-xl p-4 sm:p-5 mb-6 space-y-3.5">
           {/* Category Tabs */}
           <div className="flex space-x-2 sm:space-x-2.5 overflow-x-auto pb-2 border-b border-gray-100 scrollbar-none">
             <button 
               onClick={() => setSelectedCategory("all")}
-              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap cursor-pointer ${
-                selectedCategory === "all" ? "bg-[#0F1D27] text-[#C7D300] shadow-sm" : "bg-gray-100 text-gray-600 hover:bg-gray-200/70"
+              className={`px-4 py-1.5 font-bold rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap cursor-pointer ${
+                selectedCategory === "all" ? "bg-[#0F1D27] text-[#C7D300]" : "bg-gray-100 text-gray-600 hover:bg-gray-200/70"
               }`}
             >
               {t.all}
             </button>
             <button 
               onClick={() => setSelectedCategory("hotel")}
-              className={`px-4 py-1.5 font-bold rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+              className={`px-4 py-1.5 font-bold rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 selectedCategory === "hotel" 
-                  ? "bg-[#4C6EF5] text-white shadow-sm" 
+                  ? "bg-[#4C6EF5] text-white" 
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200/70"
               }`}
             >
@@ -403,27 +390,27 @@ function ImmoContent() {
               <span className="text-xs font-bold text-gray-500 uppercase">Commodités :</span>
               <button
                 onClick={() => setFilterGenerator(!filterGenerator)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
-                  filterGenerator ? "bg-amber-500 text-black shadow-xs font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  filterGenerator ? "bg-amber-500 text-black font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                ⚡ <span>Groupe 24/7</span>
+                <Zap size={12} /> <span>Groupe 24/7</span>
               </button>
               <button
                 onClick={() => setFilterAc(!filterAc)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
-                  filterAc ? "bg-sky-500 text-white shadow-xs font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  filterAc ? "bg-sky-500 text-white font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                ❄️ <span>Clim</span>
+                <Snowflake size={12} /> <span>Clim</span>
               </button>
               <button
                 onClick={() => setFilterPool(!filterPool)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
-                  filterPool ? "bg-teal-500 text-white shadow-xs font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+                  filterPool ? "bg-teal-500 text-white font-bold" : "bg-gray-100 text-gray-600 hover:bg-gray-200"
                 }`}
               >
-                🏊 <span>Piscine</span>
+                <Waves size={12} /> <span>Piscine</span>
               </button>
 
               {(searchQuery || minPrice !== "" || maxPrice !== "" || typeFilter !== "all" || bedFilter !== "all" || filterGenerator || filterAc || filterPool) && (
@@ -460,7 +447,7 @@ function ImmoContent() {
               <ProductSkeleton key={i} />
             ))
           ) : filteredProducts.length === 0 ? (
-            <div className="col-span-full py-16 text-center text-gray-500 bg-white rounded-2xl border border-gray-100">
+            <div className="col-span-full py-16 text-center text-gray-500 bg-white rounded-xl border border-gray-200">
               <Hotel size={48} className="mx-auto text-gray-300 mb-3" />
               <p className="font-semibold">Aucun bien disponible dans cette catégorie pour le moment.</p>
               <button onClick={() => setSelectedCategory("all")} className="mt-3 text-sm text-[#4C6EF5] font-semibold hover:underline">
@@ -468,24 +455,15 @@ function ImmoContent() {
               </button>
             </div>
           ) : (
-            filteredProducts.map((property, idx) => {
+            filteredProducts.map((property) => {
               const trans = (property.typeTransaction || "").toLowerCase().trim();
               const isHotel = property.immoBranch === "hotel" || property.type === "hotel" || trans.includes("hotel") || trans.includes("nuit") || trans.includes("réservation") || trans.includes("reservation") || trans.includes("journali") || !!property.hotelDetails;
               const isSale = !isHotel && (trans.includes("vent") || trans.includes("vendre") || trans === "sale");
 
               return (
-                <motion.div
+                <div
                   key={property.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -7, scale: 1.02 }}
-                  transition={{
-                    delay: Math.min(idx * 0.04, 0.35),
-                    duration: 0.35,
-                    y: { type: "spring", stiffness: 360, damping: 24 },
-                    scale: { type: "spring", stiffness: 360, damping: 24 },
-                  }}
-                  className="bg-white rounded-xl sm:rounded-2xl border border-gray-200/75 shadow-2xs hover:shadow-[0_18px_36px_-10px_rgba(76,110,245,0.22)] hover:border-[#4C6EF5]/55 transition-[box-shadow,border-color] duration-300 group flex flex-col overflow-hidden will-change-transform"
+                  className="bg-white rounded-xl border border-gray-200 hover:border-[#4C6EF5] transition-colors duration-200 group flex flex-col overflow-hidden"
                 >
                   {/* Image with click to open detail - Compact height */}
                   <div 
@@ -507,11 +485,11 @@ function ImmoContent() {
                     {/* Badge top left (+ Badge NEW pendant 15 jours) */}
                     <div className="absolute top-2 left-2 flex items-center gap-1 flex-wrap max-w-[72%]">
                       {isHotel ? (
-                        <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider rounded-md uppercase bg-black/85 text-white border border-white/20 backdrop-blur-md shadow-xs flex items-center gap-1">
+                        <span className="px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider rounded-lg uppercase bg-[#0F1D27]/90 text-white border border-white/20 flex items-center gap-1">
                           <Hotel size={10} className="text-amber-400" />
                           {property.hotelDetails?.stars && !isNaN(parseInt(property.hotelDetails.stars)) ? (
                             <>
-                              <span className="text-amber-400 font-bold">{property.hotelDetails.stars}★</span>
+                              <span className="text-amber-400 font-bold flex items-center gap-0.5">{property.hotelDetails.stars}<Star size={9} className="fill-amber-400 text-amber-400" /></span>
                               <span className="text-gray-100 font-semibold hidden sm:inline">HÔTEL</span>
                             </>
                           ) : (
@@ -519,17 +497,17 @@ function ImmoContent() {
                           )}
                         </span>
                       ) : (
-                        <span className={`px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider rounded-md border uppercase backdrop-blur-md shadow-xs ${
+                        <span className={`px-2 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider rounded-lg border uppercase ${
                           isSale 
-                            ? "bg-white/95 text-emerald-800 border-emerald-200/80" 
+                            ? "bg-white/95 text-emerald-800 border-emerald-200" 
                             : "bg-white/95 text-[#4C6EF5] border-[#4C6EF5]/30"
                         }`}>
                           {isSale ? "À Vendre" : "À Louer"}
                         </span>
                       )}
                       {isNewProperty(property.createdAt, 15) && (
-                        <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-black tracking-wider rounded-md uppercase bg-[#C7D300] text-[#0F1D27] shadow-sm flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0F1D27] animate-pulse" />
+                        <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-black tracking-wider rounded-lg uppercase bg-[#C7D300] text-[#0F1D27] flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0F1D27]" />
                           NEW
                         </span>
                       )}
@@ -537,15 +515,15 @@ function ImmoContent() {
 
                     {/* Rating badge top right */}
                     <div className="absolute top-2 right-2">
-                      <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold rounded-md bg-black/75 text-amber-400 border border-white/20 backdrop-blur-md shadow-xs flex items-center gap-0.5">
+                      <span className="px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold rounded-lg bg-[#0F1D27]/85 text-amber-400 border border-white/20 flex items-center gap-0.5">
                         <Star size={10} className="fill-amber-400 text-amber-400" />
                         <span>{property.averageRating ? property.averageRating.toFixed(1) : "5.0"}</span>
                       </span>
                     </div>
 
                     {/* Price overlay bottom */}
-                    <div className="absolute bottom-0 inset-x-0 p-2 sm:p-2.5 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
-                      <div className="text-sm sm:text-base font-extrabold text-white drop-shadow-xs flex items-baseline gap-1">
+                    <div className="absolute bottom-0 inset-x-0 px-2.5 py-1.5 bg-[#0F1D27]/80">
+                      <div className="text-sm sm:text-base font-extrabold text-white flex items-baseline gap-1">
                         {formatPrice(property.price)}
                         {isHotel ? (
                           <span className="text-[10px] sm:text-xs font-normal text-gray-200">/ nuit</span>
@@ -579,23 +557,23 @@ function ImmoContent() {
                       {isHotel ? (
                         <div className="flex items-center gap-1 text-[10px] text-gray-600 py-1 border-t border-b border-gray-100 mb-2.5 flex-wrap">
                           {property.hotelDetails?.amenities?.includes("generator") && (
-                            <span className="px-1.5 py-0.5 bg-amber-50 text-amber-800 rounded font-medium text-[9px] sm:text-[10px]">
-                              ⚡ 24/7
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-amber-50 text-amber-800 rounded-lg font-medium text-[9px] sm:text-[10px]">
+                              <Zap size={10} /> 24/7
                             </span>
                           )}
                           {property.hotelDetails?.amenities?.includes("wifi") && (
-                            <span className="px-1.5 py-0.5 bg-blue-50 text-blue-800 rounded font-medium text-[9px] sm:text-[10px]">
-                              📶 Wifi
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-blue-50 text-blue-800 rounded-lg font-medium text-[9px] sm:text-[10px]">
+                              <Wifi size={10} /> Wifi
                             </span>
                           )}
                           {property.hotelDetails?.amenities?.includes("ac") && (
-                            <span className="px-1.5 py-0.5 bg-indigo-50 text-indigo-800 rounded font-medium text-[9px] sm:text-[10px]">
-                              ❄️ Clim
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-indigo-50 text-indigo-800 rounded-lg font-medium text-[9px] sm:text-[10px]">
+                              <Snowflake size={10} /> Clim
                             </span>
                           )}
                           {property.hotelDetails?.amenities?.includes("pool") && (
-                            <span className="px-1.5 py-0.5 bg-cyan-50 text-cyan-800 rounded font-medium text-[9px] sm:text-[10px]">
-                              🏊 Piscine
+                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-cyan-50 text-cyan-800 rounded-lg font-medium text-[9px] sm:text-[10px]">
+                              <Waves size={10} /> Piscine
                             </span>
                           )}
                         </div>
@@ -630,13 +608,13 @@ function ImmoContent() {
                           setContactProperty(property);
                           setIsContactModalOpen(true);
                         }}
-                        className={`flex-1 py-1.5 sm:py-2 px-2 text-white text-[11px] sm:text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 shadow-2xs ${
+                        className={`flex-1 py-1.5 sm:py-2 px-2 text-white text-[11px] sm:text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-1 cursor-pointer ${
                           isHotel 
-                            ? "bg-gradient-to-r from-gray-900 via-neutral-900 to-black hover:bg-black border border-amber-500/20" 
-                            : "bg-gray-900 hover:bg-gray-800"
+                            ? "bg-[#0F1D27] hover:bg-black border border-amber-500/30" 
+                            : "bg-[#0F1D27] hover:bg-[#1a2e3b]"
                         }`}
                       >
-                        <CalendarCheck size={13} className={isHotel ? "text-amber-400" : "text-white"} />
+                        <CalendarCheck size={13} className={isHotel ? "text-amber-400" : "text-[#C7D300]"} />
                         <span className="truncate">{isHotel ? "Réserver" : "Prendre RDV"}</span>
                       </button>
 
@@ -652,13 +630,13 @@ function ImmoContent() {
                           });
                         }}
                         title={isHotel ? "Contacter l'hôtel" : "Discuter directement"}
-                        className="group/chat p-1.5 sm:p-2 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg transition-all duration-200 hover:scale-110 hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-500/30 active:scale-95 shrink-0 cursor-pointer"
+                        className="group/chat p-1.5 sm:p-2 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-lg transition-colors duration-200 shrink-0 cursor-pointer"
                       >
-                        <MessageSquare size={13} className="group-hover/chat:scale-110 group-hover/chat:-rotate-6 transition-transform duration-200" />
+                        <MessageSquare size={13} className="transition-colors duration-200" />
                       </button>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })
           )}

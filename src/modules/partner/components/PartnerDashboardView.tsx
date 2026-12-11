@@ -33,7 +33,11 @@ import {
   ShoppingBag,
   SlidersHorizontal,
   Layers,
-  FileText
+  FileText,
+  Zap,
+  Shirt,
+  UtensilsCrossed,
+  Lightbulb
 } from "lucide-react";
 import toast from "react-hot-toast";
 import ResponsiveModal from "@/modules/shared/components/ui/ResponsiveModal";
@@ -229,7 +233,7 @@ function PartnerDashboardContent() {
         throw new Error(result.error || "Erreur lors de l'enregistrement de la boutique.");
       }
 
-      toast.success(`🎉 Boutique "${supplierForm.companyName}" enregistrée avec succès !`);
+      toast.success(`Boutique "${supplierForm.companyName}" enregistrée avec succès !`);
       setIsAddSupplierOpen(false);
       setSupplierForm({
         managerName: "",
@@ -387,13 +391,9 @@ function PartnerDashboardContent() {
       {activeTab === "stats" && (
         <div className="space-y-6">
           {/* Hero Banner */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F1D27] via-[#162736] to-[#0F1D27] border border-white/10 p-5 sm:p-6 shadow-xl">
+          <div className="relative overflow-hidden rounded-xl bg-[#142430] border border-white/10 p-5 sm:p-6">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="space-y-1.5 max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#C7D300]/10 border border-[#C7D300]/30 text-[#C7D300] text-[10px] font-bold uppercase tracking-wider">
-                  <Sparkles size={12} />
-                  <span>Programme Partenaire Agréé</span>
-                </div>
                 <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                   Développez votre réseau de Fournisseurs
                 </h1>
@@ -405,7 +405,7 @@ function PartnerDashboardContent() {
               <div className="shrink-0 flex flex-col sm:flex-row gap-2.5">
                 <button
                   onClick={() => setIsAddSupplierOpen(true)}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] transition-all shadow-lg shadow-[#C7D300]/20 active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-bold text-xs bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] transition-colors cursor-pointer"
                 >
                   <PlusCircle size={15} />
                   <span>Inscrire un Fournisseur</span>
@@ -419,7 +419,7 @@ function PartnerDashboardContent() {
             {/* Solde Disponible */}
             <div
               onClick={() => handleSelectTab("payout")}
-              className="bg-[#0F1D27]/80 hover:border-white/20 border border-white/[0.08] rounded-2xl p-4 space-y-1.5 cursor-pointer transition-colors"
+              className="bg-[#0F1D27] hover:border-white/20 border border-white/[0.08] rounded-xl p-4 space-y-1.5 cursor-pointer transition-colors"
             >
               <div className="flex items-center justify-between text-gray-400 text-[11px] font-medium">
                 <span>Solde Disponible</span>
@@ -438,7 +438,7 @@ function PartnerDashboardContent() {
             {/* Total Cumulé */}
             <div
               onClick={() => handleSelectTab("commissions")}
-              className="bg-[#0F1D27]/80 hover:border-white/20 border border-white/[0.08] rounded-2xl p-4 space-y-1.5 cursor-pointer transition-colors"
+              className="bg-[#0F1D27] hover:border-white/20 border border-white/[0.08] rounded-xl p-4 space-y-1.5 cursor-pointer transition-colors"
             >
               <div className="flex items-center justify-between text-gray-400 text-[11px] font-medium">
                 <span>Commissions Gagnées</span>
@@ -457,7 +457,7 @@ function PartnerDashboardContent() {
             {/* Boutiques Rattachées */}
             <div
               onClick={() => handleSelectTab("suppliers")}
-              className="bg-[#0F1D27]/80 hover:border-white/20 border border-white/[0.08] rounded-2xl p-4 space-y-1.5 cursor-pointer transition-colors"
+              className="bg-[#0F1D27] hover:border-white/20 border border-white/[0.08] rounded-xl p-4 space-y-1.5 cursor-pointer transition-colors"
             >
               <div className="flex items-center justify-between text-gray-400 text-[11px] font-medium">
                 <span>Fournisseurs Rattachés</span>
@@ -474,7 +474,7 @@ function PartnerDashboardContent() {
             </div>
 
             {/* Rémunération Récurrente */}
-            <div className="bg-[#0F1D27]/80 border border-white/[0.08] rounded-2xl p-4 space-y-1.5">
+            <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl p-4 space-y-1.5">
               <div className="flex items-center justify-between text-gray-400 text-[11px] font-medium">
                 <span>Revenu Mensuel Estimé</span>
                 <div className="w-7 h-7 rounded-lg bg-[#C7D300]/10 text-[#C7D300] flex items-center justify-center">
@@ -491,7 +491,7 @@ function PartnerDashboardContent() {
           </div>
 
           {/* Partage & Outils d'Affiliation */}
-          <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl p-5 sm:p-6 space-y-4">
+          <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl p-5 sm:p-6 space-y-4">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gray-300">
               Vos Liens et Codes d&apos;Affiliation Officiels
             </h2>
@@ -630,8 +630,8 @@ function PartnerDashboardContent() {
                             style={{ height: `${heightPercent}%` }}
                             className={`w-full rounded-t-lg transition-all duration-500 ${
                               isCurrent
-                                ? "bg-gradient-to-t from-[#C7D300] to-[#e8f500] shadow-md shadow-[#C7D300]/30"
-                                : "bg-gradient-to-t from-blue-600 to-blue-400 group-hover:from-blue-500 group-hover:to-blue-300"
+                                ? "bg-[#C7D300]"
+                                : "bg-blue-500 group-hover:bg-blue-400"
                             }`}
                           />
                         </div>
@@ -653,7 +653,7 @@ function PartnerDashboardContent() {
             </div>
 
             {/* Graphique 2 : Répartition des Fournisseurs par Rayon Commercial */}
-            <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl p-5 sm:p-6 space-y-4">
+            <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl p-5 sm:p-6 space-y-4">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <PieChart size={16} className="text-blue-400" />
@@ -668,7 +668,7 @@ function PartnerDashboardContent() {
                 {/* Connect */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-gray-300 font-medium">⚡ Rayon Connect (High-Tech & Services)</span>
+                    <span className="text-gray-300 font-medium inline-flex items-center gap-1.5"><Zap size={13} className="text-blue-400" /> Rayon Connect (High-Tech &amp; Services)</span>
                     <span className="font-bold text-white">{chartData.rayonPercentages.connect}%</span>
                   </div>
                   <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
@@ -682,7 +682,7 @@ function PartnerDashboardContent() {
                 {/* Mode */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-gray-300 font-medium">👗 Rayon Mode & Vêtements</span>
+                    <span className="text-gray-300 font-medium inline-flex items-center gap-1.5"><Shirt size={13} className="text-pink-400" /> Rayon Mode &amp; Vêtements</span>
                     <span className="font-bold text-white">{chartData.rayonPercentages.mode}%</span>
                   </div>
                   <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
@@ -696,7 +696,7 @@ function PartnerDashboardContent() {
                 {/* Immo */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-gray-300 font-medium">🏡 Rayon Immobilier & Hôtels</span>
+                    <span className="text-gray-300 font-medium inline-flex items-center gap-1.5"><Building2 size={13} className="text-amber-400" /> Rayon Immobilier &amp; Hôtels</span>
                     <span className="font-bold text-white">{chartData.rayonPercentages.immo}%</span>
                   </div>
                   <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
@@ -710,7 +710,7 @@ function PartnerDashboardContent() {
                 {/* Saveurs */}
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs">
-                    <span className="text-gray-300 font-medium">🍲 Rayon Saveurs (Alimentation & Resto)</span>
+                    <span className="text-gray-300 font-medium inline-flex items-center gap-1.5"><UtensilsCrossed size={13} className="text-emerald-400" /> Rayon Saveurs (Alimentation &amp; Resto)</span>
                     <span className="font-bold text-white">{chartData.rayonPercentages.saveurs}%</span>
                   </div>
                   <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
@@ -723,7 +723,7 @@ function PartnerDashboardContent() {
               </div>
 
               <div className="p-3 bg-white/5 rounded-xl border border-white/5 text-[11px] text-gray-400 space-y-1 mt-4">
-                <span className="font-bold text-white block">💡 Astuce de développement :</span>
+                <span className="font-bold text-white flex items-center gap-1.5"><Lightbulb size={13} className="text-[#C7D300]" /> Astuce de développement :</span>
                 Diversifiez vos recrutements de commerçants sur les 4 rayons de Rayons.net pour maximiser votre flux mensuel de commissions récurrentes.
               </div>
             </div>
@@ -733,7 +733,7 @@ function PartnerDashboardContent() {
 
       {/* TAB 1: PUBLICATIONS DES FOURNISSEURS DU PARTENAIRE */}
       {activeTab === "publications" && (
-        <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl overflow-hidden space-y-4 p-5 sm:p-6">
+        <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl overflow-hidden space-y-4 p-5 sm:p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
@@ -819,7 +819,7 @@ function PartnerDashboardContent() {
                 return (
                   <div
                     key={pub.id}
-                    className="bg-black/40 border border-white/[0.06] rounded-2xl overflow-hidden hover:border-white/20 transition-all flex flex-col justify-between"
+                    className="bg-black/40 border border-white/[0.06] rounded-xl overflow-hidden hover:border-white/20 transition-colors flex flex-col justify-between"
                   >
                     <div>
                       {/* Image / Thumbnail */}
@@ -848,8 +848,8 @@ function PartnerDashboardContent() {
                       <div className="p-3.5 space-y-1.5">
                         <h4 className="text-xs font-bold text-white line-clamp-1">{pub.title}</h4>
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-gray-400 truncate max-w-[130px] font-medium">
-                            🏢 {pub.supplierName}
+                          <span className="text-gray-400 truncate max-w-[130px] font-medium inline-flex items-center gap-1">
+                            <Building2 size={11} className="shrink-0" /> {pub.supplierName}
                           </span>
                           <span className="font-extrabold text-[#C7D300] text-xs">
                             ${Number(pub.price).toFixed(2)}
@@ -872,7 +872,7 @@ function PartnerDashboardContent() {
 
       {/* Tab 2: Fournisseurs Rattachés */}
       {activeTab === "suppliers" && (
-        <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl overflow-hidden">
+        <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-white/[0.06] flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-white">Boutiques et Commerçants Créés</h3>
@@ -1001,7 +1001,7 @@ function PartnerDashboardContent() {
 
       {/* Tab 2: Historique des Commissions */}
       {activeTab === "commissions" && (
-        <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl overflow-hidden">
+        <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-white/[0.06]">
             <h3 className="text-sm font-bold text-white">Commissions Récurrentes Reçues</h3>
             <p className="text-xs text-gray-400 mt-0.5">
@@ -1068,7 +1068,7 @@ function PartnerDashboardContent() {
 
       {/* Tab 3: Demander un Virement */}
       {activeTab === "payout" && (
-        <div className="bg-[#0F1D27]/90 border border-white/[0.08] rounded-2xl p-6 max-w-xl space-y-5">
+        <div className="bg-[#0F1D27] border border-white/[0.08] rounded-xl p-6 max-w-xl space-y-5">
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-white">Demande de Virement de Commissions</h3>
             <p className="text-xs text-gray-400">

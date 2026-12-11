@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { MessageSquare, Send, User, Lock, Package, Loader2, Megaphone, CheckCircle2, Calendar, ShieldCheck, ArrowLeft } from "lucide-react";
+import { MessageSquare, Send, User, Lock, Package, Loader2, Megaphone, CheckCircle2, Calendar, ShieldCheck, ArrowLeft, Hotel, FileText, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { auth, db } from "@/lib/firebase";
 import { collection, query, where, onSnapshot, addDoc, orderBy, serverTimestamp, doc, updateDoc, getDoc, limit } from "firebase/firestore";
@@ -498,7 +498,7 @@ export default function SupplierMessagesPage() {
         });
 
         await updateDoc(doc(db, "chats", activeChatId), {
-          lastMessage: isHotel ? "🏨 Devis Séjour envoyé" : `📄 Proforma envoyé : ${proformaQuantity}x à $${proformaUnitPrice}`,
+          lastMessage: isHotel ? "Devis Séjour envoyé" : `Proforma envoyé : ${proformaQuantity}x à $${proformaUnitPrice}`,
           updatedAt: serverTimestamp(),
           unreadClient: true
         });
@@ -527,7 +527,7 @@ export default function SupplierMessagesPage() {
         </div>
 
         {/* Switcher d'onglets */}
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-black/40 border border-white/10 p-1 sm:p-1.5 rounded-2xl w-full sm:w-fit overflow-x-auto">
+        <div className="flex items-center gap-1.5 sm:gap-2 bg-black/40 border border-white/10 p-1 sm:p-1.5 rounded-xl w-full sm:w-fit overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab("clients")}
@@ -558,7 +558,7 @@ export default function SupplierMessagesPage() {
       </div>
 
       {activeTab === "communiques" ? (
-        <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-xl">
+        <div className="flex-1 bg-white/5 border border-white/10 rounded-xl overflow-hidden flex flex-col md:flex-row">
           {/* Liste des communiqués */}
           <div className={`w-full md:w-1/3 border-b md:border-b-0 md:border-r border-white/10 flex flex-col bg-black/20 ${selectedCommuniqueId ? 'hidden md:flex' : 'flex'}`}>
             <div className="p-4 border-b border-white/10 flex items-center justify-between">
@@ -644,11 +644,11 @@ export default function SupplierMessagesPage() {
                     <span>Retour aux communiqués</span>
                   </button>
                   {/* Entête communiqué */}
-                  <div className="bg-black/30 border border-white/10 rounded-2xl p-5 space-y-3">
+                  <div className="bg-black/30 border border-white/10 rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#C7D300]/20 text-[#C7D300] border border-[#C7D300]/30">
-                          📢 Communiqué Officiel
+                        <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-lg bg-[#C7D300]/20 text-[#C7D300] border border-[#C7D300]/30">
+                          <Megaphone size={11} /> Communiqué Officiel
                         </span>
                         <span className="text-xs text-gray-400">Par : {activeC.sentBy || "Direction Rayons.net"}</span>
                       </div>
@@ -672,12 +672,12 @@ export default function SupplierMessagesPage() {
                   </div>
 
                   {/* Corps complet du message */}
-                  <div className="p-6 bg-white/5 border border-white/10 rounded-2xl text-sm md:text-base text-gray-200 leading-relaxed whitespace-pre-line space-y-4">
+                  <div className="p-6 bg-white/5 border border-white/10 rounded-xl text-sm md:text-base text-gray-200 leading-relaxed whitespace-pre-line space-y-4">
                     {activeC.message}
                   </div>
 
                   {/* Statut et confirmation */}
-                  <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 flex-wrap gap-3">
+                  <div className="flex items-center justify-between p-4 rounded-xl bg-black/20 border border-white/10 flex-wrap gap-3">
                     <div className="flex items-center gap-2 text-xs text-gray-400">
                       <ShieldCheck size={16} className="text-emerald-400" />
                       <span>Ce communiqué officiel a également été envoyé sur votre adresse email.</span>
@@ -705,7 +705,7 @@ export default function SupplierMessagesPage() {
           </div>
         </div>
       ) : (
-        <div className="flex-1 bg-white/5 border border-white/10 rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-xl">
+        <div className="flex-1 bg-white/5 border border-white/10 rounded-xl overflow-hidden flex flex-col md:flex-row">
 
           {/* Chats List Sidebar */}
           <div className={`w-full md:w-1/3 border-b md:border-b-0 md:border-r border-white/10 flex flex-col bg-black/20 ${activeChatId ? 'hidden md:flex' : 'flex'}`}>
@@ -736,7 +736,7 @@ export default function SupplierMessagesPage() {
                           }`}
                       >
                         <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary-light flex-shrink-0">
-                          {isChatHotel ? <span className="text-base">🏨</span> : <User size={18} />}
+                          {isChatHotel ? <Hotel size={18} /> : <User size={18} />}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-white truncate">
@@ -778,7 +778,7 @@ export default function SupplierMessagesPage() {
                       <ArrowLeft size={16} />
                     </button>
                     <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary-light mr-3">
-                      {isHotelChat ? <span className="text-sm">🏨</span> : <User size={16} />}
+                      {isHotelChat ? <Hotel size={16} /> : <User size={16} />}
                     </div>
                     <div>
                       <p className="text-sm font-bold text-white">Client {activeChat?.clientId.substring(0, 6)}...</p>
@@ -790,8 +790,8 @@ export default function SupplierMessagesPage() {
                     </div>
                   </div>
                   {isHotelChat && (
-                    <span className="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/20 font-medium flex items-center gap-1">
-                      🏨 Hôtellerie
+                    <span className="text-xs px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20 font-medium flex items-center gap-1.5">
+                      <Hotel size={13} /> Hôtellerie
                     </span>
                   )}
                 </div>
@@ -820,16 +820,16 @@ export default function SupplierMessagesPage() {
                       return (
                         <div key={msg.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                           <div
-                            className={`max-w-[90%] sm:max-w-[75%] p-3 text-sm shadow-sm ${isMe
-                                ? (msg.type === 'proforma' ? 'bg-primary/90 text-white rounded-2xl rounded-tr-sm border border-primary-light' : 'bg-primary text-white rounded-2xl rounded-tr-sm')
-                                : 'bg-white/10 text-gray-100 rounded-2xl rounded-tl-sm border border-white/5'
+                            className={`max-w-[90%] sm:max-w-[75%] p-3 text-sm ${isMe
+                                ? (msg.type === 'proforma' ? 'bg-primary/90 text-white rounded-xl rounded-tr-sm border border-primary-light' : 'bg-primary text-white rounded-xl rounded-tr-sm')
+                                : 'bg-white/10 text-gray-100 rounded-xl rounded-tl-sm border border-white/5'
                               }`}
                           >
                             {msg.type === 'proforma' && msg.proforma ? (
                               <div className="flex flex-col space-y-2 w-full sm:min-w-[240px]">
                                 <div className="font-bold border-b border-white/20 pb-1 mb-1 flex items-center justify-between">
                                   <span className="flex items-center gap-1.5">
-                                    {msg.proforma.type === 'hotel' ? '🏨 Devis Séjour Hôtel' : '📄 Facture Proforma'}
+                                    {msg.proforma.type === 'hotel' ? <><Hotel size={14} /><span>Devis Séjour Hôtel</span></> : <><FileText size={14} /><span>Facture Proforma</span></>}
                                   </span>
                                   {msg.proforma.status === 'paid' && <span className="bg-green-500 text-white text-xs px-2 py-0.5 rounded font-bold">Confirmé</span>}
                                   {msg.proforma.status === 'pending' && <span className="bg-orange-500 text-white text-xs px-2 py-0.5 rounded font-bold">En attente</span>}
@@ -936,7 +936,7 @@ export default function SupplierMessagesPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
                         <div>
                           <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                            <span>{isHotelChat ? "🏨 Devis Réservation Séjour" : "📄 Générateur de Facture Proforma"}</span>
+                            {isHotelChat ? <><Hotel size={14} className="text-[#C7D300]" /><span>Devis Réservation Séjour</span></> : <><FileText size={14} className="text-[#C7D300]" /><span>Générateur de Facture Proforma</span></>}
                           </h4>
                           <p className="text-xs text-gray-400 mt-0.5">
                             Créez une facture proforma personnalisée pour votre client.
@@ -946,16 +946,16 @@ export default function SupplierMessagesPage() {
                         {!isHotelChat && currentProductStock !== null && (
                           <div>
                             {currentProductStock <= 0 ? (
-                              <span className="text-xs px-2.5 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/40 font-bold flex items-center gap-1">
-                                🔴 Rupture Totale (0 pièce en stock)
+                              <span className="text-xs px-2.5 py-1 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40 font-bold flex items-center gap-1.5">
+                                <span className="w-2 h-2 rounded-full bg-red-500" /> Rupture Totale (0 pièce en stock)
                               </span>
                             ) : currentProductStock < 10 ? (
-                              <span className="text-xs px-2.5 py-1 rounded-full bg-red-500/15 text-red-300 border border-red-500/30 font-bold flex items-center gap-1">
-                                ⚠️ Moins de 10 pcs ({currentProductStock} disponibles)
+                              <span className="text-xs px-2.5 py-1 rounded-lg bg-red-500/15 text-red-300 border border-red-500/30 font-bold flex items-center gap-1.5">
+                                <AlertTriangle size={12} /> Moins de 10 pcs ({currentProductStock} disponibles)
                               </span>
                             ) : (
-                              <span className="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold flex items-center gap-1">
-                                🟢 En stock ({currentProductStock} pièces disponibles)
+                              <span className="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold flex items-center gap-1.5">
+                                <span className="w-2 h-2 rounded-full bg-emerald-400" /> En stock ({currentProductStock} pièces disponibles)
                               </span>
                             )}
                           </div>
@@ -980,7 +980,7 @@ export default function SupplierMessagesPage() {
                               const price = Number(p.price ?? 0);
                               return (
                                 <option key={p.id} value={p.id}>
-                                  {stk <= 0 ? "🔴 [Épuisé 0 pc]" : stk < 10 ? `⚠️ [${stk} pcs]` : `🟢 [${stk} pcs]`} {pTitle} — ${price.toFixed(2)}
+                                  {stk <= 0 ? "[Épuisé 0 pc]" : stk < 10 ? `[Stock bas: ${stk} pcs]` : `[${stk} pcs]`} {pTitle} — ${price.toFixed(2)}
                                 </option>
                               );
                             })}
@@ -1006,7 +1006,7 @@ export default function SupplierMessagesPage() {
                       {/* Si le produit est en rupture de stock */}
                       {!isHotelChat && currentProductStock !== null && currentProductStock <= 0 && (
                         <div className="p-3 bg-red-500/20 border border-red-500/40 rounded-xl text-xs text-red-200 flex items-center gap-2">
-                          <span>🔴</span>
+                          <AlertTriangle size={14} className="text-red-400 shrink-0" />
                           <span>
                             <strong>Produit épuisé :</strong> Ce produit a 0 pièce en stock. Veuillez choisir un autre produit ou réapprovisionner votre magasin.
                           </span>
@@ -1016,7 +1016,7 @@ export default function SupplierMessagesPage() {
                       {/* Alerte si la quantité saisie dépasse le stock */}
                       {!isHotelChat && currentProductStock !== null && currentProductStock > 0 && proformaQuantity > currentProductStock && (
                         <div className="p-3 bg-red-500/20 border border-red-500/40 rounded-xl text-xs text-red-200 flex items-center gap-2">
-                          <span>⚠️</span>
+                          <AlertTriangle size={14} className="text-amber-400 shrink-0" />
                           <span>
                             <strong>Stock insuffisant :</strong> Vous demandez <strong>{proformaQuantity} pièces</strong> alors qu'il n'y a que <strong>{currentProductStock} pièce(s)</strong> disponibles en magasin.
                           </span>
@@ -1100,10 +1100,10 @@ export default function SupplierMessagesPage() {
                       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
                         <div className="text-[11px] text-gray-400">
                           {!isHotelChat && proformaUnitPrice <= 0 && (
-                            <span className="text-amber-300">⚠️ Indiquez un prix unitaire supérieur à 0.</span>
+                            <span className="text-amber-300">Indiquez un prix unitaire supérieur à 0.</span>
                           )}
                           {!isHotelChat && currentProductStock !== null && currentProductStock <= 0 && (
-                            <span className="text-red-400">🔴 Produit épuisé (stock = 0).</span>
+                            <span className="text-red-400">Produit épuisé (stock = 0).</span>
                           )}
                         </div>
                         <div className="flex items-center justify-end gap-2.5">
@@ -1165,10 +1165,10 @@ export default function SupplierMessagesPage() {
                           }
                           setShowProformaForm(!showProformaForm);
                         }}
-                        className="bg-white/10 hover:bg-white/20 text-white p-3 rounded-xl transition-colors border border-white/10 flex items-center justify-center text-base cursor-pointer"
+                        className="bg-white/10 hover:bg-white/20 text-white p-3 rounded-lg transition-colors border border-white/10 flex items-center justify-center cursor-pointer"
                         title={isHotelChat ? "Générer Devis Séjour Hôtel" : "Générer Facture Proforma"}
                       >
-                        {isHotelChat ? "🏨" : "📄"}
+                        {isHotelChat ? <Hotel size={18} /> : <FileText size={18} />}
                       </button>
                       <form onSubmit={handleSendMessage} className="flex flex-1 space-x-2">
                         <input

@@ -133,7 +133,7 @@ export default function MobileMoneyPaymentModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-[#0F1D27] border border-white/15 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto">
+      <div className="bg-[#0F1D27] border border-white/15 rounded-xl w-full max-w-lg overflow-hidden my-auto">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-[#122431]">
           <div className="flex items-center gap-2.5">
@@ -189,7 +189,7 @@ export default function MobileMoneyPaymentModal({
         <div className="p-5 max-h-[82vh] overflow-y-auto rayons-scroll">
           {payChannelTab === "VISA" && visaConfig?.enabled && visaConfig.subscriptionUrl ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-gradient-to-r from-[#C7D300]/15 via-[#C7D300]/5 to-transparent border border-[#C7D300]/30 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-[#142430] border border-[#C7D300]/30 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] uppercase font-bold tracking-wider text-[#C7D300]">
                     Abonnement Mensuel Carte Visa ({visaConfig.providerName})
@@ -251,7 +251,7 @@ export default function MobileMoneyPaymentModal({
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Récapitulatif Montant */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-[#C7D300]/15 via-[#C7D300]/5 to-transparent border border-[#C7D300]/30 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-[#142430] border border-[#C7D300]/30 flex items-center justify-between">
                 <div>
                   <p className="text-[11px] uppercase font-bold tracking-wider text-[#C7D300]">Montant à transférer (30 jours)</p>
                   <div className="flex items-baseline gap-2 mt-0.5">

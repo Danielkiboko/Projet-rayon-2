@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Package, MapPin, Clock, ChevronRight, User, CheckCircle,
-  Loader2, Bell, TrendingUp, Bike, LogOut
+  Loader2, Bell, TrendingUp, Bike, LogOut, Lock, Globe, Truck
 } from "lucide-react";
 import {
   collection, query, where, onSnapshot, doc, getDoc, getDocs
@@ -218,11 +218,11 @@ export default function DriverDashboard() {
       <div className="flex items-center justify-between mb-6 mt-2">
         <div>
           <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Tableau de bord</p>
-          <h1 className="text-xl font-bold text-white mt-0.5">Bonjour, {driverName.split(" ")[0]} 👋</h1>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <h1 className="text-xl font-bold text-white mt-0.5">Bonjour, {driverName.split(" ")[0]}</h1>
+          <p className="text-xs text-gray-500 mt-0.5 flex items-center gap-1.5">
             {driverInfo?.supplierId && !["admin","superAdmin"].includes(driverInfo.supplierId)
-              ? "🔒 Livreur Exclusif"
-              : "🌐 Livreur Indépendant"}
+              ? <><Lock size={12} className="text-[#C7D300]" /><span>Livreur Exclusif</span></>
+              : <><Globe size={12} className="text-[#00B5A5]" /><span>Livreur Indépendant</span></>}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -251,11 +251,11 @@ export default function DriverDashboard() {
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -14 }}
-            className="flex items-center gap-3 mb-4 px-4 py-3 bg-[#C7D300]/15 border border-[#C7D300]/40 rounded-2xl shadow-lg shadow-[#C7D300]/10"
+            className="flex items-center gap-3 mb-4 px-4 py-3 bg-[#C7D300]/15 border border-[#C7D300]/40 rounded-xl"
           >
-            <Bell size={18} className="text-[#C7D300] animate-bounce shrink-0" />
+            <Bell size={18} className="text-[#C7D300] shrink-0" />
             <div>
-              <p className="text-sm font-bold text-white">🚚 Nouvelle course disponible !</p>
+              <p className="text-sm font-bold text-white flex items-center gap-1.5"><Truck size={15} className="text-[#C7D300]" /><span>Nouvelle course disponible !</span></p>
               <p className="text-xs text-gray-400">Une commande vient d'être mise en ligne.</p>
             </div>
           </motion.div>
@@ -265,9 +265,9 @@ export default function DriverDashboard() {
       {/* Stats KPI */}
       <div className="grid grid-cols-2 gap-3 mb-7">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-gradient-to-br from-[#C7D300]/15 to-[#C7D300]/5 border border-[#C7D300]/20 rounded-2xl p-4"
+          className="bg-[#142430] border border-[#C7D300]/30 rounded-xl p-4"
         >
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp size={16} className="text-[#C7D300]" />
@@ -276,10 +276,9 @@ export default function DriverDashboard() {
           <p className="text-2xl font-black text-[#C7D300]">${todayEarnings.toFixed(2)}</p>
         </motion.div>
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.05 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-4"
+          className="bg-white/5 border border-white/10 rounded-xl p-4"
         >
           <div className="flex items-center gap-2 mb-2">
             <Bike size={16} className="text-[#C7D300]" />
@@ -292,14 +291,14 @@ export default function DriverDashboard() {
       {/* Mes courses en cours */}
       {myOrders.length > 0 && (
         <div className="mb-7">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-3">🔵 Mes courses en cours</h2>
+          <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-blue-400" /><span>Mes courses en cours</span></h2>
           <div className="space-y-3">
             {myOrders.map((mission: any) => (
               <Link href={`/driver/mission/${mission.id}`} key={mission.id}>
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-[#0F1D27] border border-[#00B5A5]/40 rounded-2xl p-4 shadow-lg shadow-black/30 hover:border-[#00B5A5]/70 transition-all"
+                  className="bg-[#0F1D27] border border-[#00B5A5]/40 rounded-xl p-4 hover:border-[#00B5A5]/70 transition-colors"
                 >
                   <div className="flex justify-between items-start mb-3">
                     <div className="flex items-center gap-2">
@@ -345,30 +344,30 @@ export default function DriverDashboard() {
       )}
 
       {/* Courses disponibles */}
-      <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-3">
-        🟢 Courses disponibles
+      <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+        <span>Courses disponibles</span>
         {availableOrders.length > 0 && (
-          <span className="ml-2 px-2 py-0.5 bg-[#C7D300]/20 text-[#C7D300] text-xs rounded-full font-bold">
+          <span className="px-2 py-0.5 bg-[#C7D300]/20 text-[#C7D300] text-xs rounded-lg font-bold">
             {availableOrders.length}
           </span>
         )}
       </h2>
 
       {availableOrders.length === 0 ? (
-        <div className="text-center py-12 bg-white/5 rounded-2xl border border-white/10">
+        <div className="text-center py-12 bg-white/5 rounded-xl border border-white/10">
           <Bike size={36} className="mx-auto mb-3 text-gray-600 opacity-50" />
           <p className="text-gray-400 text-sm">Aucune nouvelle course pour le moment.</p>
           <p className="text-gray-600 text-xs mt-1">Vous serez alerté dès qu'une course est disponible.</p>
         </div>
       ) : (
         <div className="space-y-3">
-          {availableOrders.map((mission: any, i: number) => (
+          {availableOrders.map((mission: any) => (
             <motion.div
               key={mission.id}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06 }}
-              className="bg-[#0F1D27] border border-white/10 rounded-2xl p-4 hover:border-white/20 transition-all"
+              className="bg-[#0F1D27] border border-white/10 rounded-xl p-4 hover:border-white/20 transition-colors"
             >
               <div className="flex justify-between items-start mb-3">
                 <div className="flex items-center gap-2">

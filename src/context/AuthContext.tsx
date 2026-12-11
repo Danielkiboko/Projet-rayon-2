@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useRef, useCallback, useMemo } from "react";
 import { onAuthStateChanged, User, signOut as firebaseSignOut, getIdTokenResult, setPersistence, browserLocalPersistence } from "firebase/auth";
-import { doc, onSnapshot, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, onSnapshot, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
 import { LogOut, ShieldAlert, Clock } from "lucide-react";
@@ -259,6 +259,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         });
 
         let hadExistingDoc = false;
+        let unsubscribeParentDoc: (() => void) | null = null;
+        let lastParentId: string | null = null;
+        let latestChildData: Record<string, any> | null = null;
+        let latestResolvedRole = fallbackRole;
+        let latestParentData: Record<string, any> | null = null;
+
+        const mergeParentStoreData = (childData: Record<string, any>, resolvedRole: string, parentData?: Record<string, any> | null) => {
+          if (!parentData) {
+            setUserData({ ...childData, role: resolvedRole });
+            return;
+          }
+          const parentOfficial = Boolean(parentData.isOfficialAdminStore || parentData.isAdminSupplier);
+          setUserData({
+            ...childData,
+            role: resolvedRole,
+            parentIsOfficialAdminStore: parentOfficial,
+            isOfficialAdminStore: Boolean(childData.isOfficialAdminStore || parentOfficial),
+            isAdminSupplier: Boolean(childData.isAdminSupplier || parentOfficial),
+            subscriptionStatus: parentOfficial ? "ACTIVE" : (parentData.subscriptionStatus || childData.subscriptionStatus),
+            subscriptionEndDate: parentOfficial ? null : (parentData.subscriptionEndDate ?? childData.subscriptionEndDate),
+            isBlocked: parentOfficial ? false : (parentData.isBlocked ?? childData.isBlocked),
+            isSuspended: parentOfficial ? false : (parentData.isSuspended ?? childData.isSuspended),
+            manuallyBlockedByAdmin: parentOfficial ? false : (parentData.manuallyBlockedByAdmin ?? childData.manuallyBlockedByAdmin),
+            assignedRayons: (Array.isArray(childData.assignedRayons) && childData.assignedRayons.length > 0)
+              ? childData.assignedRayons
+              : (parentData.assignedRayons || (parentData.rayon ? [parentData.rayon] : undefined)),
+            rayon: childData.rayon || parentData.rayon,
+            serviceAttached: childData.serviceAttached || parentData.serviceAttached || parentData.rayon,
+          });
+        };
+
         unsubscribeUserDoc = onSnapshot(
           doc(db, "users", currentUser.uid),
           (docSnap) => {
@@ -267,6 +298,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               const data = docSnap.data();
               // Verrou anti-fuite : si le compte est marqué supprimé, couper la session immédiatement
               if (data.status === "DELETED" || data.isDeleted === true) {
+                if (unsubscribeParentDoc) {
+                  unsubscribeParentDoc();
+                  unsubscribeParentDoc = null;
+                }
                 firebaseSignOut(auth).catch(() => {});
                 setUser(null);
                 setUserData(null);
@@ -278,10 +313,65 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               if (isSuper) {
                 role = role || "SUPER_ADMIN";
               }
-              setUserData({ ...data, role: role || fallbackRole });
+              const resolvedRole = role || fallbackRole;
+              latestChildData = data;
+              latestResolvedRole = resolvedRole;
+              const parentId = typeof data.parentSupplierId === "string" ? data.parentSupplierId.trim() : "";
+              const isSub = String(resolvedRole).toUpperCase() === "SUB_SUPPLIER" && parentId.length > 0;
+
+              if (isSub) {
+                if (lastParentId !== parentId) {
+                  if (unsubscribeParentDoc) {
+                    unsubscribeParentDoc();
+                    unsubscribeParentDoc = null;
+                  }
+                  lastParentId = parentId;
+                  latestParentData = null;
+                  getDoc(doc(db, "users", parentId))
+                    .then((pSnap) => {
+                      latestParentData = pSnap.exists() ? pSnap.data() : null;
+                      if (latestChildData) {
+                        mergeParentStoreData(latestChildData, latestResolvedRole, latestParentData);
+                      }
+                    })
+                    .catch(() => {
+                      if (latestChildData) {
+                        mergeParentStoreData(latestChildData, latestResolvedRole, latestParentData);
+                      }
+                    });
+                  unsubscribeParentDoc = onSnapshot(
+                    doc(db, "users", parentId),
+                    (pSnap) => {
+                      latestParentData = pSnap.exists() ? pSnap.data() : null;
+                      if (latestChildData) {
+                        mergeParentStoreData(latestChildData, latestResolvedRole, latestParentData);
+                      }
+                    },
+                    () => {
+                      if (latestChildData) {
+                        mergeParentStoreData(latestChildData, latestResolvedRole, latestParentData);
+                      }
+                    }
+                  );
+                } else {
+                  mergeParentStoreData(data, resolvedRole, latestParentData);
+                }
+              } else {
+                if (unsubscribeParentDoc) {
+                  unsubscribeParentDoc();
+                  unsubscribeParentDoc = null;
+                  lastParentId = null;
+                  latestParentData = null;
+                }
+                setUserData({ ...data, role: resolvedRole });
+              }
             } else {
               // Si le document existait dans cette session et vient d'être supprimé par un admin, couper immédiatement l'accès !
               if (hadExistingDoc && !isSuper) {
+                if (unsubscribeParentDoc) {
+                  unsubscribeParentDoc();
+                  unsubscribeParentDoc = null;
+                }
                 firebaseSignOut(auth).catch(() => {});
                 setUser(null);
                 setUserData(null);
@@ -299,6 +389,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setLoading(false);
           }
         );
+
+        const prevUnsubUser = unsubscribeUserDoc;
+        unsubscribeUserDoc = () => {
+          if (unsubscribeParentDoc) {
+            unsubscribeParentDoc();
+            unsubscribeParentDoc = null;
+          }
+          prevUnsubUser();
+        };
       } catch (err) {
         console.error("Auth snapshot error:", err);
         setLoading(false);

@@ -25,7 +25,8 @@ import {
   Truck,
   Sparkles,
   ExternalLink,
-  ChevronRight
+  ChevronRight,
+  Check
 } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { doc, setDoc } from "firebase/firestore";
@@ -137,20 +138,17 @@ export default function ClientProfileSection({
     <div className="space-y-6">
       
       {/* 1. Header Card Profil Client */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xs relative overflow-hidden">
-        {/* Decorative backdrop glow */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#C7D300]/10 via-[#C7D300]/5 to-transparent rounded-full blur-2xl pointer-events-none -mr-20 -mt-20" />
-
+      <div className="bg-white rounded-xl p-6 sm:p-8 border border-gray-200/80 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 relative z-10">
           <div className="flex items-center gap-4 sm:gap-5">
             {/* Avatar */}
-            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-tr from-[#0F1D27] via-[#1c3040] to-[#C7D300] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shadow-lg shadow-[#0F1D27]/20 shrink-0 relative">
+            <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-xl bg-[#0F1D27] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 relative">
               {clientDisplayName.charAt(0).toUpperCase()}
               <div 
-                className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-xs text-white shadow-xs" 
+                className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-white" 
                 title="Compte Vérifié & Actif"
               >
-                ✓
+                <Check size={12} strokeWidth={3} />
               </div>
             </div>
 
@@ -206,7 +204,7 @@ export default function ClientProfileSection({
         </div>
 
         {saveSuccess && (
-          <div className="mt-4 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <div className="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
             <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
             <span>Vos informations de profil et de livraison ont été mises à jour avec succès !</span>
           </div>
@@ -218,7 +216,7 @@ export default function ClientProfileSection({
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200 shadow-md"
+          className="bg-white rounded-xl p-6 sm:p-7 border border-gray-200"
         >
           <div className="flex items-center justify-between pb-4 mb-4 border-b border-gray-100">
             <div>
@@ -333,10 +331,10 @@ export default function ClientProfileSection({
 
       {/* 3. Adresse de livraison enregistrée (Aperçu direct) */}
       {!isEditing && (
-        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-gray-200/80 shadow-xs">
+        <div className="bg-white rounded-xl p-5 sm:p-6 border border-gray-200/80">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                 <MapPin size={17} />
               </div>
               <h3 className="font-bold text-gray-900 text-sm">Adresse de livraison par défaut</h3>
@@ -350,7 +348,7 @@ export default function ClientProfileSection({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs bg-gray-50 p-4 rounded-2xl border border-gray-100">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs bg-gray-50 p-4 rounded-xl border border-gray-100">
             <div>
               <span className="text-gray-400 block font-medium text-[11px]">Commune de Kinshasa</span>
               <span className="font-bold text-gray-900 text-sm mt-0.5 block">{commune || "Kinshasa"}</span>
@@ -368,7 +366,7 @@ export default function ClientProfileSection({
       )}
 
       {/* 4. Raccourcis Rapides vers les Espaces d'Achats & Suivis */}
-      <div className="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-xs">
+      <div className="bg-white rounded-xl p-6 border border-gray-200/80">
         <h3 className="text-sm font-bold text-gray-900 mb-4 flex items-center gap-2">
           <span>Mes Espaces & Activités Rayons</span>
         </h3>
@@ -379,10 +377,10 @@ export default function ClientProfileSection({
           <button
             type="button"
             onClick={() => onSelectTab("orders")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-[#C7D300]/40 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-[#C7D300]/40 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
                 <Package size={20} />
               </div>
               <div>
@@ -394,17 +392,17 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27] transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27]" />
           </button>
 
           {/* Proformas */}
           <button
             type="button"
             onClick={() => onSelectTab("proformas")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-amber-50/60 border border-gray-200/70 hover:border-amber-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-amber-50/60 border border-gray-200/70 hover:border-amber-400/50 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                 <FileText size={20} />
               </div>
               <div>
@@ -413,7 +411,7 @@ export default function ClientProfileSection({
                     Devis & Proformas (RFQ)
                   </span>
                   {proformasCount > 0 && (
-                    <span className="px-1.5 py-0.2 bg-amber-500 text-white font-black text-[9px] rounded-full animate-pulse">
+                    <span className="px-1.5 py-0.5 bg-amber-500 text-white font-black text-[9px] rounded-lg">
                       {proformasCount}
                     </span>
                   )}
@@ -423,17 +421,17 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-amber-700 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-amber-700" />
           </button>
 
           {/* Hôtels */}
           <button
             type="button"
             onClick={() => onSelectTab("hotels")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-blue-50/60 border border-gray-200/70 hover:border-blue-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-blue-50/60 border border-gray-200/70 hover:border-blue-400/50 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                 <Hotel size={20} />
               </div>
               <div>
@@ -445,17 +443,17 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-blue-700 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-blue-700" />
           </button>
 
           {/* Visites Immo */}
           <button
             type="button"
             onClick={() => onSelectTab("visits")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-emerald-50/60 border border-gray-200/70 hover:border-emerald-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-emerald-50/60 border border-gray-200/70 hover:border-emerald-400/50 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
                 <Calendar size={20} />
               </div>
               <div>
@@ -467,17 +465,17 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-emerald-700 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-emerald-700" />
           </button>
 
           {/* Messagerie Vendeurs */}
           <button
             type="button"
             onClick={() => onSelectTab("messages")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-orange-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-[#C7D300]/15 border border-gray-200/70 hover:border-orange-400/50 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-[#C7D300]/20 text-[#0F1D27] flex items-center justify-center shrink-0">
                 <MessageSquare size={20} />
               </div>
               <div>
@@ -489,17 +487,17 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27] transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-[#0F1D27]" />
           </button>
 
           {/* Assistance SAV */}
           <button
             type="button"
             onClick={() => onSelectTab("tickets")}
-            className="flex items-center justify-between p-4 rounded-2xl bg-gray-50 hover:bg-purple-50/60 border border-gray-200/70 hover:border-purple-400/50 transition-all text-left group cursor-pointer"
+            className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-purple-50/60 border border-gray-200/70 hover:border-purple-400/50 transition-colors text-left group cursor-pointer"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
                 <LifeBuoy size={20} />
               </div>
               <div>
@@ -511,14 +509,14 @@ export default function ClientProfileSection({
                 </span>
               </div>
             </div>
-            <ChevronRight size={16} className="text-gray-400 group-hover:text-purple-700 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight size={16} className="text-gray-400 group-hover:text-purple-700" />
           </button>
 
         </div>
       </div>
 
       {/* 5. Sécurité et Déconnexion */}
-      <div className="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-xl p-6 border border-gray-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h4 className="font-bold text-gray-900 text-sm">Gestion de session</h4>
           <p className="text-xs text-gray-500">

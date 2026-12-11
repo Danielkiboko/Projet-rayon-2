@@ -52,7 +52,7 @@ export default function ClientBuyerProtectionBanner({ compact = false, onOpenTic
       <motion.div
         initial={{ opacity: 0, y: -6 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-emerald-50 via-white to-blue-50 border border-emerald-200/70 rounded-2xl text-xs overflow-x-auto scrollbar-none"
+        className="flex items-center gap-2 px-4 py-2.5 bg-emerald-50 border border-emerald-200/70 rounded-xl text-xs overflow-x-auto scrollbar-none"
       >
         <div className="flex items-center gap-1.5 shrink-0">
           <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
@@ -98,17 +98,13 @@ export default function ClientBuyerProtectionBanner({ compact = false, onOpenTic
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-[#0F1D27] via-[#1a3040] to-[#0d2534] text-white mb-5 shadow-lg shadow-emerald-900/10"
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="relative overflow-hidden rounded-xl border border-emerald-500/30 bg-[#0F1D27] text-white mb-5"
     >
-      {/* Decorative background glows */}
-      <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl -ml-10 -mb-10 pointer-events-none" />
-
       {/* Top badge header */}
       <div className="relative z-10 px-5 sm:px-7 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shadow-md shadow-emerald-900/30">
+          <div className="w-10 h-10 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
             <ShieldCheck size={22} />
           </div>
           <div>
@@ -116,8 +112,8 @@ export default function ClientBuyerProtectionBanner({ compact = false, onOpenTic
               <h3 className="font-black text-base sm:text-lg tracking-tight text-white">
                 Garantie Sérénité Rayons
               </h3>
-              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                <Star size={9} fill="currentColor" /> Protection 100% active
+              <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <Star size={9} fill="currentColor" /> Protection active
               </span>
             </div>
             <p className="text-xs text-white/70 mt-0.5">
@@ -148,16 +144,13 @@ export default function ClientBuyerProtectionBanner({ compact = false, onOpenTic
         {GUARANTEES.map((g, i) => {
           const Icon = g.icon;
           return (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.07 }}
               className={`flex flex-col items-center text-center px-4 py-5 gap-2 ${
                 i < 2 ? "border-b sm:border-b-0 border-white/10" : ""
               }`}
             >
-              <div className={`w-9 h-9 rounded-xl ${g.bg} border flex items-center justify-center shadow-md ${g.glow}`}>
+              <div className={`w-9 h-9 rounded-lg ${g.bg} border flex items-center justify-center`}>
                 <Icon size={18} className={g.color} />
               </div>
               <div>
@@ -168,7 +161,7 @@ export default function ClientBuyerProtectionBanner({ compact = false, onOpenTic
                   {g.desc}
                 </div>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>

@@ -19,6 +19,7 @@ export interface MenuItem {
   title: string;
   href: string;
   icon: React.ElementType;
+  group?: string;
   badge?: number;
   locked?: boolean;
 }
@@ -38,16 +39,16 @@ export interface ServiceTheme {
 }
 
 const standardProductMenu: MenuItem[] = [
-  { title: "Dashboard",          href: "/supplier",          icon: LayoutDashboard },
-  { title: "Mes Produits",       href: "/supplier/products", icon: Package },
-  { title: "Commandes",          href: "/supplier/orders",   icon: ShoppingCart },
-  { title: "Messages",           href: "/supplier/messages", icon: MessageSquare },
-  { title: "Proformas & Factures", href: "/supplier/invoices", icon: FileText },
-  { title: "Livre de caisse",    href: "/supplier/finance",  icon: Wallet },
-  { title: "Rapports",           href: "/supplier/reports",  icon: BarChart3 },
-  { title: "Tickets & Support",  href: "/supplier/tickets",  icon: LifeBuoy },
-  { title: "Livreurs",           href: "/supplier/drivers",  icon: Truck },
-  { title: "Paramètres",         href: "/supplier/settings", icon: Settings },
+  { group: "Pilotage",          title: "Dashboard",            href: "/supplier",          icon: LayoutDashboard },
+  { group: "Pilotage",          title: "Rapports",             href: "/supplier/reports",  icon: BarChart3 },
+  { group: "Ventes & Stock",    title: "Mes Produits",         href: "/supplier/products", icon: Package },
+  { group: "Ventes & Stock",    title: "Commandes",            href: "/supplier/orders",   icon: ShoppingCart },
+  { group: "Ventes & Stock",    title: "Livreurs",             href: "/supplier/drivers",  icon: Truck },
+  { group: "Relation Client",   title: "Messages",             href: "/supplier/messages", icon: MessageSquare },
+  { group: "Relation Client",   title: "Tickets & Support",    href: "/supplier/tickets",  icon: LifeBuoy },
+  { group: "Finances & Gestion",title: "Proformas & Factures", href: "/supplier/invoices", icon: FileText },
+  { group: "Finances & Gestion",title: "Livre de caisse",      href: "/supplier/finance",  icon: Wallet },
+  { group: "Finances & Gestion",title: "Paramètres",           href: "/supplier/settings", icon: Settings },
 ];
 
 export const themeConfig: Record<ServiceType, ServiceTheme> = {
@@ -63,10 +64,10 @@ export const themeConfig: Record<ServiceType, ServiceTheme> = {
       activeMenuText: "text-[#C7D300]",
     },
     menu: [
-      { title: "Dashboard",       href: "/supplier",          icon: LayoutDashboard },
-      { title: "Livre de caisse", href: "/supplier/finance",  icon: Wallet },
-      { title: "Tickets & Support", href: "/supplier/tickets", icon: LifeBuoy },
-      { title: "Paramètres",      href: "/supplier/settings", icon: Settings },
+      { group: "Pilotage",           title: "Dashboard",         href: "/supplier",          icon: LayoutDashboard },
+      { group: "Finances & Gestion", title: "Livre de caisse",   href: "/supplier/finance",  icon: Wallet },
+      { group: "Relation Client",    title: "Tickets & Support", href: "/supplier/tickets",  icon: LifeBuoy },
+      { group: "Finances & Gestion", title: "Paramètres",        href: "/supplier/settings", icon: Settings },
     ]
   },
   mode: {
@@ -94,15 +95,15 @@ export const themeConfig: Record<ServiceType, ServiceTheme> = {
       activeMenuText: "text-[#4C6EF5]",
     },
     menu: [
-      { title: "Dashboard",          href: "/supplier",          icon: LayoutDashboard },
-      { title: "Mes Biens",          href: "/supplier/properties", icon: Building },
-      { title: "Locataires",         href: "/supplier/tenants",  icon: Users },
-      { title: "Messages",           href: "/supplier/messages", icon: MessageSquare },
-      { title: "Proformas & Factures", href: "/supplier/invoices", icon: FileText },
-      { title: "Livre de caisse",    href: "/supplier/finance",  icon: Wallet },
-      { title: "Rapports",           href: "/supplier/reports",  icon: BarChart3 },
-      { title: "Tickets & Support",  href: "/supplier/tickets",  icon: LifeBuoy },
-      { title: "Paramètres",         href: "/supplier/settings", icon: Settings },
+      { group: "Pilotage",           title: "Dashboard",            href: "/supplier",            icon: LayoutDashboard },
+      { group: "Pilotage",           title: "Rapports",             href: "/supplier/reports",    icon: BarChart3 },
+      { group: "Parc Immobilier",    title: "Mes Biens",            href: "/supplier/properties", icon: Building },
+      { group: "Parc Immobilier",    title: "Locataires",           href: "/supplier/tenants",    icon: Users },
+      { group: "Relation Client",    title: "Messages",             href: "/supplier/messages",   icon: MessageSquare },
+      { group: "Relation Client",    title: "Tickets & Support",    href: "/supplier/tickets",    icon: LifeBuoy },
+      { group: "Finances & Gestion", title: "Proformas & Factures", href: "/supplier/invoices",   icon: FileText },
+      { group: "Finances & Gestion", title: "Livre de caisse",      href: "/supplier/finance",    icon: Wallet },
+      { group: "Finances & Gestion", title: "Paramètres",           href: "/supplier/settings",   icon: Settings },
     ]
   },
   connect: {

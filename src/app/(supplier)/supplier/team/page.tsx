@@ -524,7 +524,7 @@ export default function SupplierTeamPage() {
                 </span>
               </div>
               <p className="text-xs text-gray-400">
-                Sélectionnez les pages auxquelles votre sous-agent aura accès. S'il n'y a aucune sélection, l'accès sera limité à la consultation standard.
+                Sélectionnez les pages auxquelles votre sous-agent aura accès. Si aucune case n&apos;est cochée, l&apos;accès opérationnel par défaut à l&apos;espace boutique s&apos;applique.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2">

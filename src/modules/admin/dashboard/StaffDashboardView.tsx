@@ -36,6 +36,9 @@ import {
   SlidersHorizontal,
   X,
   Save,
+  UtensilsCrossed,
+  Shirt,
+  Wifi,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { hasAdminAccess } from "@/lib/permissions";
@@ -255,13 +258,13 @@ export default function StaffDashboardView() {
       const resJson = await res.json();
       if (resJson.success) {
         alert(
-          `✅ Rapports journaliers (07h00) envoyés !\n` +
+          `Rapports journaliers (07h00) envoyés !\n` +
             `• Période : ${resJson.date}\n` +
             `• Fournisseurs notifiés : ${resJson.suppliersNotified} / ${resJson.suppliersCount}\n` +
             `• Volume d'affaires : ${resJson.metrics?.totalGlobalTurnover?.toLocaleString("fr-FR")} $`
         );
       } else {
-        alert(`❌ Erreur: ${resJson.error || "Impossible d'envoyer les rapports"}`);
+        alert(`Erreur : ${resJson.error || "Impossible d'envoyer les rapports"}`);
       }
     } catch (err: any) {
       alert(`Erreur: ${err.message || "Erreur de connexion"}`);
@@ -274,7 +277,7 @@ export default function StaffDashboardView() {
     return (
       <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-white flex flex-col items-center">
-          <ShieldAlert size={44} className="text-[#C7D300] mb-3 animate-pulse" />
+          <ShieldAlert size={44} className="text-[#C7D300] mb-3" />
           <p className="text-xs font-medium text-gray-400">Vérification des accès sécurisés...</p>
         </div>
       </div>
@@ -285,21 +288,21 @@ export default function StaffDashboardView() {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-gray-400">
         <div className="w-10 h-10 border-2 border-[#C7D300] border-t-transparent rounded-full animate-spin mb-3" />
-        <p className="text-sm font-medium animate-pulse">Chargement de vos statistiques, objectifs et prévoyances...</p>
+        <p className="text-sm font-medium">Chargement de vos statistiques, objectifs et prévoyances...</p>
       </div>
     );
   }
 
   if (error && !data) {
     return (
-      <div className="max-w-xl mx-auto mt-12 bg-[#0F1A23] border border-red-500/30 rounded-2xl p-6 text-center">
+      <div className="max-w-xl mx-auto mt-12 bg-[#0F1A23] border border-red-500/30 rounded-xl p-6 text-center">
         <AlertTriangle size={36} className="text-red-400 mx-auto mb-3" />
         <h2 className="text-base font-bold text-white mb-1">Erreur de chargement</h2>
         <p className="text-xs text-gray-400 mb-4">{error}</p>
         <button
           type="button"
           onClick={() => loadDashboard(rangeDays, false)}
-          className="px-4 py-2 rounded-xl bg-[#C7D300] text-[#0F1D27] text-xs font-bold cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#C7D300] text-[#0F1D27] text-xs font-bold cursor-pointer"
         >
           Réessayer
         </button>
@@ -984,8 +987,8 @@ export default function StaffDashboardView() {
             <h1 className="text-xl font-bold text-white tracking-tight">
               {currentHeader.title}
             </h1>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 uppercase tracking-wider whitespace-nowrap">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 uppercase tracking-wider whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               {currentHeader.badge}
             </span>
           </div>
@@ -1087,7 +1090,7 @@ export default function StaffDashboardView() {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.04, duration: 0.2 }}
+              transition={{ duration: 0.2 }}
               className={`bg-white/[0.03] border rounded-xl p-4 flex flex-col justify-between gap-2.5 transition-colors relative overflow-hidden group ${
                 kpi.href ? "cursor-pointer hover:border-white/20 hover:bg-white/[0.05]" : ""
               } ${kpi.alert ? "border-amber-500/30" : "border-white/[0.08]"}`}
@@ -1150,7 +1153,7 @@ export default function StaffDashboardView() {
         {/* ══════ COLONNE CENTRALE (2/3) ══════ */}
         <div className="lg:col-span-2 space-y-6">
           {/* 1. COURBE D'ÉVOLUTION (7j / 30j / 90j) */}
-          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md">
+          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5">
             <RevenueAreaChart
               data={primaryChartConfig.data}
               title={primaryChartConfig.title}
@@ -1166,7 +1169,7 @@ export default function StaffDashboardView() {
 
           {/* 2. JAUGES D'OBJECTIFS MENSUELS (Targets & Rythme du mois) */}
           {goalGauges.length > 0 && (
-            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md space-y-4">
+            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-[#C7D300]/15 border border-[#C7D300]/25 flex items-center justify-center text-[#C7D300]">
@@ -1243,7 +1246,7 @@ export default function StaffDashboardView() {
 
           {/* 3. MODULE PRÉVOYANCES & PROJECTIONS */}
           {(activePole === "overview" || activePole === "finance") && fin && (
-            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md space-y-5">
+            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-[#C7D300]/15 border border-[#C7D300]/25 flex items-center justify-center text-[#C7D300]">
@@ -1338,7 +1341,7 @@ export default function StaffDashboardView() {
           )}
 
           {activePole === "logistics" && log && (
-            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md space-y-4">
+            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
                 <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400">
                   <Gauge size={16} />
@@ -1380,7 +1383,7 @@ export default function StaffDashboardView() {
           )}
 
           {activePole === "support" && sup && (
-            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md space-y-4">
+            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
                 <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
                   <CalendarClock size={16} />
@@ -1411,7 +1414,7 @@ export default function StaffDashboardView() {
           )}
 
           {activePole === "catalogue" && cat && (
-            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md space-y-4">
+            <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 space-y-4">
               <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08]">
                 <div className="w-8 h-8 rounded-lg bg-[#00B5A5]/15 border border-[#00B5A5]/25 flex items-center justify-center text-[#00B5A5]">
                   <Sparkles size={16} />
@@ -1423,22 +1426,22 @@ export default function StaffDashboardView() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-black/25 border border-white/[0.06] rounded-xl p-3.5">
-                  <span className="text-[10px] text-[#FF6B35] uppercase font-bold block">🍽️ Saveurs</span>
+                  <span className="text-[10px] text-[#FF6B35] uppercase font-bold inline-flex items-center gap-1"><UtensilsCrossed size={11} /> Saveurs</span>
                   <span className="text-lg font-extrabold text-white mt-0.5 block">{cat.forecasts.rayonCounts.saveurs}</span>
                   <span className="text-[10px] text-gray-500">Plats &amp; articles</span>
                 </div>
                 <div className="bg-black/25 border border-white/[0.06] rounded-xl p-3.5">
-                  <span className="text-[10px] text-[#D4B08C] uppercase font-bold block">👗 Mode</span>
+                  <span className="text-[10px] text-[#D4B08C] uppercase font-bold inline-flex items-center gap-1"><Shirt size={11} /> Mode</span>
                   <span className="text-lg font-extrabold text-white mt-0.5 block">{cat.forecasts.rayonCounts.mode}</span>
                   <span className="text-[10px] text-gray-500">Vêtements &amp; style</span>
                 </div>
                 <div className="bg-black/25 border border-white/[0.06] rounded-xl p-3.5">
-                  <span className="text-[10px] text-[#00B5A5] uppercase font-bold block">📡 Connect</span>
+                  <span className="text-[10px] text-[#00B5A5] uppercase font-bold inline-flex items-center gap-1"><Wifi size={11} /> Connect</span>
                   <span className="text-lg font-extrabold text-white mt-0.5 block">{cat.forecasts.rayonCounts.connect}</span>
                   <span className="text-[10px] text-gray-500">High-Tech &amp; équipements</span>
                 </div>
                 <div className="bg-black/25 border border-white/[0.06] rounded-xl p-3.5">
-                  <span className="text-[10px] text-[#4C6EF5] uppercase font-bold block">🏢 Immo</span>
+                  <span className="text-[10px] text-[#4C6EF5] uppercase font-bold inline-flex items-center gap-1"><Building size={11} /> Immo</span>
                   <span className="text-lg font-extrabold text-white mt-0.5 block">{cat.forecasts.rayonCounts.immo}</span>
                   <span className="text-[10px] text-gray-500">Biens &amp; hôtels</span>
                 </div>
@@ -1447,7 +1450,7 @@ export default function StaffDashboardView() {
           )}
 
           {/* 4. TABLEAU D'ACTIVITÉ RÉCENTE / PRIORITÉS */}
-          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-md">
+          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5 sm:p-6">
             {(activePole === "overview" || activePole === "finance") && fin && (
               <>
                 <div className="flex items-center justify-between mb-4">
@@ -1634,7 +1637,7 @@ export default function StaffDashboardView() {
                       {(cat.recentPendingItems || []).length === 0 ? (
                         <tr>
                           <td colSpan={4} className="p-6 text-center text-emerald-400 text-xs font-semibold">
-                            ✅ Aucune annonce en attente de modération.
+                            <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={14} /> Aucune annonce en attente de modération.</span>
                           </td>
                         </tr>
                       ) : (
@@ -1683,7 +1686,7 @@ export default function StaffDashboardView() {
             subtitle={pieConfig.subtitle}
           />
 
-          <div className="bg-[#0F1A23] rounded-2xl p-5 border border-white/[0.08] shadow-md">
+          <div className="bg-[#0F1A23] rounded-xl p-5 border border-white/[0.08]">
             <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/[0.06]">
               <div className="w-7 h-7 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-400">
                 <Bell size={15} />
@@ -1719,24 +1722,23 @@ export default function StaffDashboardView() {
             </div>
           </div>
 
-          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-2xl p-5 shadow-md relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[#C7D300]/[0.04] rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none" />
-            <h3 className="text-sm font-bold text-white uppercase tracking-wide mb-4 relative z-10">
+          <div className="bg-[#0F1A23] border border-white/[0.08] rounded-xl p-5">
+            <h3 className="text-sm font-bold text-white uppercase tracking-wide mb-4">
               Actions Rapides
             </h3>
-            <div className="space-y-3 relative z-10">
+            <div className="space-y-3">
               {actions.map((action, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl p-4 border bg-white/[0.03] border-white/[0.06] hover:border-white/20 hover:bg-white/[0.05] transition-all"
+                  className="rounded-xl p-4 border bg-white/[0.03] border-white/[0.06] hover:border-white/20 hover:bg-white/[0.05] transition-colors"
                 >
                   <h4 className="text-sm font-semibold text-white mb-1">{action.title}</h4>
                   <p className="text-xs text-gray-400 mb-3 leading-relaxed">{action.description}</p>
                   <Link
                     href={action.href}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
+                    className={`w-full py-2.5 px-4 rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-2 ${
                       action.isPrimary
-                        ? "bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] shadow-md shadow-[#C7D300]/15"
+                        ? "bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27]"
                         : "bg-white/10 hover:bg-white/15 text-white border border-white/10"
                     }`}
                   >
@@ -1749,7 +1751,7 @@ export default function StaffDashboardView() {
           </div>
 
           {data?.isFullAdmin && (
-            <div className="bg-gradient-to-br from-[#0F1D27] to-[#12232E] rounded-2xl p-5 border border-[#C7D300]/25 shadow-md">
+            <div className="bg-[#142430] rounded-xl p-5 border border-[#C7D300]/25">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-lg bg-[#C7D300]/15 flex items-center justify-center text-[#C7D300]">
                   <Mail size={15} />
@@ -1763,7 +1765,7 @@ export default function StaffDashboardView() {
                 type="button"
                 onClick={handleTriggerDailyReports}
                 disabled={isSendingReports}
-                className="w-full py-2.5 px-4 bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-bold rounded-xl text-xs transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full py-2.5 px-4 bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 <Mail size={14} className={isSendingReports ? "animate-spin" : ""} />
                 <span>{isSendingReports ? "Diffusion en cours..." : "Envoyer les Rapports Journaliers"}</span>

@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
 import { recordAuditLog } from "@/server/auditLog";
 import { purgeUserAccountCompletely } from "@/lib/purgeUserAccount";
+import { cacheDel } from "@/lib/cache";
 
 /**
  * POST /api/admin/team/revoke
@@ -47,7 +48,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const purgeResult = await purgeUserAccountCompletely(userId);
+    const purgeResult = await purgeUserAccountCompletely(userId, { email: targetEmail || body.email || null });
+    await cacheDel("admin:suppliers:list:v1");
 
     recordAuditLog({
       action: "USER_DELETED",

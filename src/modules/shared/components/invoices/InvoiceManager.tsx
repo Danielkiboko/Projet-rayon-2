@@ -383,7 +383,7 @@ export default function InvoiceManager() {
       </div>
 
       {/* Main Container */}
-      <div className="bg-[#0F1D27] border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
         {/* Search and Universe Filters */}
         <div className="p-4 border-b border-white/10 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-black/20">
           <div className="relative max-w-sm w-full">
@@ -408,35 +408,35 @@ export default function InvoiceManager() {
             </button>
             <button
               onClick={() => setSelectedRayonFilter("mode")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
-                selectedRayonFilter === "mode" ? "bg-[#D4B08C] text-[#0F1D27] shadow-sm font-bold" : "bg-white/5 text-gray-400 hover:text-[#D4B08C]"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                selectedRayonFilter === "mode" ? "bg-[#D4B08C] text-[#0F1D27] font-bold" : "bg-white/5 text-gray-400 hover:text-[#D4B08C]"
               }`}
             >
-              <span>👗</span> Mode ({modeCount})
+              <Shirt size={13} /> Mode ({modeCount})
             </button>
             <button
               onClick={() => setSelectedRayonFilter("connect")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
-                selectedRayonFilter === "connect" ? "bg-[#00B5A5] text-white shadow-sm font-bold" : "bg-white/5 text-gray-400 hover:text-[#00B5A5]"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                selectedRayonFilter === "connect" ? "bg-[#00B5A5] text-white font-bold" : "bg-white/5 text-gray-400 hover:text-[#00B5A5]"
               }`}
             >
-              <span>⚡</span> Connect ({connectCount})
+              <Wifi size={13} /> Connect ({connectCount})
             </button>
             <button
               onClick={() => setSelectedRayonFilter("saveurs")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
-                selectedRayonFilter === "saveurs" ? "bg-[#FF6B35] text-white shadow-sm font-bold" : "bg-white/5 text-gray-400 hover:text-[#FF6B35]"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                selectedRayonFilter === "saveurs" ? "bg-[#FF6B35] text-white font-bold" : "bg-white/5 text-gray-400 hover:text-[#FF6B35]"
               }`}
             >
-              <span>🍽️</span> Saveurs ({saveursCount})
+              <UtensilsCrossed size={13} /> Saveurs ({saveursCount})
             </button>
             <button
               onClick={() => setSelectedRayonFilter("immo")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
-                selectedRayonFilter === "immo" ? "bg-[#4C6EF5] text-white shadow-sm font-bold" : "bg-white/5 text-gray-400 hover:text-[#4C6EF5]"
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                selectedRayonFilter === "immo" ? "bg-[#4C6EF5] text-white font-bold" : "bg-white/5 text-gray-400 hover:text-[#4C6EF5]"
               }`}
             >
-              <span>🏠</span> Immo ({immoCount})
+              <Home size={13} /> Immo ({immoCount})
             </button>
           </div>
         </div>
@@ -645,7 +645,7 @@ export default function InvoiceManager() {
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              className="w-full max-w-3xl bg-[#0F1D27] border border-white/15 rounded-3xl shadow-2xl flex flex-col max-h-[92vh] my-4 overflow-hidden"
+              className="w-full max-w-3xl bg-[#0F1D27] border border-white/15 rounded-xl flex flex-col max-h-[92vh] my-4 overflow-hidden"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between p-5 border-b border-white/10 bg-black/40">
@@ -728,20 +728,20 @@ export default function InvoiceManager() {
                     <button
                       type="button"
                       onClick={() => setImmoBranch("habitation")}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
-                        immoBranch === "habitation" ? "bg-[#4C6EF5]/20 border-[#4C6EF5] text-white shadow-xs" : "border-white/10 text-gray-400"
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+                        immoBranch === "habitation" ? "bg-[#4C6EF5]/20 border-[#4C6EF5] text-white" : "border-white/10 text-gray-400"
                       }`}
                     >
-                      🏠 Habitation & Bail
+                      <Home size={13} /> Habitation &amp; Bail
                     </button>
                     <button
                       type="button"
                       onClick={() => setImmoBranch("hotel")}
-                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition-all ${
+                      className={`flex-1 py-2 px-3 rounded-lg text-xs font-bold border transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
                         immoBranch === "hotel" ? "bg-amber-500/20 border-amber-500 text-amber-300" : "border-white/10 text-gray-400"
                       }`}
                     >
-                      🏨 Hôtellerie & Séjour
+                      <Hotel size={13} /> Hôtellerie &amp; Séjour
                     </button>
                   </div>
                 )}
@@ -794,7 +794,7 @@ export default function InvoiceManager() {
 
                 {/* Specific Helper Assistants */}
                 {selectedRayon === "immo" && immoBranch === "hotel" && (
-                  <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-3">
+                  <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
                         <Hotel size={14} /> Assistant Séjour Hôtelier
@@ -847,7 +847,7 @@ export default function InvoiceManager() {
                 )}
 
                 {selectedRayon === "immo" && immoBranch === "habitation" && (
-                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl space-y-3">
+                  <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl space-y-3">
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
                       <Home size={14} /> Assistant Loyer & Bail
                     </span>
@@ -885,7 +885,7 @@ export default function InvoiceManager() {
                 )}
 
                 {/* Client Information */}
-                <div className="p-4 bg-black/20 border border-white/10 rounded-2xl space-y-3">
+                <div className="p-4 bg-black/20 border border-white/10 rounded-xl space-y-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-gray-300">Coordonnées du Client</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -995,7 +995,7 @@ export default function InvoiceManager() {
                 </div>
 
                 {/* Financial Summary */}
-                <div className="p-4 bg-black/30 border border-white/10 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div className="p-4 bg-black/30 border border-white/10 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="flex items-center gap-3">
                     <label className="text-xs text-gray-400">Taux TVA / Taxe (%) :</label>
                     <input

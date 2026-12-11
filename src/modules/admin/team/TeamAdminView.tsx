@@ -26,7 +26,8 @@ import {
   ChevronDown,
   ChevronUp,
   Layers,
-  Eye
+  Eye,
+  Building2,
 } from "lucide-react";
 import { db, auth } from "@/lib/firebase";
 import { collection, query, where, getDocs, doc, updateDoc, onSnapshot, serverTimestamp, limit } from "firebase/firestore";
@@ -582,8 +583,8 @@ export default function AdminTeamPage() {
 
     if (posList.length <= 1) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-          <span>{primaryDef?.icon || "🛡️"}</span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+          <ShieldCheck size={12} className="shrink-0" />
           <span>{primaryDef?.label || primaryPos}</span>
         </span>
       );
@@ -591,8 +592,8 @@ export default function AdminTeamPage() {
 
     return (
       <div className="flex items-center gap-1.5 flex-wrap">
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
-          <span>{primaryDef?.icon || "🛡️"}</span>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+          <ShieldCheck size={12} className="shrink-0" />
           <span>{primaryDef?.label || primaryPos}</span>
         </span>
         <button
@@ -869,7 +870,7 @@ export default function AdminTeamPage() {
                                   ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
                                   : "bg-purple-500/20 text-purple-300 border border-purple-500/30"
                               }`}>
-                                {isMemberSuperAdmin ? "👑" : member.name.charAt(0).toUpperCase()}
+                                {isMemberSuperAdmin ? <Crown size={16} /> : member.name.charAt(0).toUpperCase()}
                               </div>
                               <div className="min-w-0">
                                 <p className="font-semibold text-white truncate max-w-[180px]">{member.name}</p>
@@ -887,8 +888,8 @@ export default function AdminTeamPage() {
                             {renderScopeDescription(member)}
                           </td>
                           <td className="px-4 py-3 whitespace-nowrap">
-                            <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-lg">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                               Actif
                             </span>
                           </td>
@@ -918,7 +919,7 @@ export default function AdminTeamPage() {
                               </div>
                             ) : isMemberSuperAdmin ? (
                               <span className="inline-flex items-center gap-1 text-xs text-amber-400 font-semibold px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-lg">
-                                👑 Propriétaire Système
+                                <Crown size={12} /> Propriétaire Système
                               </span>
                             ) : null}
                           </td>
@@ -949,7 +950,7 @@ export default function AdminTeamPage() {
                                     return (
                                       <div key={pos} className="bg-white/4 border border-white/8 rounded-xl p-3.5 space-y-2">
                                         <div className="flex items-center gap-1.5">
-                                          <span>{def?.icon || "🛡️"}</span>
+                                          <ShieldCheck size={14} className="text-indigo-400 shrink-0" />
                                           <span className="text-xs font-bold text-white">{def?.label || pos}</span>
                                         </div>
                                         <p className="text-[11px] text-gray-300 leading-relaxed">
@@ -1071,14 +1072,17 @@ export default function AdminTeamPage() {
                                   setIsUpdating(true);
                                   try {
                                     const token = await auth.currentUser?.getIdToken();
-                                    await fetch("/api/users/delete", {
+                                    const res = await fetch("/api/users/delete", {
                                       method: "POST",
                                       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-                                      body: JSON.stringify({ uid: sub.id })
+                                      body: JSON.stringify({ uid: sub.id, email: sub.email || undefined })
                                     });
-                                    setSuccessMessage("Sous-agent supprimé avec succès.");
+                                    const data = await res.json().catch(() => ({}));
+                                    if (!res.ok) throw new Error(data.error || "Erreur lors de la suppression.");
+                                    setSubSuppliers((prev) => prev.filter((item) => item.id !== sub.id));
+                                    setSuccessMessage("Sous-agent supprimé définitivement.");
                                   } catch (err: any) {
-                                    setErrorMessage("Erreur lors de la suppression.");
+                                    setErrorMessage(err?.message || "Erreur lors de la suppression.");
                                   } finally {
                                     setIsUpdating(false);
                                   }
@@ -1131,7 +1135,7 @@ export default function AdminTeamPage() {
                             ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
                             : "bg-purple-500/20 text-purple-300 border border-purple-500/30"
                         }`}>
-                          {isMemberSuperAdmin ? "👑" : member.name.charAt(0).toUpperCase()}
+                          {isMemberSuperAdmin ? <Crown size={16} /> : member.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
                           <p className="font-semibold text-white text-sm truncate">{member.name}</p>
@@ -1142,8 +1146,8 @@ export default function AdminTeamPage() {
                         </div>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-full shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded-lg shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                         Actif
                       </span>
                     </div>
@@ -1176,7 +1180,7 @@ export default function AdminTeamPage() {
                             return (
                               <div key={pos} className="bg-white/5 border border-white/10 rounded-lg p-2.5 space-y-1">
                                 <div className="flex items-center gap-1.5">
-                                  <span>{def?.icon || "🛡️"}</span>
+                                  <ShieldCheck size={13} className="text-indigo-400 shrink-0" />
                                   <span className="text-[11px] font-bold text-white">{def?.label || pos}</span>
                                 </div>
                                 <p className="text-[10px] text-gray-300">
@@ -1214,8 +1218,8 @@ export default function AdminTeamPage() {
                             </button>
                           </>
                         ) : (
-                          <span className="text-[11px] text-amber-400 font-semibold px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-lg w-full text-center">
-                            👑 Propriétaire Système (Intouchable)
+                          <span className="inline-flex items-center justify-center gap-1 text-[11px] text-amber-400 font-semibold px-2.5 py-1 bg-amber-500/10 border border-amber-500/20 rounded-lg w-full text-center">
+                            <Crown size={12} /> Propriétaire Système (Intouchable)
                           </span>
                         )}
                       </div>
@@ -1260,7 +1264,7 @@ export default function AdminTeamPage() {
 
                     <div className="flex items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/20">
-                        <span>🏠</span>
+                        <Building2 size={13} />
                         <span className="capitalize">{sub.serviceAttached || "Immobilier"}</span>
                       </span>
                     </div>
@@ -1312,14 +1316,17 @@ export default function AdminTeamPage() {
                             setIsUpdating(true);
                             try {
                               const token = await auth.currentUser?.getIdToken();
-                              await fetch("/api/users/delete", {
+                              const res = await fetch("/api/users/delete", {
                                 method: "POST",
                                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-                                body: JSON.stringify({ uid: sub.id })
+                                body: JSON.stringify({ uid: sub.id, email: sub.email || undefined })
                               });
-                              setSuccessMessage("Sous-agent supprimé avec succès.");
+                              const data = await res.json().catch(() => ({}));
+                              if (!res.ok) throw new Error(data.error || "Erreur lors de la suppression.");
+                              setSubSuppliers((prev) => prev.filter((item) => item.id !== sub.id));
+                              setSuccessMessage("Sous-agent supprimé définitivement.");
                             } catch (err: any) {
-                              setErrorMessage("Erreur lors de la suppression.");
+                              setErrorMessage(err?.message || "Erreur lors de la suppression.");
                             } finally {
                               setIsUpdating(false);
                             }
@@ -1341,7 +1348,7 @@ export default function AdminTeamPage() {
 
       {/* Promote Existing User by Search */}
       {isSuper && (
-        <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl space-y-4">
+        <div className="bg-white/5 border border-white/10 rounded-xl p-6 space-y-4">
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-2">
               <UserCheck className="text-indigo-400" size={18} />
@@ -1391,19 +1398,19 @@ export default function AdminTeamPage() {
                 <select
                   value={selectedPromotePositions[0] || "GESTIONNAIRE_ADMIN"}
                   onChange={(e: any) => setSelectedPromotePositions([e.target.value as StaffPosition])}
-                  className="px-3 py-2 bg-black/40 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500 [&>option]:bg-[#0F1D27]"
+                  className="px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:border-indigo-500 [&>option]:bg-[#0F1D27]"
                 >
-                  <option value="SUB_ADMIN">👑 Sous-Administrateur Général (Accès complet)</option>
-                  <option value="GESTIONNAIRE_ADMIN">📋 Gestionnaire Administratif & KYC</option>
-                  <option value="RESPONSABLE_LOGISTIQUE">🚚 Responsable Logistique & Livraisons</option>
-                  <option value="RESPONSABLE_FINANCIER">💼 Responsable Financier & Caisse</option>
-                  <option value="RESPONSABLE_CATALOGUE">📦 Responsable Catalogue & Produits</option>
-                  <option value="SUPPORT_CLIENT">🎧 Support Client & Réclamations</option>
+                  <option value="SUB_ADMIN">Sous-Administrateur Général (Accès complet)</option>
+                  <option value="GESTIONNAIRE_ADMIN">Gestionnaire Administratif & KYC</option>
+                  <option value="RESPONSABLE_LOGISTIQUE">Responsable Logistique & Livraisons</option>
+                  <option value="RESPONSABLE_FINANCIER">Responsable Financier & Caisse</option>
+                  <option value="RESPONSABLE_CATALOGUE">Responsable Catalogue & Produits</option>
+                  <option value="SUPPORT_CLIENT">Support Client & Réclamations</option>
                 </select>
                 <button
                   onClick={handlePromoteSearchedUser}
                   disabled={isUpdating}
-                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all shadow-md shrink-0 cursor-pointer"
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-lg transition-colors shrink-0 cursor-pointer"
                 >
                   {isUpdating ? "Enregistrement..." : "Attribuer la fonction"}
                 </button>
@@ -1415,7 +1422,7 @@ export default function AdminTeamPage() {
 
       {/* Pending Drivers Deletion Requests */}
       {pendingDrivers.length > 0 && (
-        <div className="bg-orange-500/10 border border-orange-500/30 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl overflow-hidden">
           <div className="p-4 bg-orange-500/20 border-b border-orange-500/30 flex items-center gap-2 text-orange-300">
             <AlertTriangle size={18} />
             <h3 className="font-bold text-sm text-white">Demandes de suppression de livreurs en attente ({pendingDrivers.length})</h3>
@@ -1473,7 +1480,7 @@ export default function AdminTeamPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl overflow-hidden"
+              className="w-full max-w-lg bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden"
             >
               <div className="flex items-center justify-between p-6 border-b border-white/10 bg-[#0F1D27]">
                 <div>
@@ -1625,7 +1632,7 @@ export default function AdminTeamPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#0B151E] border border-white/10 rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl"
+              className="bg-[#0B151E] border border-white/10 rounded-xl w-full max-w-xl overflow-hidden"
             >
               <div className="p-5 border-b border-white/10 flex items-center justify-between">
                 <div>

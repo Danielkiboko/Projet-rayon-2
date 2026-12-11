@@ -180,18 +180,6 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F1D27] relative selection:bg-[#C7D300]/30 selection:text-[#0F1D27] overflow-x-hidden">
-      {/* Ambient Chromatic Mesh Glow customized per Rayon */}
-      <div 
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(800px,100vw)] h-[450px] rounded-full blur-[140px] pointer-events-none -z-0 opacity-30"
-        style={{
-          background: isMode
-            ? "radial-gradient(circle, rgba(212, 176, 140, 0.5) 0%, transparent 70%)"
-            : isSaveurs
-            ? "radial-gradient(circle, rgba(255, 107, 53, 0.4) 0%, transparent 70%)"
-            : "radial-gradient(circle, rgba(0, 181, 165, 0.4) 0%, transparent 70%)"
-        }}
-      />
-
       <RayonNavbar 
         category={category}
         lang={lang}
@@ -206,37 +194,32 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
             key={src}
             src={src}
             alt={`${t[category] || category} ${idx + 1}`}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
-              idx === activeSlide ? "opacity-100 scale-105" : "opacity-0 scale-100"
+            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-out ${
+              idx === activeSlide ? "opacity-100" : "opacity-0"
             }`}
           />
         ))}
-        <div className={`absolute inset-0 bg-gradient-to-r ${bgGradient} to-transparent`}></div>
+        <div className="absolute inset-0 bg-[#0F1D27]/55" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
           <div className="max-w-2xl">
-            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/20 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-full mb-2 sm:mb-3 border border-white/30 uppercase w-max backdrop-blur-xs">
+            <span className="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 bg-white/15 text-white text-[10px] sm:text-xs font-bold tracking-wider rounded-lg mb-2 sm:mb-3 border border-white/25 uppercase w-max">
               {t[category] || category}
             </span>
             <motion.h1 
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.35 }}
               className="text-xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight mb-1.5 sm:mb-2"
             >
               {t.title}
             </motion.h1>
             {t.subtitle && (
-              <motion.p 
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.15 }}
-                className={`text-xs sm:text-sm md:text-base ${heroTextColor} max-w-lg hidden sm:block`}
-              >
+              <p className={`text-xs sm:text-sm md:text-base ${heroTextColor} max-w-lg hidden sm:block`}>
                 {t.subtitle}
-              </motion.p>
+              </p>
             )}
             {slides.length > 1 && (
-              <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/55 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+              <div className="mt-3 inline-flex items-center gap-1.5 bg-[#0F1D27]/70 px-2.5 py-1 rounded-full border border-white/20">
                 {slides.map((src, idx) => (
                   <button
                     key={src}
@@ -257,7 +240,7 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
       {/* Main Content with Floating Overlapping Search Card */}
       <main className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-24 sm:pb-12">
         {/* Search & Filter Card overlapping Hero */}
-        <div className="-mt-9 sm:-mt-11 relative z-20 bg-white p-3.5 sm:p-5 rounded-2xl border border-gray-200/80 shadow-xl shadow-[#0F1D27]/10 mb-6 sm:mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
+        <div className="-mt-9 sm:-mt-11 relative z-20 bg-white p-3.5 sm:p-5 rounded-xl border border-gray-200 mb-6 sm:mb-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-4">
           <div className="relative w-full sm:max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
             <input
@@ -265,7 +248,7 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Rechercher dans Rayons ${t[category] || category}...`}
-              className="w-full pl-9 pr-9 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg sm:rounded-xl text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0F1D27]/15 focus:border-[#0F1D27] transition-all"
+              className="w-full pl-9 pr-9 py-2 sm:py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#0F1D27]/15 focus:border-[#0F1D27] transition-colors"
             />
             {searchQuery && (
               <button 
@@ -294,7 +277,7 @@ function StoreTemplateContent({ category, heroImage, heroImages, dict }: StoreTe
             <ProductSkeleton />
           </div>
         ) : displayedProducts.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 sm:p-12 text-center my-6 sm:my-8">
+          <div className="bg-white rounded-xl border border-gray-200 p-8 sm:p-12 text-center my-6 sm:my-8">
             <PackageSearch size={44} className="mx-auto text-gray-300 mb-3" />
             {searchQuery.trim() ? (
               <>

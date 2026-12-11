@@ -3,6 +3,7 @@ import { getAccountType, isPartner, isStaff, isSuperAdmin, isSupplier } from "@/
 import { hasStaffPermission } from "@/domain/permissions";
 import { escapeHtml, safeApiError } from "@/lib/sanitize";
 import { isProtectedSuperAdminEmail } from "@/server/guards";
+import { evaluateSupplierSubscription } from "@/lib/supplierSubscription";
 
 describe("Domain roles & staff permissions", () => {
   it("recognizes Super Admin and grants all staff permissions", () => {
@@ -25,6 +26,20 @@ describe("Domain roles & staff permissions", () => {
 
     expect(getAccountType({ role: "customer" })).toBe("CLIENT");
     expect(hasStaffPermission({ role: "customer" }, "suppliers.manage")).toBe(false);
+    expect(hasStaffPermission({ role: "GESTIONNAIRE_ADMIN", staffProfile: { positions: ["GESTIONNAIRE_ADMIN"] } }, "products.moderate")).toBe(true);
+  });
+
+  it("exempts official admin store sub-agents from subscription expiration lock", () => {
+    const subAgentOfOfficialStore = {
+      role: "SUB_SUPPLIER",
+      parentSupplierId: "official-store-uid",
+      parentIsOfficialAdminStore: true,
+      createdAt: new Date("2025-01-01T00:00:00Z"),
+    };
+    const subInfo = evaluateSupplierSubscription(subAgentOfOfficialStore);
+    expect(subInfo.isBlocked).toBe(false);
+    expect(subInfo.status).toBe("ACTIVE");
+    expect(subInfo.depositAmount).toBe(0);
   });
 });
 

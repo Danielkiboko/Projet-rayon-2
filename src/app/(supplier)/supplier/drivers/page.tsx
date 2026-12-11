@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { Plus, X, Search, Truck, Clock, UserX, Smartphone, Copy, Check, Download } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
-import { collection, query, where, getDocs, doc, deleteDoc } from "firebase/firestore";
+import { collection, query, where, getDocs } from "firebase/firestore";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { PERMANENT_DRIVER_APK_PATH, getPermanentDriverApkUrl } from "@/lib/constants";
@@ -94,13 +94,28 @@ export default function SupplierDriversPage() {
   const handleRequestDeleteDriver = async (driverId: string) => {
     if (!confirm("Voulez-vous vraiment supprimer ce livreur ?")) return;
     try {
-      // Hard delete from firestore users collection (real app would use Cloud Functions for Auth)
-      await deleteDoc(doc(db, "users", driverId));
-      setSuccess("Livreur supprimé.");
+      const token = await auth.currentUser?.getIdToken();
+      if (!token) throw new Error("Session expirée.");
+      const targetDriver = drivers.find((d) => d.id === driverId);
+      const res = await fetch("/api/users/delete", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          uid: driverId,
+          collectionName: "drivers",
+          email: targetDriver?.email || undefined,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Erreur lors de la suppression.");
+      setSuccess("Livreur supprimé définitivement.");
       fetchDrivers();
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
-      alert("Erreur lors de la suppression.");
+      alert(err?.message || "Erreur lors de la suppression.");
     }
   };
 

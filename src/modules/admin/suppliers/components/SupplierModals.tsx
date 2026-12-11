@@ -2,7 +2,29 @@
 
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, X } from "lucide-react";
+import {
+  CheckCircle2,
+  X,
+  Building2,
+  Shirt,
+  Wifi,
+  UtensilsCrossed,
+  Tag,
+  Clock,
+  Ban,
+  Zap,
+  ClipboardList,
+} from "lucide-react";
+
+function renderRayonIcon(id: string) {
+  switch (id) {
+    case "immo": return <Building2 size={16} className="text-emerald-400" />;
+    case "mode": return <Shirt size={16} className="text-pink-400" />;
+    case "connect": return <Wifi size={16} className="text-cyan-400" />;
+    case "saveurs": return <UtensilsCrossed size={16} className="text-[#FF6B35]" />;
+    default: return <Tag size={16} className="text-[#C7D300]" />;
+  }
+}
 
 export interface SupplierModalsProps {
   availableRayons: Array<{ id: string; label: string; icon?: string; desc?: string }>;
@@ -71,7 +93,7 @@ export function SupplierModals(p: SupplierModalsProps) {
       <AnimatePresence>
         {p.isAccessModalOpen && p.selectedSupplierForAccess && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between p-6 border-b border-white/10">
                 <h2 className="text-xl font-semibold text-white">Gérer les accès</h2>
                 <button onClick={() => p.setIsAccessModalOpen(false)} className="text-gray-400 hover:text-white"><X size={24} /></button>
@@ -106,7 +128,7 @@ export function SupplierModals(p: SupplierModalsProps) {
       <AnimatePresence>
         {p.isModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-lg bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between p-6 border-b border-white/10 sticky top-0 bg-[#0F1D27] z-10">
                 <h2 className="text-xl font-semibold text-white">Créer un compte</h2>
                 <button onClick={() => p.setIsModalOpen(false)} className="text-gray-400 hover:text-white"><X size={24} /></button>
@@ -157,18 +179,18 @@ export function SupplierModals(p: SupplierModalsProps) {
                   <label className="text-sm font-medium text-gray-300">Type de Prestataire &amp; Rayon d&apos;Affectation <span className="text-red-400">*</span></label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[
-                      { id: "immo" as const, role: "SUPPLIER_IMMO", emoji: "🏠", title: "Immobilier & Hôtels", desc: "Appartements, villas, résidences, hôtels & nuitées", activeCls: "bg-emerald-500/15 border-emerald-500 text-white shadow-md shadow-emerald-500/10", checkCls: "text-emerald-400" },
-                      { id: "mode" as const, role: "supplier", emoji: "👗", title: "Mode & Vêtements", desc: "Prêt-à-porter, chaussures, sacs & accessoires", activeCls: "bg-pink-500/15 border-pink-500 text-white shadow-md shadow-pink-500/10", checkCls: "text-pink-400" },
-                      { id: "connect" as const, role: "supplier", emoji: "⚡", title: "Matériel & Connect", desc: "Smartphones, matériel informatique & réseaux", activeCls: "bg-cyan-500/15 border-cyan-500 text-white shadow-md shadow-cyan-500/10", checkCls: "text-cyan-400" },
-                      { id: "saveurs" as const, role: "supplier", emoji: "🍽️", title: "Saveurs & Gastronomie", desc: "Restaurants, plats cuisinés & ustensiles de cuisine", activeCls: "bg-[#FF6B35]/15 border-[#FF6B35] text-white shadow-md shadow-[#FF6B35]/10", checkCls: "text-[#FF6B35]" },
+                      { id: "immo" as const, role: "SUPPLIER_IMMO", title: "Immobilier & Hôtels", desc: "Appartements, villas, résidences, hôtels & nuitées", activeCls: "bg-emerald-500/15 border-emerald-500 text-white", checkCls: "text-emerald-400" },
+                      { id: "mode" as const, role: "supplier", title: "Mode & Vêtements", desc: "Prêt-à-porter, chaussures, sacs & accessoires", activeCls: "bg-pink-500/15 border-pink-500 text-white", checkCls: "text-pink-400" },
+                      { id: "connect" as const, role: "supplier", title: "Matériel & Connect", desc: "Smartphones, matériel informatique & réseaux", activeCls: "bg-cyan-500/15 border-cyan-500 text-white", checkCls: "text-cyan-400" },
+                      { id: "saveurs" as const, role: "supplier", title: "Saveurs & Gastronomie", desc: "Restaurants, plats cuisinés & ustensiles de cuisine", activeCls: "bg-[#FF6B35]/15 border-[#FF6B35] text-white", checkCls: "text-[#FF6B35]" },
                     ].map((cat) => (
                       <div
                         key={cat.id}
                         onClick={() => { p.setSupplierCategory(cat.id); p.setRole(cat.role); p.setRayon(cat.id); }}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all ${p.supplierCategory === cat.id ? cat.activeCls : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:text-gray-200"}`}
+                        className={`p-3.5 rounded-xl border cursor-pointer transition-colors ${p.supplierCategory === cat.id ? cat.activeCls : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:text-gray-200"}`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-xl">{cat.emoji}</span>
+                          <span className="inline-flex items-center justify-center">{renderRayonIcon(cat.id)}</span>
                           {p.supplierCategory === cat.id ? <CheckCircle2 size={18} className={cat.checkCls} /> : <span className="w-4 h-4 rounded-full border border-white/20" />}
                         </div>
                         <div className="font-semibold text-sm text-white">{cat.title}</div>
@@ -178,14 +200,14 @@ export function SupplierModals(p: SupplierModalsProps) {
                   </div>
                   <p className="text-xs text-gray-500 mt-1">Un abonnement d&apos;essai de 30 jours sera automatiquement attribué au fournisseur standard pour commencer à vendre.</p>
                 </div>
-                <div onClick={() => p.setIsOfficialAdminStore(!p.isOfficialAdminStore)} className={`p-4 rounded-xl border cursor-pointer transition-all ${p.isOfficialAdminStore ? "bg-amber-500/15 border-amber-500 text-white shadow-lg shadow-amber-500/10" : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:text-white"}`}>
+                <div onClick={() => p.setIsOfficialAdminStore(!p.isOfficialAdminStore)} className={`p-4 rounded-xl border cursor-pointer transition-colors ${p.isOfficialAdminStore ? "bg-amber-500/15 border-amber-500 text-white" : "bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:text-white"}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
-                      <span className="text-2xl mt-0.5">🏷️</span>
+                      <Tag size={20} className="text-amber-400 mt-0.5 shrink-0" />
                       <div>
-                        <p className="font-bold text-sm text-white flex items-center gap-1.5">
+                        <p className="font-bold text-sm text-white flex items-center gap-1.5 flex-wrap">
                           <span>Boutique Officielle Rayons (Magasin Plateforme)</span>
-                          <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-bold uppercase">Exempté d&apos;abonnement</span>
+                          <span className="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-lg font-bold uppercase">Exempté d&apos;abonnement</span>
                         </p>
                         <p className="text-xs text-gray-400 mt-1 leading-relaxed">
                           Ce compte est une vitrine marchande officielle appartenant à Rayons.net pour vendre des produits ou biens propres. <strong>Il est exempté d&apos;abonnement mensuel</strong>.
@@ -208,7 +230,7 @@ export function SupplierModals(p: SupplierModalsProps) {
       <AnimatePresence>
         {p.isSubModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#142430] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-md bg-[#142430] border border-white/10 rounded-xl overflow-hidden">
               <div className="flex items-center justify-between p-5 border-b border-white/10">
                 <div>
                   <h2 className="text-lg font-bold text-white">Gérer Période d&apos;Essai &amp; Abonnement</h2>
@@ -244,12 +266,15 @@ export function SupplierModals(p: SupplierModalsProps) {
                   <label className="text-xs font-bold text-gray-300">Statut du compte fournisseur</label>
                   <div className="grid grid-cols-3 gap-2">
                     {[
-                      { id: "TRIAL" as const, label: "⏱️ Essai (15j)", cls: "bg-blue-500/20 text-blue-300 border-blue-500/50 shadow-sm" },
-                      { id: "ACTIVE" as const, label: "✅ Actif (Payé)", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm" },
-                      { id: "SUSPENDED_PAYMENT" as const, label: "⛔ Suspendu", cls: "bg-red-500/20 text-red-300 border-red-500/50 shadow-sm" },
-                    ].map((st) => (
-                      <button key={st.id} type="button" onClick={() => p.setSelectedSubStatus(st.id)} className={`p-2 rounded-xl text-xs font-bold transition-all border text-center cursor-pointer ${p.selectedSubStatus === st.id ? st.cls : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"}`}>{st.label}</button>
-                    ))}
+                      { id: "TRIAL" as const, icon: Clock, label: "Essai (15j)", cls: "bg-blue-500/20 text-blue-300 border-blue-500/50" },
+                      { id: "ACTIVE" as const, icon: CheckCircle2, label: "Actif (Payé)", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50" },
+                      { id: "SUSPENDED_PAYMENT" as const, icon: Ban, label: "Suspendu", cls: "bg-red-500/20 text-red-300 border-red-500/50" },
+                    ].map((st) => {
+                      const StIcon = st.icon;
+                      return (
+                        <button key={st.id} type="button" onClick={() => p.setSelectedSubStatus(st.id)} className={`p-2 rounded-lg text-xs font-bold transition-colors border flex items-center justify-center gap-1.5 cursor-pointer ${p.selectedSubStatus === st.id ? st.cls : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"}`}><StIcon size={13} /><span>{st.label}</span></button>
+                      );
+                    })}
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -286,7 +311,7 @@ export function SupplierModals(p: SupplierModalsProps) {
                   );
                 })()}
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/25 rounded-xl text-xs text-emerald-300 flex items-start gap-2">
-                  <span className="text-base shrink-0">⚡</span>
+                  <Zap size={16} className="shrink-0 mt-0.5" />
                   <div>
                     <strong className="block font-bold">Déblocage &amp; Réactivation immédiate :</strong>
                     En validant un statut <em>Essai</em> ou <em>Actif</em>, le fournisseur est instantanément débloqué et autorisé à publier.
@@ -294,7 +319,7 @@ export function SupplierModals(p: SupplierModalsProps) {
                 </div>
                 <div className="pt-2 flex justify-end space-x-3">
                   <button type="button" onClick={() => { p.setIsSubModalOpen(false); p.setSelectedSupplierSub(null); }} className="px-4 py-2 text-xs font-semibold text-gray-400 hover:text-white transition-colors cursor-pointer">Annuler</button>
-                  <button type="submit" disabled={p.isLoading} className="bg-primary hover:bg-primary-light text-gray-950 font-bold px-5 py-2 rounded-xl text-xs transition-all shadow-md cursor-pointer disabled:opacity-50">{p.isLoading ? "Enregistrement..." : "Appliquer"}</button>
+                  <button type="submit" disabled={p.isLoading} className="bg-primary hover:bg-primary-light text-gray-950 font-bold px-5 py-2 rounded-lg text-xs transition-colors cursor-pointer disabled:opacity-50">{p.isLoading ? "Enregistrement..." : "Appliquer"}</button>
                 </div>
               </form>
             </motion.div>
@@ -305,7 +330,7 @@ export function SupplierModals(p: SupplierModalsProps) {
       <AnimatePresence>
         {p.isReviewModalOpen && p.selectedSupplierToApprove && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-2xl bg-[#0F1D27] border border-white/15 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="w-full max-w-2xl bg-[#0F1D27] border border-white/15 rounded-xl overflow-hidden max-h-[90vh] flex flex-col">
               <div className="flex items-center justify-between p-5 sm:p-6 border-b border-white/10 shrink-0">
                 <div>
                   <h2 className="text-lg sm:text-xl font-bold text-white">Dossier Identité, Pièces &amp; Coordonnées (Base de données)</h2>
@@ -315,9 +340,9 @@ export function SupplierModals(p: SupplierModalsProps) {
               </div>
               <div className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
                 {(p.selectedSupplierToApprove.supplierApplication || p.selectedSupplierToApprove.supplierApplicationStatus === "PENDING_APPROVAL") && (
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30 space-y-4">
+                  <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 space-y-4">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300">📋 Projet déclaré &amp; Attribution du Rayon (Décision Admin)</h3>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-300 inline-flex items-center gap-1.5"><ClipboardList size={14} /> Projet déclaré &amp; Attribution du Rayon (Décision Admin)</h3>
                       {p.selectedSupplierToApprove.supplierApplication?.paymentRef && (
                         <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                           Payé ${p.selectedSupplierToApprove.supplierApplication.amountPaid ?? 50} • Réf: {p.selectedSupplierToApprove.supplierApplication.paymentRef}
@@ -341,7 +366,7 @@ export function SupplierModals(p: SupplierModalsProps) {
                           return (
                             <button key={r.id} type="button" onClick={() => p.setApprovalRayons((prev) => prev.includes(r.id) ? prev.filter((x) => x !== r.id) : [...prev, r.id])} className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${isChecked ? "bg-[#C7D300]/15 border-[#C7D300] text-white" : "bg-white/5 border-white/10 text-gray-300 hover:bg-white/10"}`}>
                               <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold flex items-center gap-1.5"><span>{r.icon}</span><span>{r.label}</span></span>
+                                <span className="text-xs font-bold flex items-center gap-1.5">{renderRayonIcon(r.id)}<span>{r.label}</span></span>
                                 {isChecked && <CheckCircle2 size={16} className="text-[#C7D300] shrink-0" />}
                               </div>
                               <p className="text-[10px] text-gray-400 mt-0.5">{r.desc}</p>
@@ -412,11 +437,11 @@ export function SupplierModals(p: SupplierModalsProps) {
                 <button onClick={() => p.setIsReviewModalOpen(false)} className="px-4 py-2 text-gray-400 hover:text-white transition-colors text-xs sm:text-sm font-semibold cursor-pointer">Fermer</button>
                 {p.selectedSupplierToApprove.supplierApplicationStatus === "PENDING_APPROVAL" ? (
                   <>
-                    <button type="button" onClick={() => p.onEvaluateApplication("reject")} disabled={p.isApprovingApp} className="bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer">Refuser la demande</button>
-                    <button type="button" onClick={() => p.onEvaluateApplication("approve")} disabled={p.isApprovingApp || p.approvalRayons.length === 0} className="bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-colors disabled:opacity-50 cursor-pointer shadow-lg">{p.isApprovingApp ? "Attribution..." : "✅ Approuver & Attribuer ce Rayon (+ Notifier)"}</button>
+                    <button type="button" onClick={() => p.onEvaluateApplication("reject")} disabled={p.isApprovingApp} className="bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer">Refuser la demande</button>
+                    <button type="button" onClick={() => p.onEvaluateApplication("approve")} disabled={p.isApprovingApp || p.approvalRayons.length === 0} className="bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] px-5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-colors disabled:opacity-50 cursor-pointer">{p.isApprovingApp ? "Attribution..." : "Approuver & Attribuer ce Rayon (+ Notifier)"}</button>
                   </>
                 ) : (
-                  <button onClick={p.onConfirmApproveProfile} disabled={p.isLoading} className="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer shadow-lg">{p.isLoading ? "Validation..." : "✅ Valider & Certifier l'Identité en BDD"}</button>
+                  <button onClick={p.onConfirmApproveProfile} disabled={p.isLoading} className="bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-colors disabled:opacity-50 cursor-pointer">{p.isLoading ? "Validation..." : "Valider & Certifier l'Identité en BDD"}</button>
                 )}
               </div>
             </motion.div>

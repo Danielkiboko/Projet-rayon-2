@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Package, Plus, X, Search, Edit2, Trash2, Filter, Settings, 
-  MapPin, Clock, Tag, ShoppingBag, Truck, Image as ImageIcon, Bot, Send, AlertCircle, CheckCircle, XCircle, TrendingUp
+  MapPin, Clock, Tag, ShoppingBag, Truck, Image as ImageIcon, Bot, Send, AlertCircle, CheckCircle, XCircle, TrendingUp,
+  Shirt, Wifi, UtensilsCrossed, Building2
 } from "lucide-react";
 import { useProductAiAssistant, handleImageUploadShared } from "@/hooks/useProductAiAssistant";
 import AiAssistantChat from "@/modules/shared/components/shared/AiAssistantChat";
@@ -166,7 +167,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
       }
       setProducts((prev) => [found, ...prev.filter((p) => p.id !== found.id)]);
       setSelectedRayonFilter("all");
-      setLookupMessage(`✅ Produit trouvé : ${getDisplayProductCode(found)}`);
+      setLookupMessage(`Produit trouvé : ${getDisplayProductCode(found)}`);
     } catch {
       setLookupMessage("Erreur réseau lors de la recherche par N° Produit.");
     } finally {
@@ -225,7 +226,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     }
     resetForm();
     const activeRayon = typeof window !== "undefined" ? localStorage.getItem("activeSupplierRayon") : null;
-    if (activeRayon && (activeRayon === "mode" || activeRayon === "connect" || activeRayon === "immo")) {
+    if (activeRayon && (activeRayon === "mode" || activeRayon === "connect" || activeRayon === "immo" || activeRayon === "saveurs")) {
       setProductCategory(activeRayon);
     } else if (Array.isArray(userData?.assignedRayons) && userData.assignedRayons.length > 0) {
       setProductCategory(userData.assignedRayons[0]);
@@ -442,8 +443,15 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     }
 
     try {
+      const estimatePayloadBytes = (data: Record<string, any>) => new Blob([JSON.stringify(data)]).size;
+
       if (editingId) {
         const currentItem = buildCurrentProductPayload();
+        if (estimatePayloadBytes(currentItem.payload) > 950_000) {
+          toast.error("La taille totale des photos dépasse la limite de 950 Ko. Réduisez le nombre de photos ou utilisez des URLs externes.");
+          setIsProcessing(false);
+          return;
+        }
         await updateDoc(doc(db, "products", editingId), {
           ...currentItem.payload,
           updatedAt: serverTimestamp(),
@@ -460,8 +468,20 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
           ...(hasCurrentFormFilled ? [buildCurrentProductPayload()] : []),
         ];
 
+        const oversizedItem = itemsToPublish.find((it) => estimatePayloadBytes(it.payload) > 950_000);
+        if (oversizedItem) {
+          toast.error(`Les photos de "${oversizedItem.displayTitle}" dépassent 950 Ko au total. Réduisez le nombre de photos ou utilisez des URLs externes.`);
+          setIsProcessing(false);
+          return;
+        }
+
         const userEmail = (user.email || "").toLowerCase().trim();
-        const isOfficialStore = isAdmin || Boolean(userData?.isOfficialAdminStore || userData?.isAdminSupplier || SUPER_ADMIN_EMAILS.includes(userEmail));
+        const isOfficialStore = isAdmin || Boolean(
+          userData?.isOfficialAdminStore ||
+          userData?.isAdminSupplier ||
+          userData?.parentIsOfficialAdminStore ||
+          SUPER_ADMIN_EMAILS.includes(userEmail)
+        );
 
         for (const item of itemsToPublish) {
           const generatedCode = generateProductCode(item.payload.rayon || item.payload.category);
@@ -659,29 +679,29 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
     const ray = (p.rayon || "").toLowerCase();
     if (cat === "mode" || ray === "mode" || cat.includes("mode") || cat.includes("vetement") || cat.includes("habit") || cat.includes("chaussure")) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-[#D4B08C]/15 text-[#D4B08C] border border-[#D4B08C]/30 uppercase tracking-wider">
-          <span>👗</span> Mode
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#D4B08C]/15 text-[#D4B08C] border border-[#D4B08C]/30 uppercase tracking-wider">
+          <Shirt size={12} /> Mode
         </span>
       );
     }
     if (cat === "connect" || ray === "connect" || cat.includes("connect") || cat.includes("electr") || cat.includes("tech") || cat.includes("telecom") || cat.includes("starlink")) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-[#00B5A5]/15 text-[#00B5A5] border border-[#00B5A5]/30 uppercase tracking-wider">
-          <span>📡</span> Connect
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#00B5A5]/15 text-[#00B5A5] border border-[#00B5A5]/30 uppercase tracking-wider">
+          <Wifi size={12} /> Connect
         </span>
       );
     }
     if (cat === "saveurs" || ray === "saveurs" || cat.includes("saveur") || cat.includes("resto") || cat.includes("cuisine") || cat.includes("ustensil") || cat.includes("food") || cat.includes("boisson")) {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-[#FF6B35]/15 text-[#FF6B35] border border-[#FF6B35]/30 uppercase tracking-wider">
-          <span>🍽️</span> Saveurs
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#FF6B35]/15 text-[#FF6B35] border border-[#FF6B35]/30 uppercase tracking-wider">
+          <UtensilsCrossed size={12} /> Saveurs
         </span>
       );
     }
     if (cat === "immo" || ray === "immo") {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-[#4C6EF5]/15 text-[#4C6EF5] border border-[#4C6EF5]/30 uppercase tracking-wider">
-          <span>🏢</span> Immo
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-[#4C6EF5]/15 text-[#4C6EF5] border border-[#4C6EF5]/30 uppercase tracking-wider">
+          <Building2 size={12} /> Immo
         </span>
       );
     }
@@ -788,7 +808,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
         {!isAdmin && (
           <div className={`border rounded-xl p-4 flex items-center justify-between transition-all ${
             lowStockCount > 0 
-              ? "bg-red-500/15 border-red-500/40 text-red-200 shadow-lg shadow-red-950/20" 
+              ? "bg-red-500/15 border-red-500/40 text-red-200" 
               : "bg-white/5 border-white/10"
           }`}>
             <div>
@@ -797,10 +817,10 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                 {lowStockCount}
               </p>
               {lowStockCount > 0 && (
-                <span className="text-[11px] text-red-300 font-semibold">⚠️ Signal rouge actif</span>
+                <span className="text-[11px] text-red-300 font-semibold">Signal rouge actif</span>
               )}
             </div>
-            <div className={`p-3 rounded-xl ${lowStockCount > 0 ? "bg-red-500/25 text-red-400 animate-pulse" : "bg-orange-400/10 text-orange-400"}`}>
+            <div className={`p-3 rounded-lg ${lowStockCount > 0 ? "bg-red-500/25 text-red-400" : "bg-orange-400/10 text-orange-400"}`}>
               <AlertCircle size={22} />
             </div>
           </div>
@@ -809,26 +829,26 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
 
       {/* Signal Rouge : Bannière Logistique Rupture / Stock critique (< 10 pièces) */}
       {!isAdmin && lowStockCount > 0 && (
-        <div className="bg-gradient-to-r from-red-950/60 via-red-900/30 to-red-950/60 border-2 border-red-500/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl shadow-red-950/40">
+        <div className="bg-red-950/50 border border-red-500/40 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="p-3 bg-red-500 text-white rounded-xl shadow-lg shadow-red-500/50 shrink-0">
-              <AlertCircle size={24} className="animate-pulse" />
+            <div className="p-3 bg-red-500 text-white rounded-lg shrink-0">
+              <AlertCircle size={24} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
                 <h3 className="text-base font-black text-white tracking-wide uppercase">
                   Signal Rouge Logistique : {lowStockCount} Produit(s) en Rupture ou Moins de 10 Pièces
                 </h3>
               </div>
               <p className="text-xs text-red-200/90 mt-1">
-                Le seuil de sécurité logistique est fixé à 10 pièces en magasin. Dès qu'un article passe sous 10 unités, ce signal rouge vous avertit d'un réapprovisionnement urgent pour éviter la rupture complète.
+                Le seuil de sécurité logistique est fixé à 10 pièces en magasin. Dès qu&apos;un article passe sous 10 unités, ce signal rouge vous avertit d&apos;un réapprovisionnement urgent pour éviter la rupture complète.
               </p>
             </div>
           </div>
           <button
             onClick={() => setSelectedRayonFilter("low_stock")}
-            className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shrink-0 self-start sm:self-center uppercase tracking-wider cursor-pointer"
+            className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-lg text-xs font-bold transition-colors shrink-0 self-start sm:self-center uppercase tracking-wider cursor-pointer"
           >
             Filtrer les stocks critiques ({lowStockCount})
           </button>
@@ -843,7 +863,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
           onDone={() => setValidationSuccessMsg("")}
         />
       ) : (
-      <div className="bg-white/5 border border-white/10 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/10 flex flex-col gap-3">
           <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
             <div className="flex items-center gap-2 max-w-lg w-full">
@@ -917,59 +937,59 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                     : "bg-white/5 text-gray-400 hover:text-white hover:bg-white/10"
                 }`}
               >
-                <span>🔴</span> Stock Critique (&lt; 10) {lowStockCount > 0 ? `(${lowStockCount})` : ''}
+                <span className="w-2 h-2 rounded-full bg-red-500" /> Stock Critique (&lt; 10) {lowStockCount > 0 ? `(${lowStockCount})` : ''}
               </button>
             )}
 
             {(isAdmin || assignedRayons.includes("mode") || assignedRayons.length === 0) && (
               <button
                 onClick={() => setSelectedRayonFilter("mode")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   selectedRayonFilter === "mode"
-                    ? "bg-[#D4B08C] text-[#0F1D27] shadow-sm font-bold"
+                    ? "bg-[#D4B08C] text-[#0F1D27] font-bold"
                     : "bg-white/5 text-gray-400 hover:text-[#D4B08C] hover:bg-[#D4B08C]/10"
                 }`}
               >
-                <span>👗</span> Rayon Mode
+                <Shirt size={13} /> Rayon Mode
               </button>
             )}
 
             {(isAdmin || assignedRayons.includes("connect") || assignedRayons.length === 0) && (
               <button
                 onClick={() => setSelectedRayonFilter("connect")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   selectedRayonFilter === "connect"
-                    ? "bg-[#00B5A5] text-white shadow-sm font-bold"
+                    ? "bg-[#00B5A5] text-white font-bold"
                     : "bg-white/5 text-gray-400 hover:text-[#00B5A5] hover:bg-[#00B5A5]/10"
                 }`}
               >
-                <span>📡</span> Rayon Connect
+                <Wifi size={13} /> Rayon Connect
               </button>
             )}
 
             {(isAdmin || assignedRayons.includes("saveurs") || assignedRayons.length === 0) && (
               <button
                 onClick={() => setSelectedRayonFilter("saveurs")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   selectedRayonFilter === "saveurs"
-                    ? "bg-[#FF6B35] text-white shadow-sm font-bold"
+                    ? "bg-[#FF6B35] text-white font-bold"
                     : "bg-white/5 text-gray-400 hover:text-[#FF6B35] hover:bg-[#FF6B35]/10"
                 }`}
               >
-                <span>🍽️</span> Rayon Saveurs
+                <UtensilsCrossed size={13} /> Rayon Saveurs
               </button>
             )}
 
             {(isAdmin || assignedRayons.includes("immo")) && (
               <button
                 onClick={() => setSelectedRayonFilter("immo")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   selectedRayonFilter === "immo"
-                    ? "bg-[#4C6EF5] text-white shadow-sm font-bold"
+                    ? "bg-[#4C6EF5] text-white font-bold"
                     : "bg-white/5 text-gray-400 hover:text-[#4C6EF5] hover:bg-[#4C6EF5]/10"
                 }`}
               >
-                <span>🏢</span> Rayon Immo
+                <Building2 size={13} /> Rayon Immo
               </button>
             )}
           </div>
@@ -1036,7 +1056,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                               onClick={() => {
                                 const code = getDisplayProductCode(product);
                                 navigator.clipboard?.writeText(code).catch(() => {});
-                                setLookupMessage(`📋 Code copié : ${code}`);
+                                setLookupMessage(`Code copié : ${code}`);
                               }}
                               className="px-1.5 py-0.5 rounded bg-[#C7D300]/15 border border-[#C7D300]/30 text-[#C7D300] font-mono text-[9px] font-bold hover:bg-[#C7D300]/25 transition-colors cursor-pointer"
                               title="Cliquer pour copier le N° Produit"
@@ -1227,8 +1247,8 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                           {getDisplayProductCode(product)}
                         </span>
                         {product.brand && (
-                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                            🏷️ {product.brand}
+                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider inline-flex items-center gap-1">
+                            <Tag size={10} /> {product.brand}
                           </p>
                         )}
                       </div>
@@ -1246,12 +1266,12 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                   <div className="flex items-center justify-between pt-2 border-t border-white/5 text-xs gap-2">
                     <div>
                       {isOutOfStock ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-red-500/25 text-red-300 border border-red-500/50 animate-pulse">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black bg-red-500/25 text-red-300 border border-red-500/50">
                           <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                           Rupture (0 pc)
                         </span>
                       ) : isLowStock ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black bg-red-500/20 text-red-400 border border-red-500/40 animate-pulse">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black bg-red-500/20 text-red-400 border border-red-500/40">
                           <span className="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                           Critique ({stockNum})
                         </span>
@@ -1314,7 +1334,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="w-full max-w-2xl bg-[#0F1D27] border border-white/10 rounded-3xl shadow-2xl flex flex-col max-h-[90vh] my-4"
+              className="w-full max-w-2xl bg-[#0F1D27] border border-white/10 rounded-xl flex flex-col max-h-[90vh] my-4"
             >
               <div className="flex items-center justify-between p-5 border-b border-white/10 shrink-0 bg-[#0F1D27]">
                 <h2 className="text-xl font-semibold text-white">
@@ -1330,8 +1350,8 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                 {!editingId && queuedProducts.length > 0 && (
                   <div className="p-3 bg-[#C7D300]/10 border border-[#C7D300]/30 rounded-xl space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#C7D300]">
-                        📦 {queuedProducts.length} produit{queuedProducts.length > 1 ? "s" : ""} prêt{queuedProducts.length > 1 ? "s" : ""} dans ce lot
+                      <span className="text-xs font-bold text-[#C7D300] flex items-center gap-1.5">
+                        <Package size={13} /> {queuedProducts.length} produit{queuedProducts.length > 1 ? "s" : ""} prêt{queuedProducts.length > 1 ? "s" : ""} dans ce lot
                       </span>
                       <button
                         type="button"
@@ -1453,7 +1473,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                                       : "bg-white/10 text-gray-300 hover:bg-white/20"
                                   }`}
                                 >
-                                  {isMain ? "★ Photo principale" : "Définir principale"}
+                                  {isMain ? "Photo principale" : "Définir principale"}
                                 </button>
                                 <button
                                   type="button"
@@ -1572,7 +1592,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                             {parseFloat(productPrice) >= 5000 && (
                               <div className="p-2 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-200 flex items-center justify-between gap-2">
                                 <span className="text-[10px] leading-snug">
-                                  ⚠️ Montant très élevé en <strong>USD</strong>. Vouliez-vous saisir en <strong>FC</strong> ?
+                                  Montant très élevé en <strong>USD</strong>. Vouliez-vous saisir en <strong>FC</strong> ?
                                 </span>
                                 <button
                                   type="button"
@@ -1629,7 +1649,7 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                     </div>
                     {parseInt(productStock || "0") < 10 && (
                       <p className="text-[10px] text-red-400 font-medium mt-1">
-                        ⚠️ Moins de 10 pièces : alerte rouge activée.
+                        Moins de 10 pièces : alerte rouge activée.
                       </p>
                     )}
                   </div>
@@ -1660,11 +1680,11 @@ export default function ProductManager({ isAdmin }: ProductManagerProps) {
                   <label className="text-sm font-medium text-gray-300">Rayon / Catégorie de publication</label>
                   <select required={queuedProducts.length === 0} value={productCategory} onChange={(e) => setProductCategory(e.target.value)} className="w-full px-4 py-2.5 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white appearance-none text-sm font-medium">
                     <option className="bg-[#1a1a1a]" value="">Sélectionner un rayon</option>
-                    <option className="bg-[#1a1a1a]" value="mode">👗 Rayon Mode (Vêtements, Chaussures & Accessoires)</option>
-                    <option className="bg-[#1a1a1a]" value="connect">📡 Rayon Connect (Électronique, Starlink, Télécom)</option>
-                    <option className="bg-[#1a1a1a]" value="saveurs">🍽️ Rayon Saveurs (Restaurants, Plats de chef & Ustensiles)</option>
-                    <option className="bg-[#1a1a1a]" value="immo">🏢 Rayon Immo (Immobilier & Résidences)</option>
-                    <option className="bg-[#1a1a1a]" value="general">📦 Général (Divers)</option>
+                    <option className="bg-[#1a1a1a]" value="mode">Rayon Mode (Vêtements, Chaussures &amp; Accessoires)</option>
+                    <option className="bg-[#1a1a1a]" value="connect">Rayon Connect (Électronique, Starlink, Télécom)</option>
+                    <option className="bg-[#1a1a1a]" value="saveurs">Rayon Saveurs (Restaurants, Plats de chef &amp; Ustensiles)</option>
+                    <option className="bg-[#1a1a1a]" value="immo">Rayon Immo (Immobilier &amp; Résidences)</option>
+                    <option className="bg-[#1a1a1a]" value="general">Général (Divers)</option>
                   </select>
                 </div>
 

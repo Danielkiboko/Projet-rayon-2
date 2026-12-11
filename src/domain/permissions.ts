@@ -69,12 +69,13 @@ export const ALL_STAFF_POSITIONS: Record<StaffPosition, StaffPositionDefinition>
   GESTIONNAIRE_ADMIN: {
     id: "GESTIONNAIRE_ADMIN",
     label: "Gestionnaire Administratif",
-    description: "Vérification des KYC, gestion des clients, modération des boutiques partenaires.",
+    description: "Vérification des KYC, gestion des clients, modération des boutiques partenaires et catalogue.",
     icon: "📋",
     defaultPermissions: [
       "clients.view", "clients.manage",
       "suppliers.view", "suppliers.manage", "suppliers.validate_kyc", "suppliers.subscription",
       "partners.view",
+      "products.moderate", "properties.moderate",
       "tickets.handle"
     ]
   },

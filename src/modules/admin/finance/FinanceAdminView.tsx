@@ -1083,7 +1083,7 @@ export default function AdminFinancePage() {
               >
                 {tab.icon}
                 <span>{tab.label}</span>
-                {tab.hasBadge && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse ml-0.5" />}
+                {tab.hasBadge && <span className="w-2 h-2 rounded-full bg-amber-400 ml-0.5" />}
               </button>
             ))}
           </div>

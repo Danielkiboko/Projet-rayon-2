@@ -62,7 +62,7 @@ export default function GoogleAuthButton({
       if (!userDocSnap.exists()) {
         await setDoc(userDocRef, {
           id: googleUser.uid,
-          email: googleUser.email,
+          email: (googleUser.email || "").trim().toLowerCase(),
           displayName: googleUser.displayName || googleUser.email?.split("@")[0] || "Client",
           photoURL: googleUser.photoURL || null,
           role: "client",

@@ -23,7 +23,8 @@ import {
   LifeBuoy,
   BarChart3,
   Building2,
-  Coins
+  Coins,
+  Info
 } from "lucide-react";
 import { RayonsLogo } from "@/modules/shared/components/brand/RayonsLogo";
 import { RayonsMark } from "@/modules/shared/components/brand/RayonsMark";
@@ -37,6 +38,7 @@ type MenuItem = {
   title: string;
   href: string;
   icon: React.ElementType;
+  group?: string;
   badge?: number;
   requiresPremium?: boolean;
   locked?: boolean;
@@ -199,8 +201,9 @@ export function DashboardLayout({
               <p className="text-sm text-gray-300 leading-relaxed mb-4">
                 Votre période d'essai de 15 jours est terminée. La navigation et la gestion active de cette section sont bloquées jusqu'au règlement de votre dépôt mensuel ($50).
               </p>
-              <div className="bg-white/5 border border-white/10 rounded-xl p-3.5 mb-6 text-xs text-gray-300 leading-relaxed">
-                💡 <strong className="text-white">Mode consultation :</strong> Vous pouvez toujours visualiser vos indicateurs globaux sur votre tableau de bord.
+              <div className="bg-white/5 border border-white/10 rounded-xl p-3.5 mb-6 text-xs text-gray-300 leading-relaxed flex items-start gap-2">
+                <Info size={15} className="text-[#C7D300] shrink-0 mt-0.5" />
+                <span><strong className="text-white">Mode consultation :</strong> Vous pouvez toujours visualiser vos indicateurs globaux sur votre tableau de bord.</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -251,6 +254,8 @@ export function DashboardLayout({
 
         <nav className="flex-1 min-h-0 overflow-y-auto rayons-scroll py-3 px-3 space-y-0.5 overscroll-contain">
           {menuItems.map((item, index) => {
+            const prevGroup = index > 0 ? menuItems[index - 1]?.group : undefined;
+            const showGroupHeader = Boolean(item.group && item.group !== prevGroup);
             const isActive = item.active !== undefined 
               ? item.active 
               : (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href));
@@ -259,56 +264,65 @@ export function DashboardLayout({
             const activeBg = item.colorClass ? item.colorClass.bg : themeColors.activeMenuBg;
             const activeText = item.colorClass ? item.colorClass.text : themeColors.activeMenuText;
 
+            const groupHeading = showGroupHeader ? (
+              <div className={`px-3 ${index === 0 ? "pt-0.5" : "pt-3.5 mt-2 border-t border-white/10"} pb-1`}>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
+                  {item.group}
+                </span>
+              </div>
+            ) : null;
+
             if (item.locked) {
               return (
-                <div 
-                  key={`${item.href || 'locked'}-${item.title}-${index}`} 
-                  onClick={() => {
-                    setIsSidebarOpen(false);
-                    setLockedModalItem(item);
-                  }}
-                  className="flex items-center justify-between px-3 py-2 rounded-xl transition-all text-gray-500 hover:bg-red-500/10 hover:text-red-300 cursor-pointer opacity-70 group border border-transparent hover:border-red-500/20"
-                >
-                  <div className="flex items-center space-x-2.5 min-w-0">
-                    <Icon size={17} strokeWidth={1.8} className="text-gray-500 group-hover:text-red-400 shrink-0" />
-                    <span className="text-[13px] font-medium truncate">{translateLabel(item.title)}</span>
-                  </div>
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-500/10 text-red-400 text-[10px] font-bold border border-red-500/20 shrink-0">
-                    <Lock size={10} />
-                    <span>Bloqué</span>
+                <div key={`${item.href || 'locked'}-${item.title}-${index}`}>
+                  {groupHeading}
+                  <div
+                    onClick={() => {
+                      setIsSidebarOpen(false);
+                      setLockedModalItem(item);
+                    }}
+                    className="flex items-center justify-between px-3 py-2 rounded-lg transition-colors text-gray-500 hover:bg-red-500/10 hover:text-red-300 cursor-pointer opacity-75 group border border-transparent hover:border-red-500/20"
+                  >
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <Icon size={17} strokeWidth={1.8} className="text-gray-500 group-hover:text-red-400 shrink-0" />
+                      <span className="text-[13px] font-medium truncate">{translateLabel(item.title)}</span>
+                    </div>
+                    <Lock size={13} className="text-red-400/80 shrink-0" />
                   </div>
                 </div>
               );
             }
             
             return (
-              <Link 
-                key={`${item.href || 'menu'}-${item.title}-${index}`} 
-                href={item.href} 
-                onClick={() => {
-                  setIsSidebarOpen(false);
-                  contentScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-                  if (item.onClick) {
-                    item.onClick();
-                  }
-                }}
-              >
-                <div className={`rayons-nav-pill group flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-200 ${
-                  isActive 
-                    ? `${activeBg} ${activeText} shadow-sm font-bold` 
-                    : "text-gray-400 hover:bg-white/8 hover:text-white"
-                }`}>
-                  <div className="flex items-center space-x-2.5 min-w-0">
-                    <Icon size={17} strokeWidth={isActive ? 2.4 : 1.9} className="shrink-0 group-hover:scale-110 transition-transform duration-200" />
-                    <span className={`text-[13px] truncate ${isActive ? "font-semibold" : "font-medium"}`}>{translateLabel(item.title)}</span>
+              <div key={`${item.href || 'menu'}-${item.title}-${index}`}>
+                {groupHeading}
+                <Link
+                  href={item.href}
+                  onClick={() => {
+                    setIsSidebarOpen(false);
+                    contentScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+                    if (item.onClick) {
+                      item.onClick();
+                    }
+                  }}
+                >
+                  <div className={`rayons-nav-pill flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
+                    isActive
+                      ? `${activeBg} ${activeText} font-semibold`
+                      : "text-gray-400 hover:bg-white/8 hover:text-white"
+                  }`}>
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <Icon size={17} strokeWidth={isActive ? 2.2 : 1.8} className="shrink-0" />
+                      <span className={`text-[13px] truncate ${isActive ? "font-semibold" : "font-medium"}`}>{translateLabel(item.title)}</span>
+                    </div>
+                    {item.badge !== undefined && item.badge > 0 && (
+                      <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center shrink-0">
+                        {item.badge}
+                      </span>
+                    )}
                   </div>
-                  {item.badge !== undefined && item.badge > 0 && (
-                    <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center shrink-0">
-                      {item.badge}
-                    </span>
-                  )}
-                </div>
-              </Link>
+                </Link>
+              </div>
             );
           })}
         </nav>
@@ -477,25 +491,20 @@ export function DashboardLayout({
           <div className="max-w-7xl mx-auto space-y-4 sm:space-y-5">
             {/* Bannière de communiqué officiel si non lu */}
             {unreadAnnouncement && (
-              <div className="bg-gradient-to-r from-[#0F1D27] via-[#162a38] to-[#0F1D27] border border-[#C7D300]/40 rounded-xl sm:rounded-2xl p-3 sm:p-5 shadow-xl shadow-black/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="bg-[#142430] border border-[#C7D300]/35 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-start sm:items-center gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300] shrink-0">
-                    <Megaphone size={18} />
+                  <div className="w-9 h-9 rounded-lg bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300] shrink-0">
+                    <Megaphone size={17} />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#C7D300]/20 text-[#C7D300] border border-[#C7D300]/30">
-                        Communiqué Officiel
-                      </span>
-                      <span className="text-[10px] sm:text-xs text-gray-400">Direction Rayons.net</span>
-                    </div>
+                    <p className="text-[11px] text-[#C7D300] font-semibold">Communiqué officiel · Direction Rayons.net</p>
                     <h4 className="text-xs sm:text-sm font-bold text-white mt-0.5">{unreadAnnouncement.title}</h4>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedAnnouncement(unreadAnnouncement)}
-                  className="px-3 py-2 sm:px-4 sm:py-2.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#C7D300] to-[#b5c000] text-[#0F1D27] text-[11px] sm:text-xs font-bold transition-all shadow-md shadow-[#C7D300]/20 hover:brightness-110 active:scale-95 shrink-0 cursor-pointer w-full sm:w-auto text-center"
+                  className="px-4 py-2 rounded-lg bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] text-xs font-bold transition-colors shrink-0 cursor-pointer w-full sm:w-auto text-center"
                 >
                   Lire le communiqué
                 </button>
@@ -653,7 +662,7 @@ export function DashboardLayout({
                 <div className="relative">
                   <MessageSquare size={19} strokeWidth={pathname.includes("messages") ? 2.5 : 2} />
                   {messageBadgeCount > 0 && (
-                    <span className="absolute -top-1 -right-2 bg-red-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full min-w-[15px] text-center animate-pulse">
+                    <span className="absolute -top-1 -right-2 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full min-w-[15px] text-center">
                       {messageBadgeCount}
                     </span>
                   )}
@@ -672,7 +681,7 @@ export function DashboardLayout({
                 <div className="relative">
                   <Menu size={19} strokeWidth={isSupplierMenuSubRoute ? 2.5 : 2} />
                   {isSupplierMenuSubRoute && (
-                    <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#C7D300] animate-pulse" />
+                    <span className="absolute -top-1 -right-1.5 w-2 h-2 rounded-full bg-[#C7D300]" />
                   )}
                 </div>
                 <span className="text-[10px] font-semibold mt-1">Menu</span>

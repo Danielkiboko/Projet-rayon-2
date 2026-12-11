@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { 
   X, Send, Mail, Bell, CheckCircle2, AlertCircle, 
   Sparkles, Eye, Users, Building, UtensilsCrossed, 
-  Shirt, Zap, FileText, Loader2
+  Shirt, Zap, FileText, Loader2, Megaphone, CreditCard, Package
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ValidationSuccessView from "@/modules/shared/components/ui/ValidationSuccessView";
@@ -21,7 +21,7 @@ type TargetRayon = "all" | "immo" | "mode" | "connect" | "saveurs";
 interface MessageTemplate {
   id: string;
   name: string;
-  icon: string;
+  icon: React.ComponentType<{ size?: number; className?: string }>;
   subject: string;
   message: string;
 }
@@ -29,29 +29,29 @@ interface MessageTemplate {
 const PRESET_TEMPLATES: MessageTemplate[] = [
   {
     id: "announcement",
-    name: "📢 Annonce plateforme",
-    icon: "📢",
+    name: "Annonce plateforme",
+    icon: Megaphone,
     subject: "Mise à jour importante sur votre espace partenaire Rayons.net",
     message: "Chers partenaires,\n\nNous venons de déployer de nouvelles améliorations sur votre portail fournisseur (suivi des encaissements de caisse, livrets de commandes et rapports d'activité).\n\nNous vous invitons à vous connecter sur rayons.net pour découvrir ces nouveautés et optimiser la gestion quotidienne de vos flux.\n\nL'équipe Direction Rayons.net reste à votre disposition.",
   },
   {
     id: "subscription_reminder",
-    name: "💳 Rappel abonnement / dépôt",
-    icon: "💳",
+    name: "Rappel abonnement / dépôt",
+    icon: CreditCard,
     subject: "Rappel concernant le renouvellement de votre abonnement partenaire",
     message: "Bonjour,\n\nNous vous rappelons que l'échéance de votre abonnement partenaire Rayons.net arrive à terme.\n\nAfin de garantir la continuité de l'affichage de vos annonces et la réception des commandes de vos clients, merci de régulariser votre compte depuis la rubrique Finance de votre espace.\n\nPour toute assistance, contactez le service comptabilité.",
   },
   {
     id: "quality_delivery",
-    name: "📦 Qualité & Rapidité livraison",
-    icon: "📦",
+    name: "Qualité & Rapidité livraison",
+    icon: Package,
     subject: "Consignes de préparation des commandes et remise aux coursiers",
     message: "Chers partenaires commerçants et restaurateurs,\n\nAfin d'optimiser l'expérience client et réduire les délais de livraison à Kinshasa, nous vous demandons de valider et préparer vos colis dès réception de la notification sonore.\n\nAssurez-vous de bien emballer vos produits avant la prise en charge par notre réseau de livreurs Rayons.net.",
   },
   {
     id: "promotion_campaign",
-    name: "🎉 Campagne promotionnelle",
-    icon: "🎉",
+    name: "Campagne promotionnelle",
+    icon: Sparkles,
     subject: "Nouvelle campagne promotionnelle — Mettez vos catalogues en avant !",
     message: "Chers partenaires,\n\nUne grande campagne de promotion est en cours sur Rayons.net auprès de nos clients kinois.\n\nC'est le moment idéal pour mettre à jour vos prix, publier de nouveaux articles ou biens disponibles, et profiter d'une visibilité maximale.\n\nBonnes ventes à tous !",
   },
@@ -120,19 +120,19 @@ export default function AdminBroadcastModal({ isOpen, onClose, onSuccess }: Admi
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          className="bg-[#0D151D] border border-white/10 rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden my-6"
+          className="bg-[#0D151D] border border-white/10 rounded-xl w-full max-w-2xl overflow-hidden my-6"
         >
-          {/* Header Élégant */}
-          <div className="relative p-6 border-b border-white/10 bg-gradient-to-r from-[#0F1D27] via-[#152a38] to-[#0F1D27]">
+          {/* Header */}
+          <div className="relative p-6 border-b border-white/10 bg-[#142430]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300]">
+                <div className="w-10 h-10 rounded-lg bg-[#C7D300]/15 border border-[#C7D300]/30 flex items-center justify-center text-[#C7D300]">
                   <Send size={20} />
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-white flex items-center gap-2">
                     Écrire à tous les Partenaires
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                       Email + App
                     </span>
                   </h2>
@@ -187,9 +187,9 @@ export default function AdminBroadcastModal({ isOpen, onClose, onSuccess }: Admi
                       key={item.id}
                       type="button"
                       onClick={() => setTargetRayon(item.id as TargetRayon)}
-                      className={`flex flex-col items-center justify-center p-2.5 rounded-2xl border text-xs font-medium transition-all ${
+                      className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-medium transition-colors ${
                         isSelected
-                          ? "bg-[#C7D300]/15 border-[#C7D300] text-white shadow-lg shadow-[#C7D300]/10 scale-[1.02]"
+                          ? "bg-[#C7D300]/15 border-[#C7D300] text-white"
                           : "bg-black/30 border-white/10 text-gray-400 hover:border-white/20 hover:text-white"
                       }`}
                     >
@@ -219,19 +219,22 @@ export default function AdminBroadcastModal({ isOpen, onClose, onSuccess }: Admi
                 )}
               </div>
               <div className="grid grid-cols-2 gap-2">
-                {PRESET_TEMPLATES.map((tmpl) => (
-                  <button
-                    key={tmpl.id}
-                    type="button"
-                    onClick={() => applyTemplate(tmpl)}
-                    className="text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all text-xs group"
-                  >
-                    <div className="font-semibold text-white group-hover:text-[#C7D300] flex items-center gap-1.5">
-                      <span>{tmpl.icon}</span>
-                      <span className="truncate">{tmpl.name}</span>
-                    </div>
-                  </button>
-                ))}
+                {PRESET_TEMPLATES.map((tmpl) => {
+                  const TmplIcon = tmpl.icon;
+                  return (
+                    <button
+                      key={tmpl.id}
+                      type="button"
+                      onClick={() => applyTemplate(tmpl)}
+                      className="text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-colors text-xs group"
+                    >
+                      <div className="font-semibold text-white group-hover:text-[#C7D300] flex items-center gap-1.5">
+                        <TmplIcon size={13} className="text-[#C7D300] shrink-0" />
+                        <span className="truncate">{tmpl.name}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -282,7 +285,7 @@ export default function AdminBroadcastModal({ isOpen, onClose, onSuccess }: Admi
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-2 text-xs"
+                className="p-4 bg-white/5 border border-white/10 rounded-xl space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between text-gray-400 border-b border-white/10 pb-2">
                   <span className="font-semibold text-white">Aperçu Réception Fournisseur</span>
@@ -325,7 +328,7 @@ export default function AdminBroadcastModal({ isOpen, onClose, onSuccess }: Admi
               <button
                 type="submit"
                 disabled={isSubmitting || !subject.trim() || !message.trim()}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#C7D300] to-[#b5c000] text-[#0F1D27] font-bold text-sm shadow-lg shadow-[#C7D300]/20 hover:brightness-110 active:scale-95 disabled:opacity-50 disabled:pointer-events-none transition-all"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#C7D300] hover:bg-[#b5c000] text-[#0F1D27] font-bold text-sm disabled:opacity-50 disabled:pointer-events-none transition-colors cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

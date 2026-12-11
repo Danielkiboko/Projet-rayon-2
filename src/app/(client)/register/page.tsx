@@ -41,7 +41,7 @@ function RegisterContent() {
       // 3. Create user profile in Firestore
       await setDoc(doc(db, "users", user.uid), {
         id: user.uid,
-        email: user.email,
+        email: (user.email || email).trim().toLowerCase(),
         displayName: name,
         role: "client",
         authProvider: "email",

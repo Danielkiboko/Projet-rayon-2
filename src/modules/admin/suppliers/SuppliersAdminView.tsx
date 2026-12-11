@@ -789,10 +789,10 @@ export default function SuppliersPage() {
   });
 
   const availableRayons = [
-    { id: "immo", label: "Immobilier & Hôtellerie", icon: "🏠", desc: "Appartements, villas & hôtels" },
-    { id: "mode", label: "Vêtements & Mode", icon: "👗", desc: "Vêtements, chaussures & accessoires" },
-    { id: "connect", label: "Matériel & Réseau (Connect)", icon: "⚡", desc: "Électronique, télécoms & connectique" },
-    { id: "saveurs", label: "Gastronomie & Cuisine (Saveurs)", icon: "🍽️", desc: "Restaurants, traiteurs & ustensiles" }
+    { id: "immo", label: "Immobilier & Hôtellerie", desc: "Appartements, villas & hôtels" },
+    { id: "mode", label: "Vêtements & Mode", desc: "Vêtements, chaussures & accessoires" },
+    { id: "connect", label: "Matériel & Réseau (Connect)", desc: "Électronique, télécoms & connectique" },
+    { id: "saveurs", label: "Gastronomie & Cuisine (Saveurs)", desc: "Restaurants, traiteurs & ustensiles" }
   ];
 
   // ─── État Broadcast ─────────────────────────────────────────────────────────
@@ -842,15 +842,15 @@ export default function SuppliersPage() {
 
       {/* Alerte Profils Fournisseur en attente de validation */}
       {pendingProfilesCount > 0 && (
-        <div className="p-4 bg-amber-500/15 border border-amber-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+        <div className="p-4 bg-amber-500/15 border border-amber-500/30 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
               <Shield size={20} />
             </div>
             <div>
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <span>{pendingProfilesCount} profil{pendingProfilesCount > 1 ? "s" : ""} fournisseur en attente de validation</span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold uppercase animate-pulse">Action requise</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 font-bold uppercase">Action requise</span>
               </h4>
               <p className="text-xs text-amber-200/80 mt-0.5">
                 Des commerçants ont mis à jour leurs identifiants légaux (RCCM, NIF, ID Nat) ou pièces d'identité. Cliquez pour vérifier et valider leur profil.
@@ -859,7 +859,7 @@ export default function SuppliersPage() {
           </div>
           <button
             onClick={() => setSelectedRayonFilter("pending")}
-            className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer shrink-0"
+            className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs rounded-lg transition-colors cursor-pointer shrink-0"
           >
             Examiner les dossiers ({pendingProfilesCount})
           </button>
@@ -875,7 +875,7 @@ export default function SuppliersPage() {
         />
       ) : (
         /* Main Table Card with Clean Dropdown Filters */
-        <div className="bg-[#0F1D27] border border-white/10 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-[#0F1D27] border border-white/10 rounded-xl overflow-hidden">
           {/* Unified Filter Bar (Search + Dropdowns) */}
           <div className="p-4 border-b border-white/10 bg-black/20 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
@@ -1214,7 +1214,7 @@ export default function SuppliersPage() {
                           {supplier.supplierApplicationStatus === "PENDING_APPROVAL" ? (
                             <div className="flex flex-col items-start gap-1">
                               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                                 Projet à évaluer
                               </span>
                               <button
@@ -1228,7 +1228,7 @@ export default function SuppliersPage() {
                           ) : supplier.profileUpdateStatus === "PENDING_APPROVAL" || supplier.status === "PENDING_APPROVAL" ? (
                             <div className="flex flex-col items-start gap-1">
                               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                                 En attente
                               </span>
                               <button

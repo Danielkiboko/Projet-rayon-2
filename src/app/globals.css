@@ -21,8 +21,8 @@
   --color-primary: #C7D300;
   --color-primary-dark: #0F1D27;
 
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-sans-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-unbounded), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 :root {
@@ -174,74 +174,55 @@ h3, h4, h5, h6 {
   }
 }
 
-/* ── Rayons Vibrant Identity — Unified Design System Tokens & Utilities ── */
+/* ── Rayons SaaS Identity — Flat, Crisp & Uniform Design System ── */
 .rayons-card {
   background-color: #ffffff;
-  border: 1px solid rgba(15, 29, 39, 0.08);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(15, 29, 39, 0.04);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease;
+  border: 1px solid rgba(15, 29, 39, 0.09);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 29, 39, 0.03);
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .rayons-card-dark {
   background-color: #142430;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 1rem;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease,
-              background-color 220ms ease;
+  border-radius: 0.75rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .rayons-kpi-hover {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 220ms ease;
-  will-change: transform;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .rayons-row-hover {
-  transition: background-color 160ms ease, box-shadow 180ms ease;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .rayons-icon-btn {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 180ms ease,
-              color 180ms ease,
-              box-shadow 180ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .rayons-icon-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.96);
 }
 
 .rayons-nav-pill {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 180ms ease,
-              color 180ms ease,
-              box-shadow 180ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .rayons-card:hover {
-    transform: translateY(-5px) scale(1.01);
-    border-color: rgba(199, 211, 0, 0.65);
-    box-shadow: 0 18px 36px -12px rgba(15, 29, 39, 0.18);
+    border-color: rgba(15, 29, 39, 0.22);
+    background-color: #fcfdfe;
   }
 
   .rayons-card-dark:hover {
-    transform: translateY(-4px);
-    background-color: #182c3a;
-    border-color: rgba(199, 211, 0, 0.45);
-    box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55);
+    background-color: #182b39;
+    border-color: rgba(199, 211, 0, 0.35);
   }
 
   .rayons-kpi-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgba(199, 211, 0, 0.55);
-    box-shadow: 0 16px 32px -12px rgba(15, 29, 39, 0.16);
+    border-color: rgba(199, 211, 0, 0.45);
   }
 
   .rayons-row-hover:hover {
@@ -250,204 +231,90 @@ h3, h4, h5, h6 {
   }
 
   .rayons-icon-btn:hover {
-    transform: translateY(-2px) scale(1.1);
-    box-shadow: 0 8px 18px -6px rgba(15, 29, 39, 0.25);
+    border-color: rgba(199, 211, 0, 0.5);
   }
 
-  .rayons-nav-pill:hover {
-    transform: translateX(4px);
-  }
-
-  /* Micro-interactions SaaS automatiques dans tous les Backends (.dashboard-shell) */
+  /* Micro-interactions SaaS sobres dans tous les Backends (.dashboard-shell) */
   .dashboard-shell table tbody tr {
-    transition: background-color 160ms ease, box-shadow 160ms ease;
+    transition: background-color 140ms ease, box-shadow 140ms ease;
   }
 
   .dashboard-shell table tbody tr:hover {
-    background-color: rgba(199, 211, 0, 0.1);
-    box-shadow: inset 4px 0 0 0 #C7D300;
+    background-color: rgba(199, 211, 0, 0.06);
+    box-shadow: inset 3px 0 0 0 #C7D300;
   }
 
   .dashboard-shell aside a[href] > div {
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 180ms ease,
-                color 180ms ease;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   .dashboard-shell aside a[href]:hover > div {
-    transform: translateX(5px);
-    background-color: rgba(199, 211, 0, 0.12);
+    background-color: rgba(255, 255, 255, 0.07);
     color: #ffffff;
   }
 
   .dashboard-shell button:not(:disabled),
   .dashboard-shell a[href] {
-    transition: transform 170ms cubic-bezier(0.22, 1, 0.36, 1),
-                background-color 170ms ease,
-                color 170ms ease,
-                border-color 170ms ease,
-                box-shadow 170ms ease;
-  }
-
-  .dashboard-shell main button:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.35);
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
   }
 
   .dashboard-shell main button:not(:disabled):active {
-    transform: translateY(0) scale(0.96);
+    transform: scale(0.98);
   }
 
   .dashboard-shell main .grid > div[class*="rounded-"][class*="border"],
   .dashboard-shell main .grid > a[class*="rounded-"][class*="border"],
   .dashboard-shell main .grid > button[class*="rounded-"][class*="border"] {
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 200ms ease,
-                box-shadow 200ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease;
   }
 
   .dashboard-shell main .grid > div[class*="rounded-"][class*="border"]:hover,
   .dashboard-shell main .grid > a[class*="rounded-"][class*="border"]:hover,
   .dashboard-shell main .grid > button[class*="rounded-"][class*="border"]:hover {
-    transform: translateY(-4px);
-    border-color: rgba(199, 211, 0, 0.6);
-    box-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.45);
+    border-color: rgba(199, 211, 0, 0.4);
   }
 }
 
 .rayons-btn-primary {
   background-color: #C7D300;
   color: #0F1D27;
-  font-weight: 800;
-  border-radius: 0.75rem;
-  box-shadow: 0 8px 20px -6px rgba(199, 211, 0, 0.45);
-  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease;
 }
 
 .rayons-btn-primary:hover {
   background-color: #B5C000;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 24px -6px rgba(199, 211, 0, 0.55);
 }
 
 .rayons-btn-primary:active {
-  transform: translateY(0);
+  transform: scale(0.98);
 }
 
 .rayons-btn-navy {
   background-color: #0F1D27;
   color: #FFFFFF;
   font-weight: 700;
-  border-radius: 0.75rem;
-  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease;
 }
 
 .rayons-btn-navy:hover {
   background-color: #162B3A;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 22px -8px rgba(15, 29, 39, 0.45);
-}
-
-.rayons-hero-glow {
-  background-image:
-    radial-gradient(circle at 15% 20%, rgba(199, 211, 0, 0.16), transparent 42%),
-    radial-gradient(circle at 85% 80%, rgba(0, 181, 165, 0.14), transparent 45%);
-}
-
-/* ── Live Visual Effects & Micro-Interactions (60fps GPU-accelerated) ── */
-@keyframes rayons-aurora {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
-    opacity: 0.75;
-  }
-  50% {
-    transform: translate(-48%, -53%) scale(1.08) rotate(3deg);
-    opacity: 1;
-  }
-}
-
-@keyframes rayons-float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-@keyframes rayons-gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-rayons-aurora {
-  animation: rayons-aurora 11s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-rayons-float {
-  animation: rayons-float 4.5s ease-in-out infinite;
-  will-change: transform;
 }
 
 .rayons-text-shimmer {
-  background-image: linear-gradient(100deg, #C7D300 0%, #E8F553 35%, #00E0CB 65%, #C7D300 100%);
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: rayons-gradient-flow 6s ease-in-out infinite;
+  color: #C7D300;
 }
 
 .rayons-glass-nav {
-  background-color: rgba(15, 29, 39, 0.86);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 20px 40px -15px rgba(0, 0, 0, 0.45);
-}
-
-.rayons-btn-sheen {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.rayons-btn-sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-110%) skewX(-20deg);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.45) 50%,
-    transparent 100%
-  );
-  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.rayons-btn-sheen:hover::after {
-  transform: translateX(120%) skewX(-20deg);
+  background-color: #0F1D27;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-rayons-aurora,
-  .animate-rayons-float,
-  .rayons-text-shimmer {
-    animation: none !important;
-  }
-  .rayons-btn-sheen::after {
-    display: none;
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

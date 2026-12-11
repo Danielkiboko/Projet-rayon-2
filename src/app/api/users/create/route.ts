@@ -81,7 +81,8 @@ export async function POST(req: Request) {
 
     // 2. Parse request body
     const body = await req.json();
-    const { email, password, displayName, roleToCreate, extraData = {}, notificationMethod, phoneNumber } = body;
+    const { email: rawEmail, password, displayName, roleToCreate, extraData = {}, notificationMethod, phoneNumber } = body;
+    const email = String(rawEmail || '').trim().toLowerCase();
 
     if (!email || !roleToCreate) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -162,6 +163,13 @@ export async function POST(req: Request) {
       }
     }
 
+    const resolvedParentSupplierId =
+      roleUpper === 'SUB_SUPPLIER'
+        ? (isSupplierCaller
+            ? String(callerDocData?.parentSupplierId || callerUid)
+            : (isAdminCaller && extraData?.parentSupplierId ? String(extraData.parentSupplierId).trim() : ''))
+        : '';
+
     // 5. Set Custom Claims (Role & Creation lineage)
     const claims: any = {
       role: roleToCreate,
@@ -170,7 +178,9 @@ export async function POST(req: Request) {
     if (isPartnerCaller) {
       claims.referredByPartnerId = callerUid;
     }
-    if (isSupplierCaller) {
+    if (resolvedParentSupplierId) {
+      claims.parentSupplierId = resolvedParentSupplierId;
+    } else if (isSupplierCaller) {
       claims.parentSupplierId = callerUid;
     } else if (extraData?.parentSupplierId) {
       claims.parentSupplierId = extraData.parentSupplierId;
@@ -219,10 +229,55 @@ export async function POST(req: Request) {
       additionalData.supplierId = assignedSupplierId;
       additionalData.parentSupplierId = isSupplierCaller ? callerUid : (extraData?.parentSupplierId || null);
       additionalData.createdBy = claims.createdBy;
-    } else if (roleToCreate === 'SUB_SUPPLIER' && isSupplierCaller) {
-      additionalData.parentSupplierId = callerUid;
-      additionalData.supplierId = callerUid;
+    } else if (roleUpper === 'SUB_SUPPLIER' && (isSupplierCaller || (isAdminCaller && resolvedParentSupplierId))) {
+      const parentId = resolvedParentSupplierId || callerUid;
+      additionalData.accountType = 'SUB_SUPPLIER';
+      additionalData.parentSupplierId = parentId;
+      additionalData.supplierId = parentId;
       additionalData.createdBy = callerUid;
+
+      let parentData: any = parentId === callerUid ? callerDocData : null;
+      if (!parentData && parentId) {
+        try {
+          const parentSnap = await adminDb.collection('users').doc(parentId).get();
+          if (parentSnap.exists) {
+            parentData = parentSnap.data();
+          }
+        } catch (parentErr) {
+          console.warn('Could not read parent supplier doc for SUB_SUPPLIER inheritance:', parentErr);
+        }
+      }
+
+      if (parentData) {
+        if (!additionalData.rayon && parentData.rayon) {
+          additionalData.rayon = parentData.rayon;
+        }
+        if (!additionalData.assignedRayons && Array.isArray(parentData.assignedRayons)) {
+          additionalData.assignedRayons = parentData.assignedRayons;
+        }
+        if (!additionalData.serviceAttached && (parentData.serviceAttached || parentData.rayon)) {
+          additionalData.serviceAttached = parentData.serviceAttached || parentData.rayon;
+        }
+        if (parentData.isOfficialAdminStore === true || parentData.isAdminSupplier === true) {
+          additionalData.isOfficialAdminStore = true;
+          additionalData.isAdminSupplier = true;
+          additionalData.subscriptionStatus = 'ACTIVE';
+          additionalData.subscriptionEndDate = null;
+          additionalData.depositAmount = 0;
+          additionalData.isBlocked = false;
+        } else {
+          if (parentData.subscriptionStatus) additionalData.subscriptionStatus = parentData.subscriptionStatus;
+          if (parentData.subscriptionEndDate !== undefined) additionalData.subscriptionEndDate = parentData.subscriptionEndDate;
+          if (parentData.isBlocked !== undefined) additionalData.isBlocked = Boolean(parentData.isBlocked);
+        }
+      } else if (isAdminCaller && (extraData?.isOfficialAdminStore || extraData?.isAdminSupplier)) {
+        additionalData.isOfficialAdminStore = true;
+        additionalData.isAdminSupplier = true;
+        additionalData.subscriptionStatus = 'ACTIVE';
+        additionalData.subscriptionEndDate = null;
+        additionalData.depositAmount = 0;
+        additionalData.isBlocked = false;
+      }
     } else if (roleToCreate === 'supplier' || roleToCreate === 'SUPPLIER_IMMO' || roleToCreate === 'SUPPLIER_SAVEURS' || roleToCreate === 'SUPPLIER_MODE' || roleToCreate === 'SUPPLIER_CONNECT' || roleToCreate === 'SUPPLIER') {
       additionalData.accountType = 'SUPPLIER';
       additionalData.isSupplier = true;
@@ -322,6 +377,9 @@ export async function POST(req: Request) {
         displayName,
         companyName: additionalData.companyName || displayName,
         rayon: additionalData.rayon || null,
+        isOfficialAdminStore: Boolean(additionalData.isOfficialAdminStore),
+        isAdminSupplier: Boolean(additionalData.isAdminSupplier),
+        subscriptionStatus: additionalData.subscriptionStatus || 'TRIAL',
         createdAt: new Date(),
         status: 'active',
         referredByPartnerId: isPartnerCaller ? callerUid : (additionalData.referredByPartnerId || null),

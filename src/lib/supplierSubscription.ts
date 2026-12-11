@@ -39,14 +39,15 @@ export function evaluateSupplierSubscription(userData: any): SupplierSubscriptio
     userData.role === "SUB_ADMIN" ||
     SUPER_ADMIN_EMAILS.includes(email) ||
     userData.isOfficialAdminStore === true ||
-    userData.isAdminSupplier === true
+    userData.isAdminSupplier === true ||
+    userData.parentIsOfficialAdminStore === true
   ) {
     return {
       isBlocked: false,
       isTrial: false,
       status: "ACTIVE",
       daysLeft: 9999,
-      formattedDueDate: (userData.isOfficialAdminStore || userData.isAdminSupplier) 
+      formattedDueDate: (userData.isOfficialAdminStore || userData.isAdminSupplier || userData.parentIsOfficialAdminStore) 
         ? "Boutique Officielle Admin (Exempté de frais)" 
         : "Illimité",
       depositAmount: 0

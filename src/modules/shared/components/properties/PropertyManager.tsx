@@ -645,9 +645,9 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
     if (isHotel) {
       const stars = property.hotelDetails?.stars || "4";
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
           <Hotel size={13} className="text-amber-400" />
-          <span>Hôtel {stars}★</span>
+          <span>Hôtel {stars} ét.</span>
         </span>
       );
     }
@@ -696,10 +696,10 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
       {/* Admin Alert Banner for Pending Approvals */}
       {isAdmin && pendingCount > 0 && (
-        <div className="p-4 bg-orange-500/15 border border-orange-500/30 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-4 bg-orange-500/15 border border-orange-500/30 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3 text-orange-400">
-            <div className="p-2.5 bg-orange-500/20 rounded-xl">
-              <Clock size={24} className="text-orange-400 animate-pulse" />
+            <div className="p-2.5 bg-orange-500/20 rounded-lg">
+              <Clock size={24} className="text-orange-400" />
             </div>
             <div>
               <p className="font-bold text-white text-base">
@@ -712,7 +712,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
           </div>
           <button
             onClick={() => setSelectedBranchFilter("pending")}
-            className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-xl transition-all shadow-md shrink-0 flex items-center gap-1.5"
+            className="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs rounded-lg transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
           >
             <Clock size={14} />
             <span>Examiner les annonces ({pendingCount})</span>
@@ -734,7 +734,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
         <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-4 flex items-center justify-between">
           <div>
-            <p className="text-sm text-emerald-300">🏠 Habitations (Vente/Location)</p>
+            <p className="text-sm text-emerald-300">Habitations (Vente/Location)</p>
             <p className="text-2xl font-bold text-emerald-400 mt-1">{habitationCount}</p>
           </div>
           <div className="p-3 bg-emerald-500/20 text-emerald-300 rounded-lg">
@@ -744,7 +744,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
         <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 flex items-center justify-between">
           <div>
-            <p className="text-sm text-amber-300">🏨 Hôtels & Séjours (Nuitées)</p>
+            <p className="text-sm text-amber-300">Hôtels &amp; Séjours (Nuitées)</p>
             <p className="text-2xl font-bold text-amber-400 mt-1">{hotelCount}</p>
           </div>
           <div className="p-3 bg-amber-500/20 text-amber-300 rounded-lg">
@@ -761,7 +761,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
           onDone={() => setValidationSuccessMsg("")}
         />
       ) : (
-      <div className="bg-[#0F1D27] rounded-2xl shadow-sm border border-white/10 overflow-hidden">
+      <div className="bg-[#0F1D27] rounded-xl border border-white/10 overflow-hidden">
         <div className="p-4 border-b border-white/10 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
           <div className="relative max-w-sm w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
@@ -876,8 +876,8 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                     </td>
                     <td className="p-4">
                       {property.status === "PENDING_APPROVAL" ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30 uppercase tracking-wider">
-                          <Clock size={12} className="animate-pulse" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30 uppercase tracking-wider">
+                          <Clock size={12} />
                           <span>En attente validation</span>
                         </span>
                       ) : property.status === "Disponible" ? (
@@ -995,8 +995,8 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                   </div>
                   <div>
                     {property.status === "PENDING_APPROVAL" ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30 uppercase tracking-wider">
-                        <Clock size={10} className="animate-pulse" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-orange-500/15 text-orange-400 border border-orange-500/30 uppercase tracking-wider">
+                        <Clock size={10} />
                         <span>En attente</span>
                       </span>
                     ) : property.status === "Disponible" ? (
@@ -1073,7 +1073,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="w-full max-w-2xl bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] my-4"
+              className="w-full max-w-2xl bg-[#0F1D27] border border-white/10 rounded-xl flex flex-col max-h-[90vh] my-4"
             >
               <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0 bg-[#0F1D27]">
                 <h2 className="text-xl font-semibold text-white">Ajouter une propriété</h2>
@@ -1115,7 +1115,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                 </div>
 
                 {/* ── Sélecteur de Branche Immo (Habitation vs Hôtellerie) ── */}
-                <div className="space-y-2 p-4 bg-white/5 border border-white/10 rounded-2xl">
+                <div className="space-y-2 p-4 bg-white/5 border border-white/10 rounded-xl">
                   <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
                     Type de produit immobilier <span className="text-red-400">*</span>
                   </label>
@@ -1149,7 +1149,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                       </div>
                       {immoBranch === "habitation" && (
                         <div className="mt-3 flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-emerald-400" />
                           Branche sélectionnée
                         </div>
                       )}
@@ -1184,7 +1184,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                       </div>
                       {immoBranch === "hotel" && (
                         <div className="mt-3 flex items-center gap-1.5 text-xs text-amber-400 font-semibold">
-                          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                          <span className="w-2 h-2 rounded-full bg-amber-400" />
                           Branche sélectionnée
                         </div>
                       )}
@@ -1215,12 +1215,12 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                           onChange={(e) => setPropertyType(e.target.value)} 
                           className="w-full px-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
                         >
-                          <option value="appartement">🏢 Appartement</option>
-                          <option value="maison">🏡 Maison / Villa</option>
-                          <option value="studio">🛋️ Studio</option>
-                          <option value="terrain">📐 Terrain / Parcelle</option>
-                          <option value="commercial">🏬 Local Commercial / Bureau</option>
-                          <option value="immeuble">🏙️ Immeuble de rapport</option>
+                          <option value="appartement">Appartement</option>
+                          <option value="maison">Maison / Villa</option>
+                          <option value="studio">Studio</option>
+                          <option value="terrain">Terrain / Parcelle</option>
+                          <option value="commercial">Local Commercial / Bureau</option>
+                          <option value="immeuble">Immeuble de rapport</option>
                         </select>
                       </div>
 
@@ -1232,8 +1232,8 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                           onChange={(e) => setTypeTransaction(e.target.value)}
                           className="w-full px-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
                         >
-                          <option value="À Louer">🔑 À Louer (Location avec bail & loyer)</option>
-                          <option value="À Vendre">💰 À Vendre (Vente définitive)</option>
+                          <option value="À Louer">À Louer (Location avec bail &amp; loyer)</option>
+                          <option value="À Vendre">À Vendre (Vente définitive)</option>
                         </select>
                       </div>
                     </>
@@ -1247,19 +1247,19 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                           onChange={(e) => setHotelSubtype(e.target.value)} 
                           className="w-full px-4 py-2 bg-black/20 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white"
                         >
-                          <option value="chambre_standard">🛏️ Chambre Standard</option>
-                          <option value="chambre_deluxe">✨ Chambre Deluxe / Supérieure</option>
-                          <option value="suite_executive">👑 Suite Exécutive</option>
-                          <option value="suite_presidentielle">🌟 Suite Présidentielle</option>
-                          <option value="bungalow">🏡 Bungalow / Villa d'Hôtes</option>
-                          <option value="hotel_complet">🏨 Établissement Hôtelier Complet</option>
+                          <option value="chambre_standard">Chambre Standard</option>
+                          <option value="chambre_deluxe">Chambre Deluxe / Supérieure</option>
+                          <option value="suite_executive">Suite Exécutive</option>
+                          <option value="suite_presidentielle">Suite Présidentielle</option>
+                          <option value="bungalow">Bungalow / Villa d&apos;Hôtes</option>
+                          <option value="hotel_complet">Établissement Hôtelier Complet</option>
                         </select>
                       </div>
 
                       <div className="space-y-1">
                         <label className="text-sm font-medium text-gray-300">Formule de séjour</label>
                         <div className="w-full px-4 py-2 bg-amber-500/10 border border-amber-500/30 rounded-lg text-amber-300 text-sm font-medium flex items-center justify-between">
-                          <span>🏨 Réservation par Nuitée</span>
+                          <span className="inline-flex items-center gap-1.5"><Hotel size={14} /> Réservation par Nuitée</span>
                           <span className="text-xs bg-amber-500/20 px-2 py-0.5 rounded text-amber-200">Facturation Check-in/out</span>
                         </div>
                       </div>
@@ -1474,11 +1474,12 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                             className="px-3 py-2 text-white hover:bg-white/10 transition-colors text-lg font-bold"
                           >+</button>
                         </div>
-                        <div className="text-sm text-gray-300">
+                        <div className="text-sm text-gray-300 flex items-center gap-1.5">
+                          <Bed size={15} className="text-gray-400 shrink-0" />
                           {maxOccupancy === 1 ? (
-                            <span>🛏️ <strong>1 locataire</strong> max — Refus automatique si occupé</span>
+                            <span><strong>1 locataire</strong> max — Refus automatique si occupé</span>
                           ) : (
-                            <span>🛏️ <strong>{maxOccupancy} locataires</strong> max simultanément</span>
+                            <span><strong>{maxOccupancy} locataires</strong> max simultanément</span>
                           )}
                         </div>
                       </div>
@@ -1491,15 +1492,12 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
 
                 {/* ── Spécifications Hôtelières (Hospitality) ── */}
                 {immoBranch === "hotel" && (
-                  <div className="p-4 bg-gradient-to-br from-amber-500/10 via-purple-500/5 to-transparent border border-amber-500/20 rounded-xl space-y-4">
+                  <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl space-y-4">
                     <div className="flex items-center justify-between border-b border-white/10 pb-3">
                       <div className="flex items-center space-x-2 text-amber-400">
                         <Sparkles size={18} />
-                        <span className="font-semibold text-sm">Paramètres Hôteliers & Standing</span>
+                        <span className="font-semibold text-sm">Paramètres Hôteliers &amp; Standing</span>
                       </div>
-                      <span className="text-xs px-2.5 py-1 bg-amber-500/20 text-amber-300 rounded-full font-medium">
-                        Hospitality Pro
-                      </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1510,14 +1508,14 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                           onChange={(e) => setHotelStars(e.target.value)}
                           className="w-full px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-sm text-white focus:outline-none focus:border-amber-500 [&>option]:bg-[#0F1D27]"
                         >
-                          <option value="5">⭐⭐⭐⭐⭐ 5 Étoiles (Luxe)</option>
-                          <option value="4">⭐⭐⭐⭐ 4 Étoiles (Standing)</option>
-                          <option value="3">⭐⭐⭐ 3 Étoiles (Confort)</option>
-                          <option value="2">⭐⭐ 2 Étoiles</option>
-                          <option value="1">⭐ 1 Étoile</option>
-                          <option value="boutique">✨ Hôtel Boutique</option>
-                          <option value="guest_house">🏡 Guest House / Maison d'hôtes</option>
-                          <option value="residence">🏢 Résidence Hôtelière</option>
+                          <option value="5">5 Étoiles (Luxe)</option>
+                          <option value="4">4 Étoiles (Standing)</option>
+                          <option value="3">3 Étoiles (Confort)</option>
+                          <option value="2">2 Étoiles</option>
+                          <option value="1">1 Étoile</option>
+                          <option value="boutique">Hôtel Boutique</option>
+                          <option value="guest_house">Guest House / Maison d&apos;hôtes</option>
+                          <option value="residence">Résidence Hôtelière</option>
                         </select>
                       </div>
 
@@ -1594,11 +1592,11 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                       className="px-4 py-2 bg-blue-600/20 text-blue-400 hover:bg-blue-600/30 border border-blue-500/30 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 disabled:opacity-50"
                     >
                       <MapPin size={16} />
-                      {isFetchingGps ? "Recherche en cours..." : "📍 Obtenir ma position actuelle"}
+                      {isFetchingGps ? "Recherche en cours..." : "Obtenir ma position actuelle"}
                     </button>
                     {propertyCoords && (
-                      <span className="text-xs text-green-400 font-medium">
-                        ✓ Position enregistrée ({propertyCoords.lat.toFixed(4)}, {propertyCoords.lng.toFixed(4)})
+                      <span className="text-xs text-green-400 font-medium inline-flex items-center gap-1">
+                        <CheckCircle size={13} /> Position enregistrée ({propertyCoords.lat.toFixed(4)}, {propertyCoords.lng.toFixed(4)})
                       </span>
                     )}
                   </div>
@@ -1720,7 +1718,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
                     disabled={isProcessing}
                     className="px-6 py-2 bg-primary hover:bg-primary-light text-white font-semibold rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center"
                   >
-                    {isProcessing ? "Traitement..." : (editingId ? "Enregistrer les modifications" : (immoBranch === "hotel" ? "🏨 Publier l'offre hôtelière" : "🏠 Publier le bien immobilier"))}
+                    {isProcessing ? "Traitement..." : (editingId ? "Enregistrer les modifications" : (immoBranch === "hotel" ? "Publier l'offre hôtelière" : "Publier le bien immobilier"))}
                   </button>
                 </div>
               </form>
@@ -1737,7 +1735,7 @@ export default function PropertyManager({ isAdmin }: PropertyManagerProps) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="w-full max-w-3xl bg-[#0F1D27] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[90vh] my-4"
+              className="w-full max-w-3xl bg-[#0F1D27] border border-white/10 rounded-xl flex flex-col max-h-[90vh] my-4"
             >
               <div className="flex items-center justify-between p-4 border-b border-white/10 shrink-0 bg-[#0F1D27]">
                 <h2 className="text-xl font-semibold text-white">Prévisualisation de l'annonce</h2>
